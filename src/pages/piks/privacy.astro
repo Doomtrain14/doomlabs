@@ -1,0 +1,71 @@
+---
+import LegalLayout from '../../layouts/LegalLayout.astro';
+import { SITE } from '../../data/site';
+
+const toc = [
+  { id: 'self-hosted', label: '1. Self-Hosted Model' },
+  { id: 'encryption', label: '2. Zero-Knowledge Encryption' },
+  { id: 'permissions', label: '3. Device Permissions' },
+  { id: 'network', label: '4. Network & Maps' },
+  { id: 'contact', label: '5. Contact' },
+];
+---
+
+<LegalLayout
+  title="Privacy Policy"
+  description="Privacy Policy for Piks iOS and Piks Android self-hosted zero-knowledge photo and video clients."
+  scopeLabel="Piks"
+  scopeHref="/piks"
+  scopeIcon="/apps/piks/piks-icon.svg"
+  accent="piks"
+  updatedAt="December 29, 2026"
+  updatedIso="2026-12-29"
+  activeTab="privacy"
+  basePath="/piks"
+  toc={toc}
+>
+  <p>
+    Piks iOS and Piks Android are open-source native clients built to connect exclusively to the self-hosted <strong>Piks Server</strong> instance you choose. Doomlabs does not operate a centralized telemetry server or collect analytics, crash dumps, or advertising identifiers from Piks clients.
+  </p>
+
+  <h2 id="self-hosted">1. Self-Hosted Data Ownership</h2>
+  <p>
+    All photos, videos, albums, tags, EXIF metadata, and account credentials are transmitted solely between your device and the Piks Server URL you configure (plus any presigned object storage such as S3 or Cloudflare R2 configured by your server administrator).
+  </p>
+
+  <h2 id="encryption">2. Zero-Knowledge Encryption (PIKS1)</h2>
+  <ul>
+    <li>
+      When your Encryption Vault is enabled, media is encrypted on-device using chunked <code>PIKS1</code> <strong>AES-256-GCM</strong> (1 MiB chunks) with keys derived via <strong>Argon2id</strong> before upload.
+    </li>
+    <li>
+      Shared encrypted albums use per-recipient <strong>X25519</strong> key wrapping. Public encrypted share links embed their decryption key in the URL fragment (<code>#k=...</code>), which is never sent to the server.
+    </li>
+    <li>
+      Optional App Lock PINs, Face ID / Touch ID credentials, and opt-in Vault unlock bindings are stored strictly inside Apple Keychain or Android Keystore on your device.
+    </li>
+  </ul>
+
+  <h2 id="permissions">3. Device Permissions</h2>
+  <ul>
+    <li>
+      <strong>Photo &amp; Video Library</strong> (PhotoKit on iOS; <code>READ_MEDIA_IMAGES</code>, <code>READ_MEDIA_VIDEO</code>, and <code>ACCESS_MEDIA_LOCATION</code> on Android): Used solely for browsing, backing up media to your server, reading GPS EXIF coordinates for your Places map, and running the optional <em>Free Up Device Space</em> cleaner.
+    </li>
+    <li>
+      <strong>Background Processing &amp; Notifications</strong>: Used to finish queued backups, show upload progress, and resume after device restarts.
+    </li>
+    <li>
+      <strong>Biometrics</strong> (optional): Used locally to unlock App Lock and your Encryption Vault when enabled.
+    </li>
+  </ul>
+
+  <h2 id="network">4. Network Connections &amp; Places Map</h2>
+  <p>
+    Piks allows cleartext HTTP only so self-hosted users can reach private LAN or VPN (Tailscale, WireGuard, NetBird) servers; HTTPS is strongly recommended over the public internet. Opening the optional <strong>Places</strong> map loads map tiles from Esri World Gray Canvas or OpenStreetMap according to your selected map style.
+  </p>
+
+  <h2 id="contact">5. Contact</h2>
+  <p>
+    Privacy questions or security disclosures: <a href={`mailto:${SITE.supportEmail}`}>{SITE.supportEmail}</a>.
+  </p>
+</LegalLayout>

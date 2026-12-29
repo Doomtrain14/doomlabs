@@ -1,0 +1,146 @@
+@font-face {
+  font-family: "Outfit";
+  src: url("/fonts/outfit_variable.ttf") format("truetype");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+  --font-sans: "Outfit", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Code", "JetBrains Mono", Consolas, monospace;
+
+  /* Dark Lab default */
+  --bg: #0b0e17;
+  --bg-elevated: #111625;
+  --surface: #141a2b;
+  --surface-strong: #1a2238;
+  --surface-glass: rgba(18, 24, 41, 0.82);
+  --surface-hover: #1e2740;
+  --text: #f4f6fc;
+  --text-soft: #c7d1e6;
+  --muted: #8f9eb8;
+  --border: rgba(196, 214, 255, 0.12);
+  --border-strong: rgba(196, 214, 255, 0.22);
+  --rim: rgba(255, 255, 255, 0.08);
+  --dot-grid: rgba(180, 198, 238, 0.08);
+  --shadow: 0 18px 44px -18px rgba(0, 4, 15, 0.72), 0 2px 8px rgba(0, 4, 15, 0.35);
+  --shadow-sm: 0 8px 24px -12px rgba(0, 4, 15, 0.55);
+
+  /* Brand & semantic */
+  --brand: #e12d4b;
+  --brand-hover: #f43f5e;
+  --brand-deep: #9e1428;
+  --brand-tint: rgba(225, 45, 75, 0.14);
+  --brand-border: rgba(225, 45, 75, 0.34);
+  --on-brand: #ffffff;
+
+  --accent: #e12d4b;
+  --accent-hover: #f43f5e;
+  --accent-tint: rgba(225, 45, 75, 0.14);
+  --accent-border: rgba(225, 45, 75, 0.34);
+
+  --ok: #34d399;
+  --ok-tint: rgba(52, 211, 153, 0.14);
+  --blue: #60a5fa;
+  --blue-tint: rgba(68, 138, 255, 0.16);
+  --coral: #ff6b66;
+  --coral-tint: rgba(241, 64, 60, 0.16);
+  --amber: #fbbf24;
+  --amber-tint: rgba(251, 191, 36, 0.14);
+  --indigo: #a5b4fc;
+  --kuro-ear-stroke: #535a82;
+
+  /* Route map illustration tokens (Sanka showcase) */
+  --rm-land: #131c31;
+  --rm-park: #122a2a;
+  --rm-block: #1b2742;
+  --rm-water: #0e2d52;
+  --rm-water-edge: #153c6b;
+  --rm-minor: #1d2a45;
+  --rm-road: #253456;
+  --rm-road-edge: #18233b;
+  --rm-arterial: #30446e;
+  --rm-arterial-edge: #1d2b4a;
+  --rm-casing: #0d1424;
+  --rm-label: rgba(203, 213, 225, 0.62);
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f4f6fb;
+  --bg-elevated: #eaedf5;
+  --surface: #ffffff;
+  --surface-strong: #f8f9fd;
+  --surface-glass: rgba(255, 255, 255, 0.86);
+  --surface-hover: #f0f3fa;
+  --text: #121726;
+  --text-soft: #2e3a52;
+  --muted: #586780;
+  --border: rgba(18, 23, 38, 0.1);
+  --border-strong: rgba(18, 23, 38, 0.2);
+  --rim: rgba(255, 255, 255, 0.9);
+  --dot-grid: rgba(18, 23, 38, 0.065);
+  --shadow: 0 18px 40px -20px rgba(15, 25, 50, 0.16), 0 2px 6px rgba(15, 25, 50, 0.05);
+  --shadow-sm: 0 8px 20px -12px rgba(15, 25, 50, 0.12);
+
+  --brand: #c41e38;
+  --brand-hover: #a6162d;
+  --brand-deep: #9e1428;
+  --brand-tint: rgba(196, 30, 56, 0.1);
+  --brand-border: rgba(196, 30, 56, 0.28);
+
+  --accent: #c41e38;
+  --accent-hover: #a6162d;
+  --accent-tint: rgba(196, 30, 56, 0.1);
+  --accent-border: rgba(196, 30, 56, 0.28);
+
+  --ok: #059669;
+  --ok-tint: rgba(5, 150, 105, 0.11);
+  --blue: #2563eb;
+  --blue-tint: rgba(37, 99, 235, 0.11);
+  --coral: #e13632;
+  --coral-tint: rgba(225, 54, 50, 0.11);
+  --amber: #b45309;
+  --amber-tint: rgba(180, 83, 9, 0.11);
+  --indigo: #4f46e5;
+  --kuro-ear-stroke: #1e2030;
+
+  --rm-land: #e8eef7;
+  --rm-park: #d4f0e4;
+  --rm-block: #dae3f2;
+  --rm-water: #bfdbfe;
+  --rm-water-edge: #93c5fd;
+  --rm-minor: #f4f7fc;
+  --rm-road: #ffffff;
+  --rm-road-edge: #cbd5e1;
+  --rm-arterial: #ffffff;
+  --rm-arterial-edge: #94a3b8;
+  --rm-casing: #ffffff;
+  --rm-label: rgba(51, 65, 85, 0.68);
+}
+
+/* Per-product accent overrides */
+[data-accent="sanka"] {
+  --accent: #f1403c;
+  --accent-hover: #dc2e2a;
+  --accent-tint: rgba(241, 64, 60, 0.14);
+  --accent-border: rgba(241, 64, 60, 0.34);
+}
+[data-theme="dark"][data-accent="sanka"] {
+  --accent: #ff5b57;
+  --accent-hover: #ff7470;
+}
+
+[data-accent="piks"] {
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-tint: rgba(37, 99, 235, 0.12);
+  --accent-border: rgba(37, 99, 235, 0.32);
+}
+[data-theme="dark"][data-accent="piks"] {
+  --accent: #448aff;
+  --accent-hover: #60a5fa;
+  --accent-tint: rgba(68, 138, 255, 0.15);
+  --accent-border: rgba(68, 138, 255, 0.36);
+}

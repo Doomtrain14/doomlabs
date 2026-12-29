@@ -1,0 +1,829 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import MascotLogo from '../components/MascotLogo.astro';
+import PhoneFrame from '../components/PhoneFrame.astro';
+import PiksMockScreen from '../components/PiksMockScreen.astro';
+import StoreBadge from '../components/StoreBadge.astro';
+import ReleaseBadge from '../components/ReleaseBadge.astro';
+import { APPS, RELEASES, formatDate } from '../data/apps';
+import { SITE } from '../data/site';
+
+const sanka = APPS.find((a) => a.id === 'sanka')!;
+const piks = APPS.find((a) => a.id === 'piks')!;
+const sankaLatest = RELEASES.latest.sanka;
+const piksIosLatest = RELEASES.latest['piks-ios'];
+const piksAndroidLatest = RELEASES.latest['piks-android'];
+const recentReleases = RELEASES.entries.slice(0, 6);
+---
+
+<BaseLayout accent="studio">
+  <!-- Studio Hero -->
+  <section class="hero-section">
+    <div class="container studio-hero">
+      <div class="hero-copy">
+        <span class="eyebrow">
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+          Independent Mobile Lab · iOS &amp; Android
+        </span>
+        <h1>
+          Small lab.<br />
+          Seriously <span class="hero-crimson">private</span> native apps.
+        </h1>
+        <p class="hero-lead">
+          <strong>Doomlabs</strong> builds fast, native iOS and Android software that respects your ownership—combining zero-trust privacy, self-hostable backends, and craft-level polish.
+        </p>
+
+        <div class="hero-cta-row">
+          <a class="btn btn-primary" href="#apps">Explore our apps</a>
+          <a class="btn btn-secondary" href="/changelog">View releases</a>
+          <a class="btn btn-ghost" href="/about">Meet Kuro &amp; the lab</a>
+        </div>
+
+        <div class="live-strip" aria-label="Latest software releases">
+          {sankaLatest && (
+            <ReleaseBadge
+              label="Sanka"
+              tag={sankaLatest.tag}
+              href={sankaLatest.url}
+              dotColor="#f1403c"
+            />
+          )}
+          {piksIosLatest && (
+            <ReleaseBadge
+              label="Piks iOS"
+              tag={piksIosLatest.tag}
+              href={piksIosLatest.url}
+              dotColor="#448aff"
+            />
+          )}
+          {piksAndroidLatest && (
+            <ReleaseBadge
+              label="Piks Android"
+              tag={piksAndroidLatest.tag}
+              href={piksAndroidLatest.url}
+              dotColor="#34d399"
+            />
+          )}
+        </div>
+      </div>
+
+      <div class="mascot-stage">
+        <div class="mascot-panel lab-card">
+          <div class="mascot-panel-bar">
+            <span class="mp-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="mono mp-id">LAB-01 // KURO</span>
+            <span class="mp-status"><i aria-hidden="true"></i>ONLINE</span>
+          </div>
+
+          <div class="mascot-canvas">
+            <MascotLogo size={172} label="Kuro, the Doomlabs mascot" />
+          </div>
+
+          <div class="mascot-specs">
+            <div class="spec-cell">
+              <span>Products</span>
+              <strong>Sanka &amp; Piks</strong>
+            </div>
+            <div class="spec-cell">
+              <span>Platforms</span>
+              <strong>iOS · Android</strong>
+            </div>
+            <div class="spec-cell">
+              <span>Trackers</span>
+              <strong class="spec-ok mono">0</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Products -->
+  <section class="section" id="apps" aria-labelledby="appsHeading">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+          Featured Software
+        </span>
+        <h2 id="appsHeading">Two flagship apps, built from scratch for mobile.</h2>
+        <p>
+          Every Doomlabs app is written natively in SwiftUI for Apple platforms and Kotlin + Jetpack Compose for Android—with matching architecture and strict privacy defaults.
+        </p>
+      </div>
+
+      <div class="product-stack">
+        <!-- Sanka Showcase Card -->
+        <article class="product-panel lab-card product-panel-sanka">
+          <div class="product-info">
+            <div class="product-head">
+              <img class="product-icon" src={sanka.icon} width="54" height="54" alt="Sanka app icon" />
+              <div>
+                <div class="product-title-row">
+                  <h3>{sanka.name}</h3>
+                  {sankaLatest && <span class="tag-pill mono">{sankaLatest.tag}</span>}
+                </div>
+                <p class="product-sub">{sanka.subtitle}</p>
+              </div>
+            </div>
+
+            <p class="product-desc">{sanka.summary}</p>
+
+            <ul class="product-bullets">
+              {sanka.highlights.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+
+            <div class="product-platforms">
+              {sanka.platforms.map((p) => (
+                <span class="tag-pill">{p}</span>
+              ))}
+            </div>
+
+            <div class="product-actions">
+              <a class="btn btn-primary" style="--accent:#f1403c;--accent-hover:#dc2e2a;" href={sanka.href}>
+                Explore Sanka &rarr;
+              </a>
+              <StoreBadge kind="testflight" href={sanka.links.testflight} secondary />
+            </div>
+
+            <div class="product-foot-links">
+              <a href={sanka.links.githubMain} target="_blank" rel="noopener noreferrer">GitHub</a>
+              <span>&middot;</span>
+              <a href={sanka.legal.privacy}>Privacy</a>
+              <span>&middot;</span>
+              <a href={sanka.legal.terms}>Terms</a>
+              <span>&middot;</span>
+              <a href={sanka.legal.support}>Support</a>
+            </div>
+          </div>
+
+          <div class="product-visual">
+            <div class="phone-pair">
+              <PhoneFrame
+                os="ios"
+                compact
+                src="/apps/sanka/screen-ios-1x.webp"
+                srcset="/apps/sanka/screen-ios-1x.webp 280w, /apps/sanka/screen-ios.webp 768w"
+                sizes="(max-width: 600px) 44vw, 210px"
+                alt="Sanka live group map on iOS"
+                caption="iOS · Live Map"
+                fetchpriority="high"
+              />
+              <PhoneFrame
+                os="android"
+                compact
+                src="/apps/sanka/screen-android-1x.webp"
+                srcset="/apps/sanka/screen-android-1x.webp 280w, /apps/sanka/screen-android.webp 780w"
+                sizes="(max-width: 600px) 44vw, 202px"
+                alt="Sanka live driving telemetry and stats on Android"
+                caption="Android · Insights"
+              />
+            </div>
+          </div>
+        </article>
+
+        <!-- Piks Showcase Card -->
+        <article class="product-panel lab-card product-panel-piks product-panel-reverse">
+          <div class="product-visual">
+            <div class="phone-pair">
+              <PhoneFrame os="ios" compact caption="iOS · SwiftUI Timeline">
+                <PiksMockScreen variant="timeline" />
+              </PhoneFrame>
+              <PhoneFrame os="android" compact caption="Android · PIKS1 Vault">
+                <PiksMockScreen variant="vault" />
+              </PhoneFrame>
+            </div>
+          </div>
+
+          <div class="product-info">
+            <div class="product-head">
+              <div class="piks-icon-wrap">
+                <img src={piks.icon} width="38" height="38" alt="Piks app icon" />
+              </div>
+              <div>
+                <div class="product-title-row">
+                  <h3>{piks.name}</h3>
+                  {piksIosLatest && <span class="tag-pill mono">iOS {piksIosLatest.tag}</span>}
+                  {piksAndroidLatest && <span class="tag-pill mono">Android {piksAndroidLatest.tag}</span>}
+                </div>
+                <p class="product-sub">{piks.subtitle}</p>
+              </div>
+            </div>
+
+            <p class="product-desc">{piks.summary}</p>
+
+            <ul class="product-bullets product-bullets-blue">
+              {piks.highlights.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+
+            <div class="product-platforms">
+              {piks.platforms.map((p) => (
+                <span class="tag-pill">{p}</span>
+              ))}
+            </div>
+
+            <div class="product-actions">
+              <a class="btn btn-primary" style="--accent:#2563eb;--accent-hover:#1d4ed8;" href={piks.href}>
+                Explore Piks &rarr;
+              </a>
+              <StoreBadge
+                kind="github-ios"
+                href={piksIosLatest?.url ?? piks.links.githubIos}
+                kicker="Latest iOS .ipa"
+                label={piksIosLatest?.tag ?? 'piks-ios'}
+                secondary
+              />
+              <StoreBadge
+                kind="github-android"
+                href={piksAndroidLatest?.url ?? piks.links.githubAndroid}
+                kicker="Latest Android .apk"
+                label={piksAndroidLatest?.tag ?? 'piks-android'}
+                secondary
+              />
+            </div>
+
+            <div class="product-foot-links">
+              <a href={piks.links.githubIos} target="_blank" rel="noopener noreferrer">piks-ios</a>
+              <span>&middot;</span>
+              <a href={piks.links.githubAndroid} target="_blank" rel="noopener noreferrer">piks-android</a>
+              <span>&middot;</span>
+              <a href={piks.links.serverRepo} target="_blank" rel="noopener noreferrer">piks-server</a>
+              <span>&middot;</span>
+              <a href={piks.legal.privacy}>Privacy</a>
+              <span>&middot;</span>
+              <a href={piks.legal.support}>Support</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Studio Philosophy -->
+  <section class="section" aria-labelledby="principlesHeading">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">
+          <span class="eyebrow-dot eyebrow-dot-ok" aria-hidden="true"></span>
+          How We Build
+        </span>
+        <h2 id="principlesHeading">Mischievous mascot. Disciplined engineering.</h2>
+        <p>
+          We build apps we actually run every day for our own families and photo libraries—with zero dark patterns and full transparency.
+        </p>
+      </div>
+
+      <div class="principles-grid">
+        <article class="lab-card principle-card">
+          <span class="p-num mono">01</span>
+          <h3>True Native Performance</h3>
+          <p>Pure SwiftUI on iOS/iPadOS and Kotlin + Jetpack Compose on Android. Hardware CryptoKit/BouncyCastle acceleration and 60–120fps scrolling.</p>
+        </article>
+        <article class="lab-card principle-card">
+          <span class="p-num mono">02</span>
+          <h3>Zero-Trust Privacy</h3>
+          <p>Whether it’s chunked PIKS1 AES-256-GCM vaults or zero-trust location admin isolation, servers never get keys or data they don’t need.</p>
+        </article>
+        <article class="lab-card principle-card">
+          <span class="p-num mono">03</span>
+          <h3>Self-Host or Managed Cloud</h3>
+          <p>Run your own Docker VPS at home, over Tailscale, or connect to managed Sanka Cloud—your infrastructure, your retention rules.</p>
+        </article>
+        <article class="lab-card principle-card">
+          <span class="p-num mono">04</span>
+          <h3>Open Builds &amp; Clear Releases</h3>
+          <p>Every iOS IPA and Android APK ships directly from automated GitHub Actions pipelines with predictable semantic build versions.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Recent Releases Feed -->
+  <section class="section" aria-labelledby="releasesHeading">
+    <div class="container">
+      <div class="releases-head">
+        <div>
+          <span class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            Shipping Log
+          </span>
+          <h2 id="releasesHeading" class="releases-title">Latest from the lab</h2>
+        </div>
+        <a class="btn btn-secondary btn-sm" href="/changelog">Full changelog &rarr;</a>
+      </div>
+
+      <div class="release-list">
+        {recentReleases.map((rel) => (
+          <a class="lab-card release-row" href={rel.url} target="_blank" rel="noopener noreferrer">
+            <div class="rr-left">
+              <span class:list={['rr-app', `rr-app-${rel.key}`]}>{rel.label}</span>
+              <span class="rr-tag mono">{rel.tag}</span>
+              <span class="rr-platform">{rel.platform}</span>
+            </div>
+            <div class="rr-right">
+              <span class="rr-assets mono">
+                {rel.assets.length} {rel.assets.length === 1 ? 'artifact' : 'artifacts'}
+              </span>
+              <time class="rr-date" datetime={rel.publishedAt}>{formatDate(rel.publishedAt)}</time>
+              <span class="rr-arrow" aria-hidden="true">&nearr;</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Studio CTA -->
+  <section class="section">
+    <div class="container">
+      <div class="lab-card cta-banner">
+        <div class="cta-left">
+          <MascotLogo size={68} decorative />
+          <div>
+            <h2>Questions, bug reports, or self-hosting help?</h2>
+            <p>Reach out anytime or open an issue directly on GitHub—Kuro watches the inbox.</p>
+          </div>
+        </div>
+        <div class="cta-actions">
+          <a class="btn btn-primary" href="/support">Support Hub</a>
+          <a class="btn btn-secondary" href={`mailto:${SITE.supportEmail}`}>{SITE.supportEmail}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero-section {
+    padding: clamp(24px, 4.5vw, 56px) 0 clamp(32px, 5vw, 60px);
+  }
+
+  .studio-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.85fr);
+    gap: clamp(28px, 5vw, 56px);
+    align-items: center;
+  }
+
+  .hero-copy {
+    display: grid;
+    gap: 18px;
+    justify-items: start;
+  }
+
+  .hero-copy h1 {
+    font-size: clamp(2.35rem, 5vw, 3.85rem);
+    font-weight: 800;
+    line-height: 1.03;
+    letter-spacing: -0.04em;
+  }
+
+  .hero-crimson {
+    color: var(--brand);
+  }
+
+  .hero-lead {
+    font-size: clamp(1.02rem, 1.45vw, 1.16rem);
+    color: var(--muted);
+    max-width: 50ch;
+    line-height: 1.64;
+  }
+
+  .hero-lead strong {
+    color: var(--text);
+  }
+
+  .hero-cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-top: 4px;
+  }
+
+  .live-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-top: 6px;
+  }
+
+  /* Kuro Specimen Card */
+  .mascot-stage {
+    display: flex;
+    justify-content: center;
+  }
+
+  .mascot-panel {
+    width: 100%;
+    max-width: 390px;
+    overflow: hidden;
+  }
+
+  .mascot-panel-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 11px 16px;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface-strong);
+    font-size: 0.74rem;
+    color: var(--muted);
+  }
+
+  .mp-dots {
+    display: inline-flex;
+    gap: 6px;
+  }
+
+  .mp-dots i {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--border-strong);
+    display: block;
+  }
+
+  .mp-dots i:first-child {
+    background: var(--brand);
+  }
+
+  .mp-id {
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+
+  .mp-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 700;
+    color: var(--ok);
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+  }
+
+  .mp-status i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--ok);
+    display: block;
+  }
+
+  .mascot-canvas {
+    padding: 36px 24px 28px;
+    display: grid;
+    place-items: center;
+    background-image: radial-gradient(var(--dot-grid) 1.3px, transparent 1.3px);
+    background-size: 18px 18px;
+  }
+
+  .mascot-specs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-top: 1px solid var(--border);
+    background: var(--surface-strong);
+  }
+
+  .spec-cell {
+    padding: 12px 14px;
+    display: grid;
+    gap: 2px;
+    border-right: 1px solid var(--border);
+  }
+
+  .spec-cell:last-child {
+    border-right: 0;
+  }
+
+  .spec-cell span {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  .spec-cell strong {
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .spec-ok {
+    color: var(--ok) !important;
+  }
+
+  /* Product Showcase Panels */
+  .product-stack {
+    display: grid;
+    gap: clamp(22px, 3.5vw, 34px);
+  }
+
+  .product-panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+    gap: clamp(24px, 4vw, 44px);
+    align-items: center;
+    padding: clamp(22px, 4vw, 40px);
+  }
+
+  .product-info {
+    display: grid;
+    gap: 16px;
+    align-content: start;
+  }
+
+  .product-head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .product-icon {
+    border-radius: 14px;
+    flex: none;
+    box-shadow: 0 8px 20px -10px rgba(0, 0, 0, 0.45);
+  }
+
+  .piks-icon-wrap {
+    width: 54px;
+    height: 54px;
+    border-radius: 14px;
+    background: #1e222a;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    display: grid;
+    place-items: center;
+    flex: none;
+    box-shadow: 0 8px 20px -10px rgba(0, 0, 0, 0.45);
+  }
+
+  .product-title-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .product-title-row h3 {
+    font-size: clamp(1.5rem, 2.6vw, 1.9rem);
+  }
+
+  .product-sub {
+    color: var(--muted);
+    font-size: 0.88rem;
+    font-weight: 560;
+    margin-top: 2px;
+  }
+
+  .product-desc {
+    color: var(--text-soft);
+    font-size: 0.98rem;
+    line-height: 1.62;
+  }
+
+  .product-bullets {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 8px;
+  }
+
+  .product-bullets li {
+    position: relative;
+    padding-left: 18px;
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+
+  .product-bullets li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 9px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #f1403c;
+  }
+
+  .product-bullets-blue li::before {
+    background: #448aff;
+  }
+
+  .product-platforms {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .product-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    padding-top: 4px;
+  }
+
+  .product-foot-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+
+  .product-foot-links a {
+    color: var(--muted);
+    font-weight: 580;
+  }
+  .product-foot-links a:hover {
+    color: var(--text);
+  }
+
+  .product-visual {
+    display: flex;
+    justify-content: center;
+    padding-block: 10px;
+  }
+
+  /* Principles */
+  .principles-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .principle-card {
+    padding: 22px;
+    display: grid;
+    gap: 10px;
+    align-content: start;
+  }
+
+  .p-num {
+    font-size: 0.76rem;
+    font-weight: 800;
+    color: var(--brand);
+    padding: 3px 8px;
+    border-radius: 7px;
+    background: var(--brand-tint);
+    border: 1px solid var(--brand-border);
+    justify-self: start;
+  }
+
+  .principle-card h3 {
+    font-size: 1.05rem;
+  }
+
+  .principle-card p {
+    color: var(--muted);
+    font-size: 0.89rem;
+    line-height: 1.58;
+  }
+
+  /* Releases Strip */
+  .releases-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 22px;
+  }
+
+  .releases-title {
+    margin-top: 10px;
+    font-size: clamp(1.55rem, 3vw, 2.15rem);
+  }
+
+  .release-list {
+    display: grid;
+    gap: 10px;
+  }
+
+  .release-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 18px;
+    border-radius: 15px;
+    color: var(--text);
+    transition: border-color 0.15s ease, transform 0.15s ease, background-color 0.15s ease;
+  }
+
+  .release-row:hover {
+    border-color: var(--accent-border);
+    background: var(--surface-hover);
+    transform: translateY(-1px);
+  }
+
+  .rr-left,
+  .rr-right {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .rr-app {
+    font-size: 0.82rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+  .rr-app-sanka {
+    background: var(--coral-tint);
+    color: var(--coral);
+  }
+  .rr-app-piks-ios {
+    background: var(--blue-tint);
+    color: var(--blue);
+  }
+  .rr-app-piks-android {
+    background: var(--ok-tint);
+    color: var(--ok);
+  }
+
+  .rr-tag {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .rr-platform,
+  .rr-assets,
+  .rr-date {
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+
+  .rr-arrow {
+    color: var(--muted);
+    font-weight: 700;
+  }
+
+  /* CTA Banner */
+  .cta-banner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: clamp(22px, 3.8vw, 34px);
+  }
+
+  .cta-left {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+
+  .cta-left h2 {
+    font-size: clamp(1.2rem, 2.2vw, 1.55rem);
+  }
+
+  .cta-left p {
+    margin-top: 4px;
+    color: var(--muted);
+    font-size: 0.92rem;
+  }
+
+  .cta-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  @media (max-width: 960px) {
+    .studio-hero,
+    .product-panel {
+      grid-template-columns: 1fr;
+    }
+    .product-panel-reverse .product-visual {
+      order: 2;
+    }
+    .principles-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 560px) {
+    .principles-grid {
+      grid-template-columns: 1fr;
+    }
+    .cta-left {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+</style>

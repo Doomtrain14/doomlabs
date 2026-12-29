@@ -1,0 +1,64 @@
+---
+import LegalLayout from '../../layouts/LegalLayout.astro';
+import { SITE } from '../../data/site';
+
+const toc = [
+  { id: 'data-collected', label: '1. Data We Collect' },
+  { id: 'privacy-controls', label: '2. Privacy Controls' },
+  { id: 'retention', label: '3. Retention & Deletion' },
+  { id: 'place-naming', label: '4. Map & Place Naming' },
+  { id: 'contact', label: '5. Contact' },
+];
+---
+
+<LegalLayout
+  title="Privacy Policy"
+  description="Privacy Policy for Sanka private friend and family location sharing on iOS and Android."
+  scopeLabel="Sanka"
+  scopeHref="/sanka"
+  scopeIcon="/apps/sanka/sanka-icon.svg"
+  accent="sanka"
+  updatedAt="December 29, 2026"
+  updatedIso="2026-12-29"
+  activeTab="privacy"
+  basePath="/sanka"
+  toc={toc}
+>
+  <p>Sanka is built for private, consent-based location sharing between friends and family.</p>
+
+  <h2 id="data-collected">1. Data We Collect</h2>
+  <ul>
+    <li>
+      <strong>Account information</strong>: Username, display name, password hash (Argon2id), and optional profile photo.
+    </li>
+    <li>
+      <strong>Location &amp; motion activity</strong>: GPS coordinates, speed, accuracy, and detected activity (walking, running, driving, stationary) solely to display live pins, path history, and place arrival/departure alerts (Bubbles) for groups you explicitly join and enable.
+    </li>
+    <li>
+      <strong>Device status</strong>: Battery level, charging state, network type, device model, OS version, and app version. Battery, network, and device details are shared only when sharing is active; your Sanka app version is visible in your private group member lists. Push notification tokens (APNs/FCM) are used to deliver alerts.
+    </li>
+    <li>
+      <strong>Messages &amp; notifications</strong>: Direct messages, private group chats, reactions, mute preferences, and inbox alerts. Group chat access follows membership: you can see messages sent after you join and lose access when you leave.
+    </li>
+  </ul>
+
+  <h2 id="privacy-controls">2. Privacy Controls &amp; Zero-Trust Visibility</h2>
+  <p>
+    Your location is only visible to members of private groups where you have enabled location sharing. Server administrators cannot view any user’s location, travel paths, or device telemetry unless explicitly shared inside a mutual private group. You can toggle sharing per group, pause sharing globally (including timed 1-hour or 4-hour pauses), clear your location history, or permanently delete your account inside <strong>Settings &rarr; Delete Account</strong>.
+  </p>
+
+  <h2 id="retention">3. Data Retention &amp; Deletion</h2>
+  <p>
+    Location history is automatically purged after your plan’s retention window (3 days on Free, 30 days on Pro, or the server administrator’s setting on self-hosted instances). Deleting your account permanently removes your profile, location points, segments, bubbles, messages, push tokens, and notifications.
+  </p>
+
+  <h2 id="place-naming">4. Map &amp; Place Naming Services</h2>
+  <p>
+    To name stops along your routes (e.g., nearby landmarks or neighborhoods), coordinates without user identities may be resolved via OpenStreetMap-based geocoding and routing services and cached by area.
+  </p>
+
+  <h2 id="contact">5. Contact</h2>
+  <p>
+    Privacy questions or data requests: <a href={`mailto:${SITE.supportEmail}`}>{SITE.supportEmail}</a>.
+  </p>
+</LegalLayout>

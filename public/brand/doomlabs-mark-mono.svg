@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none" shape-rendering="geometricPrecision">
+  <path d="M88 83Q105 81 105 64" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+  <path d="M105 51L113.5 65.5L105 62.5L96.5 65.5Z" fill="currentColor"/>
+  <path d="M17 22C29 23 38 30 43 40L18 55C14 44 14 31 17 22Z" fill="currentColor"/>
+  <path d="M89 22C77 23 68 30 63 40L88 55C92 44 92 31 89 22Z" fill="currentColor"/>
+  <path fill="currentColor" fill-rule="evenodd" d="M53 37A39 32 0 1 0 53 101A39 32 0 1 0 53 37ZM36.5 57.8A8.6 10.2 0 1 0 36.5 78.2A8.6 10.2 0 1 0 36.5 57.8ZM69.5 57.8A8.6 10.2 0 1 0 69.5 78.2A8.6 10.2 0 1 0 69.5 57.8Z"/>
+</svg>

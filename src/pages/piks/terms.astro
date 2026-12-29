@@ -1,0 +1,47 @@
+---
+import LegalLayout from '../../layouts/LegalLayout.astro';
+import { SITE } from '../../data/site';
+
+const toc = [
+  { id: 'usage', label: '1. Software Usage' },
+  { id: 'vault-keys', label: '2. Vault Keys & Backups' },
+  { id: 'server', label: '3. Self-Hosted Responsibility' },
+  { id: 'contact', label: '4. Contact' },
+];
+---
+
+<LegalLayout
+  title="Terms of Service"
+  description="Terms of Service for Piks iOS and Piks Android mobile clients."
+  scopeLabel="Piks"
+  scopeHref="/piks"
+  scopeIcon="/apps/piks/piks-icon.svg"
+  accent="piks"
+  updatedAt="December 29, 2026"
+  updatedIso="2026-12-29"
+  activeTab="terms"
+  basePath="/piks"
+  toc={toc}
+>
+  <p>By installing or using Piks iOS or Piks Android, you agree to these Terms.</p>
+
+  <h2 id="usage">1. Software Usage</h2>
+  <p>
+    Piks clients are provided free of charge for connecting to your own or an authorized self-hosted Piks Server instance. The software is provided &ldquo;as is,&rdquo; without warranties of any kind.
+  </p>
+
+  <h2 id="vault-keys">2. Zero-Knowledge Vault Keys &amp; Backups</h2>
+  <p>
+    Because Piks uses zero-knowledge <code>PIKS1</code> encryption, neither Doomlabs nor your server administrator can recover a forgotten Vault passphrase or decrypt encrypted media without your key. Always maintain independent backups of your media library and Vault passphrase.
+  </p>
+
+  <h2 id="server">3. Self-Hosted Responsibility</h2>
+  <p>
+    You and your server administrator are responsible for securing your Piks Server (including TLS/HTTPS certificates, storage durability, user quotas, and access policies) and complying with applicable laws for content stored on your instance.
+  </p>
+
+  <h2 id="contact">4. Contact</h2>
+  <p>
+    Questions regarding Piks: <a href={`mailto:${SITE.supportEmail}`}>{SITE.supportEmail}</a>.
+  </p>
+</LegalLayout>

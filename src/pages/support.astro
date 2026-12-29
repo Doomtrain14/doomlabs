@@ -1,0 +1,48 @@
+---
+import LegalLayout from '../layouts/LegalLayout.astro';
+import { SITE } from '../data/site';
+
+const toc = [
+  { id: 'app-support', label: 'Choose an App' },
+  { id: 'email', label: 'Direct Email' },
+  { id: 'github', label: 'Bug Reports & Source' },
+];
+---
+
+<LegalLayout
+  title="Support Hub"
+  description="Unified support hub for Doomlabs apps—including Sanka and Piks on iOS and Android."
+  scopeLabel="Doomlabs Studio"
+  scopeHref="/"
+  scopeIcon="/favicon.svg"
+  accent="studio"
+  updatedAt="December 29, 2026"
+  updatedIso="2026-12-29"
+  activeTab="support"
+  basePath=""
+  toc={toc}
+>
+  <p>Need help with a Doomlabs app? Jump to the dedicated support guide below or contact us directly.</p>
+
+  <h2 id="app-support">Choose an App</h2>
+  <ul>
+    <li>
+      <a href="/sanka/support"><strong>Sanka Support</strong></a> — TestFlight beta access, subscriptions &amp; Restore Purchases, background location setup, account deletion, and Docker self-hosting.
+    </li>
+    <li>
+      <a href="/piks/support"><strong>Piks Support</strong></a> — Free iOS <code>.ipa</code> sideloading (Sideloadly / SideStore), Android Release APK background backup setup, and Encryption Vault troubleshooting.
+    </li>
+  </ul>
+
+  <h2 id="email">Direct Email</h2>
+  <p>
+    Email <a href={`mailto:${SITE.supportEmail}`}>{SITE.supportEmail}</a> with the app name, platform (iOS or Android), app version, and a short description of what happened.
+  </p>
+
+  <h2 id="github">Bug Reports &amp; Source</h2>
+  <ul>
+    <li>Sanka: <a href="https://github.com/Doomtrain14/sanka/issues" target="_blank" rel="noopener noreferrer">github.com/Doomtrain14/sanka/issues</a></li>
+    <li>Piks iOS: <a href="https://github.com/Doomtrain14/piks-ios/issues" target="_blank" rel="noopener noreferrer">github.com/Doomtrain14/piks-ios/issues</a></li>
+    <li>Piks Android: <a href="https://github.com/Doomtrain14/piks-android/issues" target="_blank" rel="noopener noreferrer">github.com/Doomtrain14/piks-android/issues</a></li>
+  </ul>
+</LegalLayout>

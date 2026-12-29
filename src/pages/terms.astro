@@ -1,0 +1,48 @@
+---
+import LegalLayout from '../layouts/LegalLayout.astro';
+import { SITE } from '../data/site';
+
+const toc = [
+  { id: 'scope', label: '1. Website Scope' },
+  { id: 'app-terms', label: '2. App-Specific Terms' },
+  { id: 'open-source', label: '3. Open-Source Software' },
+  { id: 'contact', label: '4. Contact' },
+];
+---
+
+<LegalLayout
+  title="Terms of Service"
+  description="Doomlabs Studio Terms of Service for doomlabs.cc and links to Sanka and Piks terms."
+  scopeLabel="Doomlabs Studio"
+  scopeHref="/"
+  scopeIcon="/favicon.svg"
+  accent="studio"
+  updatedAt="December 29, 2026"
+  updatedIso="2026-12-29"
+  activeTab="terms"
+  basePath=""
+  toc={toc}
+>
+  <p>Welcome to <strong>doomlabs.cc</strong>. By using this site or downloading software published by Doomlabs, you agree to these terms.</p>
+
+  <h2 id="scope">1. Website Scope</h2>
+  <p>
+    This website showcases Doomlabs software products, links to official release artifacts and beta channels, and publishes documentation and legal notices for each app.
+  </p>
+
+  <h2 id="app-terms">2. App-Specific Terms</h2>
+  <ul>
+    <li><a href="/sanka/terms"><strong>Sanka Terms of Service</strong></a> — Consent-based location sharing and App Store / Google Play subscription billing terms.</li>
+    <li><a href="/piks/terms"><strong>Piks Terms of Service</strong></a> — Self-hosted client usage and zero-knowledge Vault key responsibility.</li>
+  </ul>
+
+  <h2 id="open-source">3. Open-Source Software</h2>
+  <p>
+    Source code published under <a href={SITE.githubProfile} target="_blank" rel="noopener noreferrer">github.com/Doomtrain14</a> is governed by each repository’s respective license and documentation. Software is provided &ldquo;as is,&rdquo; without warranty of any kind.
+  </p>
+
+  <h2 id="contact">4. Contact</h2>
+  <p>
+    General inquiries: <a href={`mailto:${SITE.supportEmail}`}>{SITE.supportEmail}</a>.
+  </p>
+</LegalLayout>

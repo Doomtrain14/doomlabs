@@ -1,0 +1,68 @@
+---
+import LegalLayout from '../../layouts/LegalLayout.astro';
+import { SITE } from '../../data/site';
+
+const toc = [
+  { id: 'ios-install', label: 'iOS Sideloading (.ipa)' },
+  { id: 'android-install', label: 'Android APK & Backup' },
+  { id: 'vault-faq', label: 'Encryption Vault & Server' },
+  { id: 'contact', label: 'Contact & Issue Trackers' },
+];
+---
+
+<LegalLayout
+  title="Support"
+  description="Support, iOS sideloading instructions, Android backup troubleshooting, and GitHub issue links for Piks."
+  scopeLabel="Piks"
+  scopeHref="/piks"
+  scopeIcon="/apps/piks/piks-icon.svg"
+  accent="piks"
+  updatedAt="December 29, 2026"
+  updatedIso="2026-12-29"
+  activeTab="support"
+  basePath="/piks"
+  toc={toc}
+>
+  <p>Need help installing Piks iOS, configuring background uploads on Android, or connecting to your Piks Server?</p>
+
+  <h2 id="ios-install">iOS Sideloading (.ipa)</h2>
+  <ul>
+    <li>
+      <strong>Free Apple ID refresh</strong>: Free Apple IDs require refreshing sideloaded apps every 7 days and allow up to 3 active apps (10 App IDs). Using <strong>SideStore</strong> lets you refresh over Wi-Fi directly on your iPhone.
+    </li>
+    <li>
+      <strong>Main-app-only install</strong>: In <strong>Sideloadly</strong>, choose <em>Advanced Options &rarr; Remove App Extensions</em> if you want to conserve App IDs. This disables <em>Share to Piks</em> from the iOS share sheet while keeping full in-app backup and import.
+    </li>
+    <li>
+      <strong>Developer Mode</strong>: Enable <em>Settings &rarr; Privacy &amp; Security &rarr; Developer Mode</em>, restart your iPhone, and trust your developer profile in <em>Settings &rarr; General &rarr; VPN &amp; Device Management</em>.
+    </li>
+  </ul>
+
+  <h2 id="android-install">Android APK &amp; Background Backup</h2>
+  <ul>
+    <li>
+      <strong>Use Release APKs</strong>: Download the AOT-compiled <code>Piks-vX.Y.Z-release.apk</code> from GitHub Releases for full 60–120fps Compose scrolling performance.
+    </li>
+    <li>
+      <strong>Reliable background uploads</strong>: Allow photo/video and notification permissions and set Piks battery usage to <em>Unrestricted</em> so <code>WorkManager</code> backups run smoothly when charging or on Wi-Fi.
+    </li>
+  </ul>
+
+  <h2 id="vault-faq">Encryption Vault &amp; Self-Hosted Server</h2>
+  <ul>
+    <li>
+      <strong>In-App Diagnostics</strong>: Use <em>Settings &rarr; Diagnostics</em> inside Piks to verify server reachability, streaming Range support, and cache health.
+    </li>
+    <li>
+      <strong>Encrypted video thumbnails</strong>: Piks automatically repairs missing encrypted video thumbnails once your Vault is unlocked.
+    </li>
+  </ul>
+
+  <h2 id="contact">Contact &amp; Issue Trackers</h2>
+  <ul>
+    <li>Piks iOS issues: <a href="https://github.com/Doomtrain14/piks-ios/issues" target="_blank" rel="noopener noreferrer">github.com/Doomtrain14/piks-ios/issues</a></li>
+    <li>Piks Android issues: <a href="https://github.com/Doomtrain14/piks-android/issues" target="_blank" rel="noopener noreferrer">github.com/Doomtrain14/piks-android/issues</a></li>
+    <li>Piks Server: <a href="https://git.doomtrain.org/doomtrain/piks-server" target="_blank" rel="noopener noreferrer">git.doomtrain.org/doomtrain/piks-server</a></li>
+    <li>Email support: <a href={`mailto:${SITE.supportEmail}`}>{SITE.supportEmail}</a></li>
+  </ul>
+</LegalLayout>

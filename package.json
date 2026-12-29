@@ -1,0 +1,30 @@
+{
+  "name": "doomlabs-site",
+  "type": "module",
+  "version": "0.1.3",
+  "private": true,
+  "scripts": {
+    "version:sync": "node scripts/bump-version.mjs",
+    "version:bump": "node scripts/bump-version.mjs --bump",
+    "releases:fetch": "node scripts/fetch-releases.mjs",
+    "dev": "node scripts/bump-version.mjs && astro dev",
+    "build": "node scripts/bump-version.mjs --bump && astro build",
+    "build:no-bump": "node scripts/bump-version.mjs && astro build",
+    "preview": "astro preview",
+    "check": "astro check"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.4.0",
+    "@tailwindcss/vite": "^4.1.0",
+    "astro": "^5.10.0",
+    "tailwindcss": "^4.1.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.4",
+    "sharp": "^0.34.2",
+    "typescript": "^5.8.3"
+  },
+  "overrides": {
+    "@astrojs/language-server": "2.16.16"
+  }
+}

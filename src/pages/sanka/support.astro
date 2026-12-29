@@ -1,0 +1,55 @@
+---
+import LegalLayout from '../../layouts/LegalLayout.astro';
+import { SITE } from '../../data/site';
+
+const toc = [
+  { id: 'contact-support', label: 'Contact Support' },
+  { id: 'common-topics', label: 'Common Topics' },
+  { id: 'self-hosting', label: 'Self-Hosting & Source' },
+];
+---
+
+<LegalLayout
+  title="Support"
+  description="Support, troubleshooting, and subscription help for Sanka on iOS and Android."
+  scopeLabel="Sanka"
+  scopeHref="/sanka"
+  scopeIcon="/apps/sanka/sanka-icon.svg"
+  accent="sanka"
+  updatedAt="December 29, 2026"
+  updatedIso="2026-12-29"
+  activeTab="support"
+  basePath="/sanka"
+  toc={toc}
+>
+  <p>Need help with Sanka Cloud, TestFlight builds, subscriptions, self-hosting, or account issues?</p>
+
+  <h2 id="contact-support">Contact Support</h2>
+  <p>
+    Email us at <a href={`mailto:${SITE.supportEmail}`}>{SITE.supportEmail}</a> and include your username and app version (shown at the bottom of <strong>Settings</strong>, under <strong>About</strong>).
+  </p>
+
+  <h2 id="common-topics">Common Topics</h2>
+  <ul>
+    <li>
+      <strong>Join iOS Beta (TestFlight)</strong>: Install via <a href="https://testflight.apple.com/join/2hNzeQCY" target="_blank" rel="noopener noreferrer">testflight.apple.com/join/2hNzeQCY</a>.
+    </li>
+    <li>
+      <strong>Manage or Cancel Subscription</strong>: On iOS, open <em>Settings &rarr; Apple Account &rarr; Subscriptions &rarr; Sanka</em>. On Android, open <em>Google Play &rarr; Payments &amp; subscriptions &rarr; Subscriptions</em>.
+    </li>
+    <li>
+      <strong>Restore Purchases</strong>: Open Sanka &rarr; <em>Settings</em> &rarr; tap <em>Upgrade to Sanka Pro</em> (or <em>Sanka Pro Active</em>) &rarr; <em>Restore Purchases</em>.
+    </li>
+    <li>
+      <strong>Delete Account &amp; Data</strong>: Open Sanka &rarr; <em>Settings &rarr; Delete Account</em> to permanently erase your account and location history.
+    </li>
+    <li>
+      <strong>Background Location</strong>: On iOS, set <em>Settings &rarr; Sanka &rarr; Location</em> to <em>Always</em> and enable <em>Precise Location</em>. On Android, allow location <em>All the time</em> and disable battery restrictions for Sanka.
+    </li>
+  </ul>
+
+  <h2 id="self-hosting">Self-Hosting &amp; Source</h2>
+  <p>
+    For Docker Compose deployment guides, OpenAPI docs, or bug reports, visit <a href="https://github.com/Doomtrain14/sanka" target="_blank" rel="noopener noreferrer">github.com/Doomtrain14/sanka</a>.
+  </p>
+</LegalLayout>

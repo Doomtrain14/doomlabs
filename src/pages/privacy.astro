@@ -1,0 +1,52 @@
+---
+import LegalLayout from '../layouts/LegalLayout.astro';
+import { SITE } from '../data/site';
+
+const toc = [
+  { id: 'website', label: '1. doomlabs.cc Website' },
+  { id: 'apps', label: '2. App-Specific Policies' },
+  { id: 'contact', label: '3. Contact' },
+];
+---
+
+<LegalLayout
+  title="Privacy Policy"
+  description="Doomlabs Studio Privacy Policy for doomlabs.cc and links to per-app privacy policies for Sanka and Piks."
+  scopeLabel="Doomlabs Studio"
+  scopeHref="/"
+  scopeIcon="/favicon.svg"
+  accent="studio"
+  updatedAt="December 29, 2026"
+  updatedIso="2026-12-29"
+  activeTab="privacy"
+  basePath=""
+  toc={toc}
+>
+  <p>
+    Doomlabs builds privacy-first software. This page covers the <strong>doomlabs.cc</strong> website and links directly to the individual Privacy Policies for each Doomlabs application.
+  </p>
+
+  <h2 id="website">1. doomlabs.cc Website</h2>
+  <ul>
+    <li>
+      <strong>No analytics or ad trackers</strong>: <code>doomlabs.cc</code> is a static website with zero third-party tracking scripts, advertising pixels, or external font requests.
+    </li>
+    <li>
+      <strong>Local theme preference only</strong>: When you switch between Dark, Light, and System appearance, your choice is stored locally in your browser’s <code>localStorage</code> under <code>doomlabs-theme</code> and never transmitted to a server.
+    </li>
+    <li>
+      <strong>External links</strong>: Download buttons link to GitHub Releases or Apple TestFlight, which are governed by their respective privacy policies.
+    </li>
+  </ul>
+
+  <h2 id="apps">2. App-Specific Privacy Policies</h2>
+  <ul>
+    <li><a href="/sanka/privacy"><strong>Sanka Privacy Policy</strong></a> — Private friend &amp; family location sharing (iOS, iPadOS, Android).</li>
+    <li><a href="/piks/privacy"><strong>Piks Privacy Policy</strong></a> — Self-hosted zero-knowledge encrypted photo &amp; video library (iOS &amp; Android).</li>
+  </ul>
+
+  <h2 id="contact">3. Contact</h2>
+  <p>
+    Privacy inquiries for Doomlabs: <a href={`mailto:${SITE.supportEmail}`}>{SITE.supportEmail}</a>.
+  </p>
+</LegalLayout>

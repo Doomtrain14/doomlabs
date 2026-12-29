@@ -1,0 +1,58 @@
+---
+import LegalLayout from '../../layouts/LegalLayout.astro';
+import { SITE } from '../../data/site';
+
+const toc = [
+  { id: 'consent', label: '1. Consent-Based Sharing' },
+  { id: 'billing', label: '2. Subscriptions & Billing' },
+  { id: 'termination', label: '3. Account Termination' },
+  { id: 'contact', label: '4. Contact' },
+];
+---
+
+<LegalLayout
+  title="Terms of Service"
+  description="Terms of Service and subscription billing terms for Sanka on iOS and Android."
+  scopeLabel="Sanka"
+  scopeHref="/sanka"
+  scopeIcon="/apps/sanka/sanka-icon.svg"
+  accent="sanka"
+  updatedAt="December 29, 2026"
+  updatedIso="2026-12-29"
+  activeTab="terms"
+  basePath="/sanka"
+  toc={toc}
+>
+  <p>By using Sanka, you agree to these Terms of Service.</p>
+
+  <h2 id="consent">1. Consent-Based Location Sharing</h2>
+  <p>
+    Sanka may only be used with the knowledge and explicit consent of every person sharing their location. Secret tracking, stalking, or unauthorized monitoring is strictly prohibited and will result in account termination.
+  </p>
+
+  <h2 id="billing">2. Subscriptions &amp; Billing</h2>
+  <ul>
+    <li>
+      Sanka offers optional auto-renewable subscriptions (<strong>Sanka Pro Individual</strong> and <strong>Family plan (Circle Pass)</strong>) billed through your Apple App Store or Google Play account.
+    </li>
+    <li>
+      Subscriptions automatically renew unless canceled at least 24 hours before the end of the current billing period.
+    </li>
+    <li>
+      You can manage or cancel your subscription anytime in your device’s App Store or Google Play account settings.
+    </li>
+    <li>
+      Family plan (Circle Pass) unlocks Pro benefits for all members of one selected private group (up to 6 members) while the pass remains active.
+    </li>
+  </ul>
+
+  <h2 id="termination">3. Account Termination</h2>
+  <p>
+    You may permanently delete your account at any time inside the app under <strong>Settings &rarr; Delete Account</strong>.
+  </p>
+
+  <h2 id="contact">4. Contact</h2>
+  <p>
+    Support and billing inquiries: <a href={`mailto:${SITE.supportEmail}`}>{SITE.supportEmail}</a>.
+  </p>
+</LegalLayout>

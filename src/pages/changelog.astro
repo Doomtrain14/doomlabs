@@ -1,0 +1,302 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { RELEASES, formatBytes, formatDate } from '../data/apps';
+
+const entries = RELEASES.entries;
+const filters = [
+  { id: 'all', label: 'All Releases', count: entries.length },
+  { id: 'sanka', label: 'Sanka', count: entries.filter((e) => e.key === 'sanka').length },
+  { id: 'piks-ios', label: 'Piks iOS', count: entries.filter((e) => e.key === 'piks-ios').length },
+  { id: 'piks-android', label: 'Piks Android', count: entries.filter((e) => e.key === 'piks-android').length },
+];
+---
+
+<BaseLayout
+  title="Changelog & Releases"
+  description="Recent iOS and Android releases for Sanka, Piks iOS, and Piks Android built by Doomlabs."
+  accent="studio"
+>
+  <section class="section">
+    <div class="container">
+      <div class="cl-header">
+        <span class="eyebrow">
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+          Shipping Log
+        </span>
+        <h1>Changelog &amp; Releases</h1>
+        <p class="cl-lead">
+          Every build across <strong>Sanka</strong>, <strong>Piks iOS</strong>, and <strong>Piks Android</strong>—sourced directly from GitHub Releases with installable <code>.ipa</code> and <code>.apk</code> artifacts.
+        </p>
+
+        <div class="cl-filters" role="group" aria-label="Filter releases by app">
+          {filters.map((f, idx) => (
+            <button
+              type="button"
+              class:list={['cl-filter-btn', { active: idx === 0 }]}
+              data-filter={f.id}
+              aria-pressed={idx === 0 ? 'true' : 'false'}
+            >
+              <span>{f.label}</span>
+              <span class="cl-count mono">{f.count}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div class="cl-timeline" id="releaseTimeline">
+        {entries.map((rel) => (
+          <article class="lab-card cl-entry" data-key={rel.key}>
+            <div class="cl-entry-top">
+              <div class="cl-entry-id">
+                <span class:list={['cl-badge', `cl-badge-${rel.key}`]}>{rel.label}</span>
+                <h2 class="mono">{rel.tag}</h2>
+                <span class="tag-pill">{rel.platform}</span>
+              </div>
+              <time class="cl-date" datetime={rel.publishedAt}>{formatDate(rel.publishedAt)}</time>
+            </div>
+
+            {rel.highlights.length > 0 ? (
+              <ul class="cl-highlights">
+                {rel.highlights.map((h) => (
+                  <li>{h}</li>
+                ))}
+              </ul>
+            ) : (
+              <p class="cl-fallback">
+                Automated CI build published for <strong>{rel.label}</strong> ({rel.platform}). View the commit diff or full release notes on GitHub.
+              </p>
+            )}
+
+            {rel.assets.length > 0 && (
+              <div class="cl-assets" aria-label={`Download artifacts for ${rel.label} ${rel.tag}`}>
+                {rel.assets.map((asset) => (
+                  <a class="cl-asset-pill" href={asset.downloadUrl} target="_blank" rel="noopener noreferrer">
+                    <span class="mono">{asset.name}</span>
+                    {asset.size > 0 && <span class="cl-asset-size">{formatBytes(asset.size)}</span>}
+                  </a>
+                ))}
+              </div>
+            )}
+
+            <div class="cl-entry-foot">
+              <a href={rel.url} target="_blank" rel="noopener noreferrer">Release on GitHub &nearr;</a>
+              {rel.compareUrl && (
+                <>
+                  <span>&middot;</span>
+                  <a href={rel.compareUrl} target="_blank" rel="noopener noreferrer">Compare diff &nearr;</a>
+                </>
+              )}
+              <span>&middot;</span>
+              <a href={rel.productId === 'sanka' ? '/sanka' : '/piks'}>Product page</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script is:inline>
+  (() => {
+    const buttons = document.querySelectorAll('.cl-filter-btn');
+    const items = document.querySelectorAll('.cl-entry');
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.getAttribute('data-filter');
+        buttons.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('active', active);
+          b.setAttribute('aria-pressed', String(active));
+        });
+        items.forEach((el) => {
+          const show = filter === 'all' || el.getAttribute('data-key') === filter;
+          el.hidden = !show;
+        });
+      });
+    });
+  })();
+</script>
+
+<style>
+  .cl-header {
+    display: grid;
+    gap: 14px;
+    justify-items: start;
+    margin-bottom: 28px;
+  }
+
+  .cl-header h1 {
+    font-size: clamp(2rem, 4.2vw, 3rem);
+  }
+
+  .cl-lead {
+    color: var(--muted);
+    max-width: 58ch;
+    font-size: 1rem;
+  }
+
+  .cl-lead strong {
+    color: var(--text);
+  }
+
+  .cl-lead code {
+    font-family: var(--font-mono);
+    font-size: 0.88em;
+    padding: 1px 6px;
+    border-radius: 6px;
+    background: var(--surface-strong);
+    border: 1px solid var(--border);
+    color: var(--text);
+  }
+
+  .cl-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 6px;
+  }
+
+  .cl-filter-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text-soft);
+    font: 640 0.84rem/1 var(--font-sans);
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  }
+
+  .cl-filter-btn:hover {
+    border-color: var(--border-strong);
+    color: var(--text);
+  }
+
+  .cl-filter-btn.active {
+    background: var(--brand);
+    border-color: var(--brand);
+    color: #ffffff;
+  }
+
+  .cl-count {
+    font-size: 0.72rem;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: rgba(128, 128, 128, 0.18);
+  }
+
+  .cl-filter-btn.active .cl-count {
+    background: rgba(255, 255, 255, 0.22);
+  }
+
+  .cl-timeline {
+    display: grid;
+    gap: 14px;
+  }
+
+  .cl-entry {
+    padding: clamp(18px, 3vw, 26px);
+    display: grid;
+    gap: 14px;
+  }
+
+  .cl-entry-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .cl-entry-id {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .cl-entry-id h2 {
+    font-size: 1.15rem;
+  }
+
+  .cl-badge {
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+  .cl-badge-sanka {
+    background: var(--coral-tint);
+    color: var(--coral);
+  }
+  .cl-badge-piks-ios {
+    background: var(--blue-tint);
+    color: var(--blue);
+  }
+  .cl-badge-piks-android {
+    background: var(--ok-tint);
+    color: var(--ok);
+  }
+
+  .cl-date {
+    font-size: 0.84rem;
+    color: var(--muted);
+    font-weight: 560;
+  }
+
+  .cl-highlights {
+    margin: 0;
+    padding-left: 1.25rem;
+    display: grid;
+    gap: 6px;
+    color: var(--text-soft);
+    font-size: 0.92rem;
+  }
+
+  .cl-fallback {
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+
+  .cl-assets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .cl-asset-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 11px;
+    border-radius: 10px;
+    background: var(--surface-strong);
+    border: 1px solid var(--border);
+    color: var(--text-soft);
+    font-size: 0.78rem;
+    transition: border-color 0.15s ease, color 0.15s ease;
+  }
+
+  .cl-asset-pill:hover {
+    border-color: var(--accent-border);
+    color: var(--text);
+  }
+
+  .cl-asset-size {
+    color: var(--muted);
+    font-size: 0.72rem;
+  }
+
+  .cl-entry-foot {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+</style>

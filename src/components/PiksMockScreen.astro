@@ -1,0 +1,575 @@
+---
+interface Props {
+  variant?: 'timeline' | 'vault' | 'lightbox';
+}
+
+const { variant = 'timeline' } = Astro.props;
+---
+
+{variant === 'timeline' && (
+  <div class="piks-screen" aria-label="Piks iOS encrypted photo timeline preview">
+    <div class="pk-status">
+      <span>9:41</span>
+      <span class="pk-status-r">5G · 94%</span>
+    </div>
+
+    <div class="pk-topbar">
+      <div class="pk-search">
+        <img src="/apps/piks/piks-icon.svg" width="14" height="14" alt="" />
+        <span>Search photos, places, tags</span>
+      </div>
+      <span class="pk-vault-pill" title="Vault unlocked">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" width="10" height="10" aria-hidden="true">
+          <rect x="4" y="10" width="16" height="11" rx="3" />
+          <path d="M8 10V7a4 4 0 0 1 8 0v3" />
+        </svg>
+        14m
+      </span>
+    </div>
+
+    <div class="pk-memory">
+      <div class="pk-mem-copy">
+        <span class="pk-mem-kicker">ON THIS DAY</span>
+        <strong>Kyoto · 2 years ago</strong>
+      </div>
+      <span class="pk-mem-count">18</span>
+    </div>
+
+    <div class="pk-day-head">
+      <span class="pk-day-title">Today · Dec 29</span>
+      <span class="pk-day-pill">6</span>
+    </div>
+
+    <div class="pk-grid">
+      <!-- Tile 1: sunset mountain -->
+      <div class="pk-tile pk-t1">
+        <svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="100" height="100" fill="#2A3454" />
+          <circle cx="72" cy="28" r="14" fill="#FBBF24" />
+          <path d="M0 78L34 40L64 72L82 54L100 74V100H0Z" fill="#182036" />
+          <path d="M0 84L44 52L76 86L100 70V100H0Z" fill="#101524" />
+        </svg>
+        <span class="pk-lock-dot" aria-hidden="true"></span>
+      </div>
+      <!-- Tile 2: video -->
+      <div class="pk-tile pk-t2">
+        <svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="100" height="100" fill="#183A4A" />
+          <circle cx="30" cy="30" r="18" fill="#34D399" fill-opacity="0.35" />
+          <path d="M0 68Q30 56 58 68T100 66V100H0Z" fill="#0F2735" />
+        </svg>
+        <span class="pk-dur">0:42</span>
+      </div>
+      <!-- Tile 3: selected tile -->
+      <div class="pk-tile pk-t3 pk-selected">
+        <svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="100" height="100" fill="#4C2640" />
+          <circle cx="52" cy="40" r="22" fill="#FB7185" fill-opacity="0.7" />
+          <rect x="0" y="68" width="100" height="32" fill="#251323" />
+        </svg>
+        <span class="pk-check">✓</span>
+      </div>
+      <!-- Tile 4 -->
+      <div class="pk-tile pk-t4">
+        <svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="100" height="100" fill="#20314F" />
+          <rect x="14" y="26" width="22" height="58" rx="2" fill="#3B82F6" fill-opacity="0.45" />
+          <rect x="42" y="18" width="26" height="66" rx="2" fill="#60A5FA" fill-opacity="0.55" />
+          <rect x="74" y="34" width="16" height="50" rx="2" fill="#93C5FD" fill-opacity="0.4" />
+        </svg>
+        <span class="pk-lock-dot" aria-hidden="true"></span>
+      </div>
+      <!-- Tile 5: selected tile -->
+      <div class="pk-tile pk-t5 pk-selected">
+        <svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="100" height="100" fill="#253A2E" />
+          <circle cx="50" cy="48" r="26" fill="#34D399" fill-opacity="0.45" />
+          <circle cx="50" cy="48" r="12" fill="#A7F3D0" />
+        </svg>
+        <span class="pk-check">✓</span>
+      </div>
+      <!-- Tile 6 -->
+      <div class="pk-tile pk-t6">
+        <svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="100" height="100" fill="#3E2E22" />
+          <circle cx="50" cy="45" r="24" fill="#F59E0B" fill-opacity="0.55" />
+          <path d="M0 78H100V100H0Z" fill="#211812" />
+        </svg>
+        <span class="pk-dur">1:18</span>
+      </div>
+    </div>
+
+    <div class="pk-day-head">
+      <span class="pk-day-title">Yesterday · Dec 28</span>
+      <span class="pk-day-pill">14</span>
+    </div>
+
+    <div class="pk-grid pk-grid-bottom">
+      <div class="pk-tile">
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+          <rect width="100" height="100" fill="#1F2942" />
+          <circle cx="66" cy="34" r="14" fill="#93C5FD" />
+          <path d="M0 72L45 48L100 76V100H0Z" fill="#111829" />
+        </svg>
+      </div>
+      <div class="pk-tile">
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+          <rect width="100" height="100" fill="#3A2438" />
+          <circle cx="38" cy="36" r="16" fill="#F472B6" fill-opacity="0.55" />
+          <path d="M0 74L54 52L100 74V100H0Z" fill="#1D111C" />
+        </svg>
+      </div>
+      <div class="pk-tile">
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+          <rect width="100" height="100" fill="#1E3835" />
+          <circle cx="54" cy="40" r="18" fill="#2DD4BF" fill-opacity="0.5" />
+          <path d="M0 78H100V100H0Z" fill="#0F211F" />
+        </svg>
+      </div>
+    </div>
+
+    <div class="pk-dock">
+      <div class="pk-dock-top">
+        <span>2 selected · PIKS1 E2EE</span>
+        <span class="pk-del-pill">Delete</span>
+      </div>
+      <div class="pk-dock-actions">
+        <span>Fav</span>
+        <span>Tag</span>
+        <span>Album</span>
+        <span>Share</span>
+      </div>
+    </div>
+  </div>
+)}
+
+{variant === 'vault' && (
+  <div class="piks-screen piks-screen-vault" aria-label="Piks Android encrypted video streaming and Vault status preview">
+    <div class="pk-status">
+      <span>9:41</span>
+      <span class="pk-status-r">Wi-Fi · 92%</span>
+    </div>
+
+    <div class="pk-lightbox-bar">
+      <span class="pk-back">&larr;</span>
+      <span class="pk-file">VID_20261229.mp4</span>
+      <span class="pk-e2ee-badge">PIKS1</span>
+    </div>
+
+    <div class="pk-video-stage">
+      <svg viewBox="0 0 220 200" fill="none" aria-hidden="true" class="pk-video-art">
+        <rect width="220" height="200" rx="14" fill="#1A2236" />
+        <circle cx="164" cy="46" r="24" fill="#FBBC04" fill-opacity="0.88" />
+        <path d="M0 148L58 84L118 134L154 98L220 154V200H0Z" fill="#243150" />
+        <path d="M0 166L86 112L152 162L220 132V200H0Z" fill="#131B2E" />
+        <circle cx="110" cy="96" r="24" fill="#111625" fill-opacity="0.82" stroke="#448AFF" stroke-width="2" />
+        <path d="M104 86L121 96L104 106Z" fill="#F8FAFC" />
+      </svg>
+      <div class="pk-scrub">
+        <span class="pk-scrub-bar"><i style="width:42%"></i></span>
+        <div class="pk-scrub-meta">
+          <span>0:18</span>
+          <span>1-RTT · AES-256-GCM</span>
+          <span>0:42</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="pk-vault-card">
+      <div class="pk-vc-head">
+        <span class="pk-vc-dot"></span>
+        <strong>Zero-Knowledge Vault</strong>
+        <span class="pk-vc-tag">Argon2id</span>
+      </div>
+      <div class="pk-vc-rows">
+        <div><span>Cipher</span><strong>AES-256-GCM · 1 MiB</strong></div>
+        <div><span>Stream cache</span><strong>RAM LRU + 6 MiB ahead</strong></div>
+        <div><span>Auto backup</span><strong>Photos + Storage Saver</strong></div>
+      </div>
+    </div>
+
+    <div class="pk-filmstrip" aria-hidden="true">
+      <span class="pk-fs pk-fs1"></span>
+      <span class="pk-fs pk-fs2"></span>
+      <span class="pk-fs pk-fs3 pk-fs-active"></span>
+      <span class="pk-fs pk-fs4"></span>
+      <span class="pk-fs pk-fs5"></span>
+    </div>
+  </div>
+)}
+
+<style>
+  .piks-screen {
+    width: 100%;
+    height: 100%;
+    background: #1e222a;
+    color: #e2e8f0;
+    padding: 13% 6% 5%;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    font-family: var(--font-sans);
+    font-size: 9px;
+    user-select: none;
+  }
+
+  .pk-status {
+    display: flex;
+    justify-content: space-between;
+    font-size: 8px;
+    font-weight: 700;
+    color: #cbd5e1;
+    padding: 0 4px 2px;
+  }
+
+  .pk-status-r {
+    color: #94a3b8;
+  }
+
+  .pk-topbar {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .pk-search {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: #282c34;
+    border: 1px solid rgba(171, 178, 191, 0.14);
+    border-radius: 999px;
+    padding: 5px 8px;
+    color: #94a3b8;
+    font-size: 7.5px;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+
+  .pk-vault-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    padding: 4px 7px;
+    border-radius: 999px;
+    background: rgba(52, 211, 153, 0.16);
+    border: 1px solid rgba(52, 211, 153, 0.35);
+    color: #6ee7b7;
+    font-size: 7.5px;
+    font-weight: 700;
+  }
+
+  .pk-memory {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 7px 9px;
+    border-radius: 10px;
+    background: #262c3b;
+    border: 1px solid rgba(68, 138, 255, 0.25);
+  }
+
+  .pk-mem-copy {
+    display: grid;
+    gap: 1px;
+  }
+
+  .pk-mem-kicker {
+    font-size: 6.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #60a5fa;
+  }
+
+  .pk-mem-copy strong {
+    font-size: 8.5px;
+    color: #f1f5f9;
+  }
+
+  .pk-mem-count {
+    font-size: 8px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 999px;
+    background: rgba(68, 138, 255, 0.2);
+    color: #93c5fd;
+  }
+
+  .pk-day-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 2px 2px 0;
+  }
+
+  .pk-day-title {
+    font-size: 8.5px;
+    font-weight: 700;
+    color: #e2e8f0;
+  }
+
+  .pk-day-pill {
+    font-size: 7px;
+    font-weight: 700;
+    color: #94a3b8;
+    background: #282c34;
+    padding: 1px 6px;
+    border-radius: 999px;
+  }
+
+  .pk-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+  }
+
+  .pk-tile {
+    position: relative;
+    aspect-ratio: 1;
+    border-radius: 6px;
+    overflow: hidden;
+    background: #282c34;
+  }
+
+  .pk-tile svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .pk-selected {
+    box-shadow: inset 0 0 0 2px #448aff;
+  }
+
+  .pk-check {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: #448aff;
+    color: #ffffff;
+    font-size: 8px;
+    font-weight: 800;
+    display: grid;
+    place-items: center;
+  }
+
+  .pk-dur {
+    position: absolute;
+    right: 3px;
+    bottom: 3px;
+    padding: 1px 4px;
+    border-radius: 4px;
+    background: rgba(15, 23, 42, 0.8);
+    color: #f8fafc;
+    font-size: 6.5px;
+    font-weight: 700;
+  }
+
+  .pk-lock-dot {
+    position: absolute;
+    right: 4px;
+    top: 4px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #fbbf24;
+  }
+
+  .pk-dock {
+    margin-top: auto;
+    padding: 7px 8px;
+    border-radius: 12px;
+    background: #282d38;
+    border: 1px solid rgba(196, 214, 255, 0.14);
+    display: grid;
+    gap: 6px;
+  }
+
+  .pk-dock-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 7.5px;
+    font-weight: 700;
+    color: #cbd5e1;
+  }
+
+  .pk-del-pill {
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: #dc2626;
+    color: #fff;
+    font-size: 7px;
+    font-weight: 700;
+  }
+
+  .pk-dock-actions {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+    text-align: center;
+  }
+
+  .pk-dock-actions span {
+    padding: 3px 0;
+    border-radius: 6px;
+    background: #1e222a;
+    color: #cbd5e1;
+    font-size: 7px;
+    font-weight: 600;
+  }
+
+  /* Vault / Lightbox variant */
+  .pk-lightbox-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 2px 2px 0;
+  }
+
+  .pk-back {
+    font-weight: 800;
+    color: #94a3b8;
+  }
+
+  .pk-file {
+    font-family: var(--font-mono);
+    font-size: 7.2px;
+    color: #cbd5e1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .pk-e2ee-badge {
+    font-family: var(--font-mono);
+    font-size: 6.5px;
+    font-weight: 800;
+    padding: 2px 5px;
+    border-radius: 4px;
+    background: rgba(251, 188, 4, 0.18);
+    color: #fbbf24;
+    border: 1px solid rgba(251, 188, 4, 0.36);
+  }
+
+  .pk-video-stage {
+    display: grid;
+    gap: 6px;
+  }
+
+  .pk-video-art {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    display: block;
+  }
+
+  .pk-scrub {
+    display: grid;
+    gap: 3px;
+  }
+
+  .pk-scrub-bar {
+    height: 3.5px;
+    border-radius: 999px;
+    background: #2c3344;
+    overflow: hidden;
+    display: block;
+  }
+
+  .pk-scrub-bar i {
+    display: block;
+    height: 100%;
+    background: #448aff;
+    border-radius: 999px;
+  }
+
+  .pk-scrub-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 6.5px;
+    color: #94a3b8;
+    font-family: var(--font-mono);
+  }
+
+  .pk-vault-card {
+    background: #252a35;
+    border: 1px solid rgba(196, 214, 255, 0.12);
+    border-radius: 10px;
+    padding: 8px;
+    display: grid;
+    gap: 6px;
+  }
+
+  .pk-vc-head {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 8px;
+  }
+
+  .pk-vc-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #34d399;
+  }
+
+  .pk-vc-tag {
+    margin-left: auto;
+    font-family: var(--font-mono);
+    font-size: 6.5px;
+    padding: 1px 5px;
+    border-radius: 4px;
+    background: rgba(68, 138, 255, 0.18);
+    color: #93c5fd;
+  }
+
+  .pk-vc-rows {
+    display: grid;
+    gap: 4px;
+  }
+
+  .pk-vc-rows div {
+    display: flex;
+    justify-content: space-between;
+    gap: 6px;
+    font-size: 7px;
+  }
+
+  .pk-vc-rows span {
+    color: #94a3b8;
+  }
+
+  .pk-vc-rows strong {
+    color: #e2e8f0;
+    font-weight: 600;
+  }
+
+  .pk-filmstrip {
+    margin-top: auto;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 4px;
+  }
+
+  .pk-fs {
+    height: 24px;
+    border-radius: 4px;
+    background: #2c3448;
+  }
+
+  .pk-fs1 { background: #334155; }
+  .pk-fs2 { background: #264653; }
+  .pk-fs3 { background: #2b4c7e; }
+  .pk-fs4 { background: #4a2d4b; }
+  .pk-fs5 { background: #283f35; }
+  .pk-fs-active {
+    box-shadow: 0 0 0 1.8px #448aff;
+  }
+</style>

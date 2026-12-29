@@ -1,0 +1,230 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import MascotLogo from '../components/MascotLogo.astro';
+import { SITE } from '../data/site';
+---
+
+<BaseLayout
+  title="About Doomlabs"
+  description="Meet Doomlabs and Kuro—the independent mobile software lab behind Sanka and Piks for iOS and Android."
+  accent="studio"
+>
+  <section class="section">
+    <div class="container about-grid">
+      <div class="about-copy">
+        <span class="eyebrow">
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+          About the Studio
+        </span>
+        <h1>Built in a tiny lab for people who care about their data.</h1>
+        <p class="about-lead">
+          <strong>Doomlabs</strong> (<span class="mono">doomlabs.cc</span>) is an independent mobile studio focused on crafting fast, native iOS and Android software that never treats users as the product.
+        </p>
+        <p class="about-body">
+          Both <strong>Sanka</strong> (private friend &amp; family location sharing) and <strong>Piks</strong> (zero-knowledge self-hosted photo &amp; video library) started from the same itch: everyday apps shouldn’t force you to choose between slick native mobile polish and real privacy.
+        </p>
+        <p class="about-body">
+          That’s why every Doomlabs app is written natively in <strong>SwiftUI</strong> and <strong>Kotlin + Jetpack Compose</strong>, ships transparently via automated CI builds, and gives you full control—whether you run your own Docker VPS or connect to managed Sanka Cloud.
+        </p>
+
+        <div class="about-actions">
+          <a class="btn btn-primary" href="/sanka">Explore Sanka</a>
+          <a class="btn btn-secondary" href="/piks">Explore Piks</a>
+          <a class="btn btn-ghost" href={SITE.githubProfile} target="_blank" rel="noopener noreferrer">GitHub &nearr;</a>
+        </div>
+      </div>
+
+      <aside class="lab-card kuro-card">
+        <div class="kuro-card-head">
+          <span class="mono">BRAND ASSET // KURO</span>
+          <span class="tag-pill">Flat Vector</span>
+        </div>
+
+        <div class="kuro-showcase">
+          <div class="kuro-tile kuro-tile-dark">
+            <MascotLogo size={108} label="Kuro mascot on dark surface" />
+            <span>Dark Lab</span>
+          </div>
+          <div class="kuro-tile kuro-tile-light">
+            <MascotLogo size={108} label="Kuro mascot on light surface" />
+            <span>Light</span>
+          </div>
+        </div>
+
+        <div class="kuro-bio">
+          <h2>Meet Kuro</h2>
+          <p>
+            Our mischievous little lab mascot—warm cream chibi face, dark ink ears with soft blush accents, sparkling dark-red eyes, and a cheeky crimson devil tail. Cute enough for your home screen, just evil enough to keep trackers out.
+          </p>
+          <div class="kuro-downloads">
+            <a class="tag-pill" href="/brand/doomlabs-mark.svg" download>Color SVG &darr;</a>
+            <a class="tag-pill" href="/brand/doomlabs-mark-mono.svg" download>Mono SVG &darr;</a>
+            <a class="tag-pill" href="/brand/doomlabs-wordmark.svg" download>Wordmark SVG &darr;</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="lab-card contact-card">
+        <div>
+          <h2>Get in touch</h2>
+          <p>Have feedback on Sanka or Piks, need help self-hosting, or spotted a bug? Drop us an email or open a GitHub issue.</p>
+        </div>
+        <div class="contact-links">
+          <a class="btn btn-primary" href={`mailto:${SITE.supportEmail}`}>{SITE.supportEmail}</a>
+          <a class="btn btn-secondary" href="/support">Support Hub</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .about-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.9fr);
+    gap: clamp(24px, 4.5vw, 52px);
+    align-items: start;
+  }
+
+  .about-copy {
+    display: grid;
+    gap: 16px;
+    justify-items: start;
+  }
+
+  .about-copy h1 {
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1.07;
+  }
+
+  .about-lead {
+    font-size: 1.08rem;
+    color: var(--text-soft);
+    line-height: 1.65;
+  }
+
+  .about-body {
+    color: var(--muted);
+    font-size: 0.96rem;
+    line-height: 1.68;
+  }
+
+  .about-body strong {
+    color: var(--text);
+  }
+
+  .about-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-top: 6px;
+  }
+
+  .kuro-card {
+    overflow: hidden;
+  }
+
+  .kuro-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 18px;
+    background: var(--surface-strong);
+    border-bottom: 1px solid var(--border);
+    font-size: 0.75rem;
+    color: var(--muted);
+    font-weight: 700;
+  }
+
+  .kuro-showcase {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .kuro-tile {
+    padding: 24px 12px 16px;
+    display: grid;
+    justify-items: center;
+    gap: 10px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .kuro-tile-dark {
+    background: #0b0f1a;
+    color: #9ba8c4;
+    --kuro-ear-stroke: #535a82;
+  }
+
+  .kuro-tile-light {
+    background: #f4f6fb;
+    color: #52637c;
+    --kuro-ear-stroke: #1e2030;
+  }
+
+  .kuro-bio {
+    padding: 20px;
+    display: grid;
+    gap: 10px;
+  }
+
+  .kuro-bio h2 {
+    font-size: 1.25rem;
+  }
+
+  .kuro-bio p {
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+
+  .kuro-downloads {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-top: 4px;
+  }
+
+  .kuro-downloads a:hover {
+    border-color: var(--accent-border);
+    color: var(--text);
+  }
+
+  .contact-card {
+    padding: clamp(22px, 4vw, 36px);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+  }
+
+  .contact-card h2 {
+    font-size: 1.4rem;
+  }
+
+  .contact-card p {
+    color: var(--muted);
+    margin-top: 6px;
+    max-width: 54ch;
+  }
+
+  .contact-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  @media (max-width: 900px) {
+    .about-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

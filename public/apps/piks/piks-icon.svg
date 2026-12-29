@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="red" x1="4" y1="4" x2="40" y2="22" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF5E57"/>
+      <stop offset="100%" stop-color="#FA2921"/>
+    </linearGradient>
+    <linearGradient id="amber" x1="42" y1="4" x2="60" y2="40" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFC933"/>
+      <stop offset="100%" stop-color="#FF7A00"/>
+    </linearGradient>
+    <linearGradient id="green" x1="60" y1="60" x2="24" y2="42" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#34D399"/>
+      <stop offset="100%" stop-color="#16A34A"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="4" y1="24" x2="22" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#60A5FA"/>
+      <stop offset="50%" stop-color="#448AFF"/>
+      <stop offset="100%" stop-color="#2563EB"/>
+    </linearGradient>
+    <linearGradient id="prism" x1="27" y1="27" x2="37" y2="37" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#448AFF"/>
+      <stop offset="100%" stop-color="#7C3AED"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="35.5" height="17.5" rx="3" fill="url(#red)"/>
+  <rect x="42.5" y="4" width="17.5" height="35.5" rx="3" fill="url(#amber)"/>
+  <rect x="24.5" y="42.5" width="35.5" height="17.5" rx="3" fill="url(#green)"/>
+  <rect x="4" y="24.5" width="17.5" height="35.5" rx="3" fill="url(#blue)"/>
+</svg>

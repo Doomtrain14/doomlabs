@@ -1,0 +1,64 @@
+---
+import { formatDate } from '../data/apps';
+
+interface Props {
+  label: string;
+  tag: string;
+  publishedAt?: string;
+  href: string;
+  dotColor?: string;
+}
+
+const { label, tag, publishedAt, href, dotColor = 'var(--ok)' } = Astro.props;
+---
+
+<a class="release-badge" href={href} target="_blank" rel="noopener noreferrer">
+  <span class="rb-dot" style={`background:${dotColor}`} aria-hidden="true"></span>
+  <span class="rb-label">{label}</span>
+  <span class="rb-tag mono">{tag}</span>
+  {publishedAt && <span class="rb-date">{formatDate(publishedAt)}</span>}
+</a>
+
+<style>
+  .release-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text-soft);
+    font-size: 0.78rem;
+    font-weight: 600;
+    transition: border-color 0.16s ease, background-color 0.16s ease, transform 0.15s ease;
+  }
+
+  .release-badge:hover {
+    border-color: var(--accent-border);
+    background: var(--surface-hover);
+    color: var(--text);
+    transform: translateY(-1px);
+  }
+
+  .rb-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    flex: none;
+  }
+
+  .rb-tag {
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: var(--surface-strong);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-size: 0.74rem;
+  }
+
+  .rb-date {
+    color: var(--muted);
+    font-weight: 500;
+  }
+</style>

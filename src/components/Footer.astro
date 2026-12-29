@@ -1,0 +1,163 @@
+---
+import MascotLogo from './MascotLogo.astro';
+import { SITE } from '../data/site';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid lab-card">
+      <div class="footer-brand">
+        <a class="footer-lockup" href="/">
+          <MascotLogo size={36} decorative />
+          <span>doomlabs<span class="footer-tld">.cc</span></span>
+        </a>
+        <p class="footer-desc">
+          Independent studio building fast, zero-trust mobile software for iOS and Android—designed for privacy, speed, and ownership.
+        </p>
+        <div class="footer-badges">
+          <span class="tag-pill mono">v{SITE.version}</span>
+          <a class="tag-pill" href={`mailto:${SITE.supportEmail}`}>{SITE.supportEmail}</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h3>Products</h3>
+        <ul>
+          <li><a href="/sanka">Sanka — Location Sharing</a></li>
+          <li><a href="/piks">Piks — Encrypted Photos</a></li>
+          <li><a href="/changelog">Changelog &amp; Releases</a></li>
+          <li><a href="/about">About Doomlabs</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>App Legal &amp; Support</h3>
+        <ul>
+          <li><a href="/sanka/privacy">Sanka Privacy Policy</a></li>
+          <li><a href="/sanka/terms">Sanka Terms &amp; Billing</a></li>
+          <li><a href="/sanka/support">Sanka Support</a></li>
+          <li><a href="/piks/privacy">Piks Privacy Policy</a></li>
+          <li><a href="/piks/support">Piks Support &amp; Sideloading</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>Studio</h3>
+        <ul>
+          <li><a href="/privacy">Studio Privacy Policy</a></li>
+          <li><a href="/terms">Studio Terms</a></li>
+          <li><a href="/support">Unified Support Hub</a></li>
+          <li><a href={SITE.githubProfile} target="_blank" rel="noopener noreferrer">GitHub (@Doomtrain14)</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; {year} {SITE.name} ({SITE.domain}). All rights reserved.</p>
+      <p class="footer-note">Zero third-party trackers. Self-hosted fonts &amp; static delivery.</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    padding: 40px 0 32px;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1.55fr repeat(3, minmax(0, 1fr));
+    gap: 28px;
+    padding: clamp(22px, 3.6vw, 34px);
+  }
+
+  .footer-brand {
+    display: grid;
+    gap: 12px;
+    align-content: start;
+  }
+
+  .footer-lockup {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.15rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: var(--text);
+  }
+
+  .footer-tld {
+    color: var(--brand);
+    font-weight: 700;
+  }
+
+  .footer-desc {
+    color: var(--muted);
+    font-size: 0.88rem;
+    line-height: 1.58;
+    max-width: 34ch;
+  }
+
+  .footer-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 2px;
+  }
+
+  .footer-col h3 {
+    font-size: 0.84rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+
+  .footer-col ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 8px;
+  }
+
+  .footer-col a {
+    color: var(--text-soft);
+    font-size: 0.88rem;
+    font-weight: 540;
+    transition: color 0.15s ease;
+  }
+
+  .footer-col a:hover {
+    color: var(--accent);
+  }
+
+  .footer-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 16px;
+    padding: 18px 6px 0;
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+
+  @media (max-width: 860px) {
+    .footer-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .footer-brand {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .footer-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

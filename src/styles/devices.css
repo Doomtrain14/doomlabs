@@ -1,0 +1,369 @@
+/* Photorealistic iPhone & Android hardware mockup frames (adapted from Sanka showcase) */
+
+.hero-stage {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px 6px 48px;
+}
+
+.stage-radar {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.stage-radar span {
+  position: absolute;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(96, 165, 250, 0.22);
+  opacity: 0;
+  animation: stageSonar 5.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+.stage-radar span:nth-child(2) {
+  border-color: rgba(241, 64, 60, 0.22);
+  animation-delay: 1.8s;
+}
+.stage-radar span:nth-child(3) {
+  border-color: rgba(52, 211, 153, 0.22);
+  animation-delay: 3.6s;
+}
+
+@keyframes stageSonar {
+  0% {
+    transform: scale(0.56);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.72;
+  }
+  100% {
+    transform: scale(1.48);
+    opacity: 0;
+  }
+}
+
+.float-chip {
+  position: absolute;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  font-size: 0.77rem;
+  font-weight: 560;
+  color: var(--text);
+  white-space: nowrap;
+  pointer-events: none;
+  animation: floatBob 4.8s ease-in-out infinite;
+}
+
+.float-chip strong {
+  font-weight: 700;
+}
+
+.float-chip-top {
+  top: -14px;
+  right: 8px;
+}
+
+.float-chip-bottom {
+  bottom: -4px;
+  left: 10px;
+  animation-delay: -2.4s;
+}
+
+.chip-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex: none;
+}
+.chip-emerald {
+  background: #10b981;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.24);
+}
+.chip-indigo {
+  background: #6366f1;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.24);
+}
+.chip-blue {
+  background: #448aff;
+  box-shadow: 0 0 0 3px rgba(68, 138, 255, 0.24);
+}
+.chip-crimson {
+  background: #e12d4b;
+  box-shadow: 0 0 0 3px rgba(225, 45, 75, 0.24);
+}
+
+@keyframes floatBob {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.phone-pair {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: clamp(12px, 2vw, 24px);
+  width: 100%;
+}
+
+.device-wrap {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  flex: 0 1 258px;
+  min-width: 0;
+}
+
+.device-wrap-compact {
+  flex: 0 1 210px;
+}
+
+.device-wrap-single {
+  flex: 0 1 264px;
+}
+
+.device-wrap-ios {
+  transform: translateY(-8px);
+  z-index: 2;
+}
+
+.device-wrap-android {
+  transform: translateY(12px);
+  z-index: 1;
+  flex-basis: 248px;
+}
+
+.device-wrap-compact.device-wrap-android {
+  flex-basis: 202px;
+}
+
+@media (hover: hover) {
+  .device-wrap:hover .device {
+    transform: translateY(-4px);
+  }
+}
+
+.device {
+  position: relative;
+  width: 100%;
+  --frame: 3px;
+  --bezel: 6.5px;
+  --screen-r: 28px;
+  --bezel-r: calc(var(--screen-r) + var(--bezel));
+  --outer-r: calc(var(--bezel-r) + var(--frame));
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.device-chassis {
+  position: relative;
+  z-index: 2;
+  padding: var(--frame);
+  border-radius: var(--outer-r);
+  box-shadow:
+    inset 0 1px 1.5px rgba(255, 255, 255, 0.4),
+    inset 0 -1px 1px rgba(0, 0, 0, 0.6),
+    0 0 0 1px rgba(196, 225, 255, 0.16),
+    0 26px 48px -10px rgba(0, 4, 14, 0.68),
+    0 10px 20px -4px rgba(0, 4, 14, 0.42);
+}
+[data-theme="light"] .device-chassis {
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.36),
+    inset 0 -1px 1px rgba(0, 0, 0, 0.52),
+    0 0 0 1px rgba(0, 0, 0, 0.34),
+    0 24px 44px -12px rgba(10, 22, 48, 0.28),
+    0 10px 18px -6px rgba(10, 22, 48, 0.14);
+}
+
+.device-bezel {
+  position: relative;
+  padding: var(--bezel);
+  border-radius: var(--bezel-r);
+  background: #0b0d12;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08),
+    inset 0 2px 4px rgba(0, 0, 0, 0.72);
+}
+
+.device-screen {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--screen-r);
+  background: #141824;
+  box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.3);
+}
+
+.device-screen > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.screen-glare {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+
+/* iPhone frame */
+.device-iphone {
+  --frame: 3.5px;
+  --bezel: 6.5px;
+  --screen-r: 29px;
+}
+
+.device-iphone .device-chassis {
+  background: #363c48;
+}
+
+.device-iphone .device-screen {
+  aspect-ratio: 768 / 1664;
+}
+
+.iphone-island {
+  position: absolute;
+  top: 1.6%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 28%;
+  height: 2.9%;
+  border-radius: 999px;
+  background: #06070a;
+  box-shadow: inset 0 0 0 0.7px rgba(255, 255, 255, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 11%;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.iphone-island .camera-lens {
+  width: 24%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #192a4f;
+  box-shadow: inset 0 0 0 0.6px rgba(255, 255, 255, 0.22);
+}
+
+.hw-btn {
+  position: absolute;
+  z-index: 1;
+  width: 3px;
+  border-radius: 2px;
+  background: #4d5462;
+  pointer-events: none;
+}
+.hw-action { left: -2.5px; top: 15.5%; height: 5%; border-radius: 2px 0 0 2px; }
+.hw-vol-up { left: -2.5px; top: 23%; height: 8.6%; border-radius: 2px 0 0 2px; }
+.hw-vol-down { left: -2.5px; top: 33.4%; height: 8.6%; border-radius: 2px 0 0 2px; }
+.hw-power { right: -2.5px; top: 26%; height: 12.5%; border-radius: 0 2px 2px 0; }
+
+/* Android frame */
+.device-android {
+  --frame: 3px;
+  --bezel: 6px;
+  --screen-r: 22px;
+}
+
+.device-android .device-chassis {
+  background: #3d434f;
+}
+
+.device-android .device-screen {
+  aspect-ratio: 780 / 1740;
+}
+
+.hw-a-power { right: -2.5px; top: 22.5%; height: 7.5%; border-radius: 0 2px 2px 0; }
+.hw-a-vol { right: -2.5px; top: 33.5%; height: 13.5%; border-radius: 0 2px 2px 0; }
+
+.android-earpiece {
+  position: absolute;
+  top: 2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 17%;
+  height: 2px;
+  border-radius: 999px;
+  background: #252932;
+  pointer-events: none;
+}
+
+.android-punchhole {
+  position: absolute;
+  top: 1.45%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4.8%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #07080b;
+  box-shadow: inset 0 0 0 0.8px rgba(255, 255, 255, 0.14);
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.android-punchhole .camera-lens {
+  width: 48%;
+  height: 48%;
+  border-radius: 50%;
+  background: #1d325d;
+}
+
+.device-caption {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 620;
+  color: var(--muted);
+}
+.device-caption svg {
+  width: 13px;
+  height: 13px;
+  color: var(--text);
+  opacity: 0.85;
+  flex: none;
+}
+
+@media (max-width: 560px) {
+  .float-chip {
+    display: none;
+  }
+  .device {
+    --frame: 2.2px;
+    --bezel: 4.5px;
+    --screen-r: 20px;
+  }
+  .device-android {
+    --screen-r: 16px;
+  }
+}

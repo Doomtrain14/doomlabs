@@ -1,0 +1,229 @@
+---
+/** A scrambled photo and the key to it. Without scripts you just get the photo. */
+import { SNAPSHOTS } from '../data/snapshots';
+---
+
+<div class="lock" id="photoLock">
+  <div class="print" role="img" aria-label={SNAPSHOTS[0].alt}>
+    {SNAPSHOTS.map((photo, i) => (
+      <svg class:list={['shot', { 'is-up': i === 0 }]} data-alt={photo.alt} viewBox="0 0 100 100" set:html={photo.art} />
+    ))}
+    <canvas width="20" height="20"></canvas>
+  </div>
+
+  <div class="lock-control">
+    <button type="button" class="btn btn-2" id="holdKey">
+      <svg class="key" viewBox="0 0 58 30" fill="none" aria-hidden="true">
+        <path d="M5 12L4 1Q11 2 15 6ZM23 12L24 1Q17 2 13 6Z" fill="currentColor" />
+        <path d="M26 14H56V25H49V20H44V25H38V20H26Z" fill="currentColor" />
+        <circle cx="14" cy="17" r="12" fill="currentColor" />
+        <g fill="var(--btn-2)"><ellipse cx="9.500" cy="17" rx="2.300" ry="3" /><ellipse cx="18.500" cy="17" rx="2.300" ry="3" /></g>
+      </svg>
+      <span>Hold the key</span>
+    </button>
+    <p aria-live="polite" id="lockStatus">This is all your server has.</p>
+  </div>
+</div>
+
+<style>
+  .print {
+    position: relative;
+    aspect-ratio: 1;
+    overflow: hidden;
+    border-radius: clamp(18px, 2.4vw, 34px);
+    background: #141a33;
+  }
+
+  .shot,
+  canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .shot:not(.is-up) {
+    visibility: hidden;
+  }
+
+  canvas {
+    image-rendering: pixelated;
+  }
+
+  .lock-control {
+    display: grid;
+    justify-items: start;
+    gap: 12px;
+    margin-top: 22px;
+  }
+
+  .lock-control p {
+    font-weight: 700;
+  }
+
+  #holdKey {
+    min-width: 14em;
+    justify-content: flex-start;
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+  }
+
+  .key {
+    width: 46px;
+    transition: transform 0.4s var(--spring);
+  }
+
+  .is-open .key {
+    transform: rotate(90deg);
+  }
+
+  :global(html:not(.js)) :is(.lock-control, canvas) {
+    display: none;
+  }
+</style>
+
+<script>
+  import { play } from '../scripts/sound';
+
+  const lock = document.querySelector<HTMLElement>('#photoLock');
+  const canvas = lock?.querySelector('canvas');
+  const paint = canvas?.getContext('2d');
+
+  if (lock && canvas && paint) {
+    const print = lock.querySelector<HTMLElement>('.print')!;
+    const shots = [...lock.querySelectorAll<SVGElement>('.shot')];
+    const button = lock.querySelector<HTMLButtonElement>('#holdKey')!;
+    const label = button.querySelector('span')!;
+    const status = lock.querySelector<HTMLElement>('#lockStatus')!;
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    const SIZE = canvas.width;
+    const SHADES = ['#2b55b8', '#6ba0ff', '#c9dcff', '#141a33', '#3f7cf4'];
+    const OPEN_MS = 850;
+    const SHUT_MS = 380;
+    /** A press shorter than this is a click, and a click leaves it open. */
+    const TAP_MS = 320;
+
+    const shade = () => SHADES[Math.floor(Math.random() * SHADES.length)];
+    // Blocks nearest the key go first, with enough luck mixed in to look messy.
+    const cells = Array.from({ length: SIZE * SIZE }, (_, i) => {
+      const x = i % SIZE;
+      const y = Math.floor(i / SIZE);
+      const distance = Math.hypot(x - SIZE * 0.2, y - SIZE) / Math.hypot(SIZE * 0.8, SIZE);
+      return { x, y, color: shade(), goesAt: distance * 0.62 + Math.random() * 0.36 };
+    });
+
+    let shown = 0;
+    let progress = 0;
+    let open = false;
+    let latched = false;
+    let frame = 0;
+    let before = 0;
+    let pressedAt = 0;
+    let pressing = false;
+    let ignoreClick = false;
+
+    function drawBlocks(moving: boolean) {
+      paint!.clearRect(0, 0, SIZE, SIZE);
+      for (const cell of cells) {
+        if (progress >= 1 || cell.goesAt < progress) continue;
+        if (moving && Math.random() < 0.2) cell.color = shade();
+        paint!.fillStyle = cell.color;
+        paint!.fillRect(cell.x, cell.y, 1, 1);
+      }
+    }
+
+    function tick(at: number) {
+      const step = (at - before) / (open ? OPEN_MS : SHUT_MS);
+      before = at;
+      progress = calm.matches ? Number(open) : Math.max(0, Math.min(1, progress + (open ? step : -step)));
+      const settled = progress === Number(open);
+      drawBlocks(!settled);
+      if (settled) {
+        frame = 0;
+        if (!open) nextShot();
+      } else {
+        frame = requestAnimationFrame(tick);
+      }
+    }
+
+    /** Swapped while it's fully scrambled, so each go shows a new picture. */
+    function nextShot() {
+      shots[shown].classList.remove('is-up');
+      shown = (shown + 1) % shots.length;
+      shots[shown].classList.add('is-up');
+    }
+
+    function describe() {
+      label.textContent = !open ? 'Hold the key' : latched ? 'Lock it again' : 'Let go to lock';
+      status.textContent = open ? 'This is what you see.' : 'This is all your server has.';
+      button.setAttribute('aria-pressed', String(open));
+      print.setAttribute('aria-label', open ? (shots[shown].dataset.alt ?? '') : 'A photo scrambled into coloured blocks');
+      lock!.classList.toggle('is-open', open);
+    }
+
+    function set(next: boolean) {
+      if (open !== next) {
+        open = next;
+        play(open ? 'unlock' : 'lock');
+        before = performance.now();
+        if (!frame) frame = requestAnimationFrame(tick);
+      }
+      describe();
+    }
+
+    let wasLatched = false;
+    function press() {
+      if (pressing) return;
+      pressing = true;
+      pressedAt = performance.now();
+      wasLatched = latched;
+      latched = false;
+      set(true);
+    }
+
+    function release() {
+      if (!pressing) return;
+      pressing = false;
+      latched = performance.now() - pressedAt < TAP_MS && !wasLatched;
+      set(latched);
+    }
+
+    button.addEventListener('pointerdown', (event) => {
+      if (event.button !== 0) return;
+      button.setPointerCapture(event.pointerId);
+      press();
+    });
+    button.addEventListener('pointerup', () => {
+      ignoreClick = pressing;
+      release();
+      setTimeout(() => (ignoreClick = false));
+    });
+    button.addEventListener('pointercancel', release);
+    button.addEventListener('contextmenu', (event) => event.preventDefault());
+
+    button.addEventListener('keydown', (event) => {
+      if (event.key !== ' ' && event.key !== 'Enter') return;
+      event.preventDefault();
+      press();
+    });
+    button.addEventListener('keyup', (event) => {
+      if (event.key !== ' ' && event.key !== 'Enter') return;
+      event.preventDefault();
+      release();
+    });
+    button.addEventListener('blur', release);
+
+    // Screen readers and voice control send a click with no press before it.
+    button.addEventListener('click', () => {
+      if (ignoreClick) return;
+      latched = !open;
+      set(latched);
+    });
+
+    drawBlocks(false);
+    describe();
+  }
+</script>

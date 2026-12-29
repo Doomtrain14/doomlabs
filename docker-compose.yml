@@ -1,0 +1,11 @@
+name: doomlabs
+
+services:
+  web:
+    build: .
+    image: doomlabs
+    container_name: doomlabs
+    restart: unless-stopped
+    ports:
+      # Localhost only. Pangolin is what faces the internet.
+      - "127.0.0.1:${DOOMLABS_PORT:-8070}:80"

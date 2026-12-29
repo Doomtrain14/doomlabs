@@ -1,0 +1,69 @@
+/*
+ * Moving between pages is a blink: the lids close on one page and open on the next.
+ * The @view-transition opt-in lives inline in BaseLayout. From here it can arrive
+ * after the first render, and the browser then drops the transition.
+ */
+
+::view-transition {
+  background: #1e2030;
+}
+
+::view-transition-image-pair(root) {
+  isolation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  animation: lids-close 0.2s cubic-bezier(0.5, 0, 0.9, 0.5) both;
+}
+
+::view-transition-new(root) {
+  animation: lids-open 0.42s 0.2s cubic-bezier(0.16, 0.9, 0.3, 1) both;
+}
+
+@keyframes lids-close {
+  from {
+    clip-path: ellipse(130% 110% at 50% 50%);
+  }
+  to {
+    clip-path: ellipse(90% 0% at 50% 50%);
+  }
+}
+
+@keyframes lids-open {
+  from {
+    clip-path: ellipse(90% 0% at 50% 50%);
+  }
+  to {
+    clip-path: ellipse(130% 110% at 50% 50%);
+  }
+}
+
+/* Switching the lights spreads out from the tail that was pulled. */
+.relighting::view-transition-old(root) {
+  animation: none;
+}
+
+.relighting::view-transition-new(root) {
+  animation: light-spread 0.7s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+@keyframes light-spread {
+  from {
+    clip-path: circle(0 at var(--pull-x, 90%) var(--pull-y, 100px));
+  }
+  to {
+    clip-path: circle(150vmax at var(--pull-x, 90%) var(--pull-y, 100px));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none !important;
+  }
+}

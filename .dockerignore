@@ -1,0 +1,9 @@
+.git
+.astro
+.env*
+node_modules
+dist
+*.tgz
+*.log
+README.md
+docker-compose.yml

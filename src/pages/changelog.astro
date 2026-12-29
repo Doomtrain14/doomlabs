@@ -1,302 +1,296 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { RELEASES, formatBytes, formatDate } from '../data/apps';
+import { APPS, RELEASES, formatBytes, formatDate, type ReleaseEntry } from '../data/apps';
+import { SITE } from '../data/site';
 
-const entries = RELEASES.entries;
+const names = { sanka: 'Sanka', 'piks-ios': 'Piks for iPhone', 'piks-android': 'Piks for Android' };
+const icons = Object.fromEntries(APPS.map((app) => [app.id, app.icon]));
+
+// GitHub fills in a bare "Full Changelog" link when a release has no notes.
+const isNote = (line: string) => !/^full changelog/i.test(line);
+
+function assetLabel(name: string) {
+  if (name.endsWith('.apk')) return 'Android .apk';
+  if (name.endsWith('.ipa')) return name.includes('unsigned') ? 'iPhone .ipa, unsigned' : name.includes('signed') ? 'iPhone .ipa, signed' : 'iPhone .ipa';
+  return name;
+}
+
+function tidy(entry: ReleaseEntry) {
+  const linked = entry.highlights.map((line) => line.match(/https?:\/\/\S+\/compare\/\S+/)?.[0]).find(Boolean);
+  return {
+    ...entry,
+    version: entry.tag.replace(/^v/, ''),
+    notes: [...new Set(entry.highlights.filter(isNote))],
+    compare: entry.compareUrl ?? linked,
+  };
+}
+
+const days = new Map<string, ReturnType<typeof tidy>[]>();
+for (const entry of RELEASES.entries) {
+  const day = formatDate(entry.publishedAt);
+  days.set(day, [...(days.get(day) ?? []), tidy(entry)]);
+}
+
+const count = (key: string) => RELEASES.entries.filter((entry) => entry.key === key).length;
 const filters = [
-  { id: 'all', label: 'All Releases', count: entries.length },
-  { id: 'sanka', label: 'Sanka', count: entries.filter((e) => e.key === 'sanka').length },
-  { id: 'piks-ios', label: 'Piks iOS', count: entries.filter((e) => e.key === 'piks-ios').length },
-  { id: 'piks-android', label: 'Piks Android', count: entries.filter((e) => e.key === 'piks-android').length },
+  { id: 'all', label: 'Everything', count: RELEASES.entries.length },
+  ...Object.entries(names).map(([id, label]) => ({ id, label, count: count(id) })),
 ];
 ---
 
 <BaseLayout
-  title="Changelog & Releases"
-  description="Recent iOS and Android releases for Sanka, Piks iOS, and Piks Android built by Doomlabs."
-  accent="studio"
+  title="Changelog"
+  description="Recent releases of Sanka and Piks for iPhone and Android, with downloads."
 >
-  <section class="section">
-    <div class="container">
-      <div class="cl-header">
-        <span class="eyebrow">
-          <span class="eyebrow-dot" aria-hidden="true"></span>
-          Shipping Log
-        </span>
-        <h1>Changelog &amp; Releases</h1>
-        <p class="cl-lead">
-          Every build across <strong>Sanka</strong>, <strong>Piks iOS</strong>, and <strong>Piks Android</strong>—sourced directly from GitHub Releases with installable <code>.ipa</code> and <code>.apk</code> artifacts.
-        </p>
+  <section class="wrap head">
+    <h1>What’s new, and when</h1>
+    <p class="lead">
+      The latest builds of Sanka and Piks, newest first. Downloads come straight from GitHub, where <a class="link" href={SITE.githubProfile}>the older ones live too</a>.
+    </p>
+    <div class="filters" role="group" aria-label="Show releases for">
+      {filters.map((filter, i) => (
+        <button type="button" class="filter eared" data-filter={filter.id} aria-pressed={i === 0 ? 'true' : 'false'}>
+          {filter.label} <span>{filter.count}</span>
+        </button>
+      ))}
+    </div>
+  </section>
 
-        <div class="cl-filters" role="group" aria-label="Filter releases by app">
-          {filters.map((f, idx) => (
-            <button
-              type="button"
-              class:list={['cl-filter-btn', { active: idx === 0 }]}
-              data-filter={f.id}
-              aria-pressed={idx === 0 ? 'true' : 'false'}
-            >
-              <span>{f.label}</span>
-              <span class="cl-count mono">{f.count}</span>
-            </button>
-          ))}
-        </div>
-      </div>
+  <div class="wrap">
+    <div class="log" id="log">
+      <svg class="tail" aria-hidden="true" fill="none">
+        <path class="tail-line" stroke="var(--crimson)" stroke-linecap="round" />
+        <path class="tail-spade" d="M0 34L-19 -4Q-8 4 0 -2Q8 4 19 -4Z" fill="var(--crimson)" stroke="var(--crimson)" stroke-width="5" stroke-linejoin="round" />
+      </svg>
 
-      <div class="cl-timeline" id="releaseTimeline">
-        {entries.map((rel) => (
-          <article class="lab-card cl-entry" data-key={rel.key}>
-            <div class="cl-entry-top">
-              <div class="cl-entry-id">
-                <span class:list={['cl-badge', `cl-badge-${rel.key}`]}>{rel.label}</span>
-                <h2 class="mono">{rel.tag}</h2>
-                <span class="tag-pill">{rel.platform}</span>
-              </div>
-              <time class="cl-date" datetime={rel.publishedAt}>{formatDate(rel.publishedAt)}</time>
-            </div>
-
-            {rel.highlights.length > 0 ? (
-              <ul class="cl-highlights">
-                {rel.highlights.map((h) => (
-                  <li>{h}</li>
-                ))}
-              </ul>
-            ) : (
-              <p class="cl-fallback">
-                Automated CI build published for <strong>{rel.label}</strong> ({rel.platform}). View the commit diff or full release notes on GitHub.
-              </p>
-            )}
-
-            {rel.assets.length > 0 && (
-              <div class="cl-assets" aria-label={`Download artifacts for ${rel.label} ${rel.tag}`}>
-                {rel.assets.map((asset) => (
-                  <a class="cl-asset-pill" href={asset.downloadUrl} target="_blank" rel="noopener noreferrer">
-                    <span class="mono">{asset.name}</span>
-                    {asset.size > 0 && <span class="cl-asset-size">{formatBytes(asset.size)}</span>}
-                  </a>
-                ))}
-              </div>
-            )}
-
-            <div class="cl-entry-foot">
-              <a href={rel.url} target="_blank" rel="noopener noreferrer">Release on GitHub &nearr;</a>
-              {rel.compareUrl && (
-                <>
-                  <span>&middot;</span>
-                  <a href={rel.compareUrl} target="_blank" rel="noopener noreferrer">Compare diff &nearr;</a>
-                </>
-              )}
-              <span>&middot;</span>
-              <a href={rel.productId === 'sanka' ? '/sanka' : '/piks'}>Product page</a>
-            </div>
-          </article>
+      <div class="days">
+        {[...days].map(([day, releases]) => (
+          <section class="day">
+            <h2>{day}</h2>
+            <ol>
+              {releases.map((release) => (
+                <li class:list={['release', { 'has-notes': release.notes.length }]} data-key={release.key}>
+                  <img src={icons[release.productId]} width="52" height="52" alt="" loading="lazy" />
+                  <div class="release-body">
+                    <h3>
+                      {names[release.key]} <span class="version">{release.version}</span>
+                    </h3>
+                    {release.notes.map((note) => <p class="note">{note}</p>)}
+                    <p class="links">
+                      {release.assets.map((asset) => (
+                        <a class="link" href={asset.downloadUrl} title={asset.name} target="_blank" rel="noopener noreferrer">
+                          {assetLabel(asset.name)}{asset.size > 0 && ` (${formatBytes(asset.size)})`}
+                        </a>
+                      ))}
+                      <a href={release.url} class="link" target="_blank" rel="noopener noreferrer">Release page</a>
+                      {release.compare && (
+                        <a href={release.compare} class="link" target="_blank" rel="noopener noreferrer">Code changes</a>
+                      )}
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </section>
         ))}
       </div>
     </div>
-  </section>
+  </div>
 </BaseLayout>
 
-<script is:inline>
-  (() => {
-    const buttons = document.querySelectorAll('.cl-filter-btn');
-    const items = document.querySelectorAll('.cl-entry');
-    buttons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const filter = btn.getAttribute('data-filter');
-        buttons.forEach((b) => {
-          const active = b === btn;
-          b.classList.toggle('active', active);
-          b.setAttribute('aria-pressed', String(active));
-        });
-        items.forEach((el) => {
-          const show = filter === 'all' || el.getAttribute('data-key') === filter;
-          el.hidden = !show;
-        });
-      });
-    });
-  })();
-</script>
-
 <style>
-  .cl-header {
+  .head {
     display: grid;
-    gap: 14px;
     justify-items: start;
-    margin-bottom: 28px;
+    gap: 22px;
+    padding-block: clamp(32px, 4vw, 64px) clamp(28px, 3vw, 44px);
   }
 
-  .cl-header h1 {
-    font-size: clamp(2rem, 4.2vw, 3rem);
+  .head h1 {
+    max-width: 12em;
+    padding-right: 1em;
+    font-size: clamp(2.6rem, 7.6vw, 8rem);
+    line-height: 1;
   }
 
-  .cl-lead {
-    color: var(--muted);
-    max-width: 58ch;
-    font-size: 1rem;
-  }
-
-  .cl-lead strong {
-    color: var(--text);
-  }
-
-  .cl-lead code {
-    font-family: var(--font-mono);
-    font-size: 0.88em;
-    padding: 1px 6px;
-    border-radius: 6px;
-    background: var(--surface-strong);
-    border: 1px solid var(--border);
-    color: var(--text);
-  }
-
-  .cl-filters {
+  .filters {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 6px;
+    gap: 14px 8px;
+    margin-top: 14px;
   }
 
-  .cl-filter-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 8px 14px;
-    border-radius: 999px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    color: var(--text-soft);
-    font: 640 0.84rem/1 var(--font-sans);
+  .filter {
+    position: relative;
+    isolation: isolate;
+    min-height: 46px;
+    padding: 8px 18px;
+    border: 0;
+    border-radius: 18px;
+    background: var(--ground);
+    color: var(--text);
+    font: 700 1.0625rem/1.2 var(--font-sans);
     cursor: pointer;
-    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
   }
 
-  .cl-filter-btn:hover {
-    border-color: var(--border-strong);
-    color: var(--text);
+  .filter:hover {
+    background: var(--ground-2);
   }
 
-  .cl-filter-btn.active {
-    background: var(--brand);
-    border-color: var(--brand);
-    color: #ffffff;
+  .filter[aria-pressed='true'] {
+    background: var(--btn);
+    color: var(--btn-text);
   }
 
-  .cl-count {
-    font-size: 0.72rem;
-    padding: 2px 7px;
-    border-radius: 999px;
-    background: rgba(128, 128, 128, 0.18);
+  .filter span {
+    font-weight: 500;
   }
 
-  .cl-filter-btn.active .cl-count {
-    background: rgba(255, 255, 255, 0.22);
+  .filter[aria-pressed='true']::before {
+    transform: translateY(-11px) rotate(-4deg);
+    transition: transform 0.55s var(--spring);
   }
 
-  .cl-timeline {
+  .filter[aria-pressed='true']::after {
+    transform: translateY(-11px) scaleX(-1) rotate(-4deg);
+    transition: transform 0.55s 0.04s var(--spring);
+  }
+
+  :global(html:not(.js)) :is(.filters, .tail) {
+    display: none;
+  }
+
+  .log {
+    position: relative;
     display: grid;
-    gap: 14px;
+    grid-template-columns: clamp(34px, 11vw, 170px) minmax(0, 1fr);
+    gap: clamp(14px, 3vw, 48px);
   }
 
-  .cl-entry {
-    padding: clamp(18px, 3vw, 26px);
+  .tail {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: clamp(34px, 11vw, 170px);
+    height: 100%;
+    overflow: visible;
+  }
+
+  .tail-line {
+    stroke-width: clamp(8px, 1vw, 15px);
+  }
+
+  .days {
+    grid-column: 2;
     display: grid;
-    gap: 14px;
+    gap: clamp(48px, 6vw, 92px);
   }
 
-  .cl-entry-top {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-  }
-
-  .cl-entry-id {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 10px;
-  }
-
-  .cl-entry-id h2 {
-    font-size: 1.15rem;
-  }
-
-  .cl-badge {
-    font-size: 0.78rem;
-    font-weight: 700;
-    padding: 4px 10px;
-    border-radius: 999px;
-  }
-  .cl-badge-sanka {
-    background: var(--coral-tint);
-    color: var(--coral);
-  }
-  .cl-badge-piks-ios {
-    background: var(--blue-tint);
-    color: var(--blue);
-  }
-  .cl-badge-piks-android {
-    background: var(--ok-tint);
-    color: var(--ok);
-  }
-
-  .cl-date {
-    font-size: 0.84rem;
-    color: var(--muted);
-    font-weight: 560;
-  }
-
-  .cl-highlights {
-    margin: 0;
-    padding-left: 1.25rem;
+  ol {
     display: grid;
-    gap: 6px;
-    color: var(--text-soft);
-    font-size: 0.92rem;
+    gap: clamp(26px, 2.6vw, 38px);
+    margin: clamp(22px, 2.6vw, 38px) 0 0;
+    padding: 0;
+    list-style: none;
   }
 
-  .cl-fallback {
-    color: var(--muted);
-    font-size: 0.9rem;
+  .release {
+    display: grid;
+    grid-template-columns: 52px minmax(0, 1fr);
+    gap: clamp(14px, 1.6vw, 24px);
   }
 
-  .cl-assets {
+  .release img {
+    border-radius: 13px;
+    transition: transform 0.6s var(--spring);
+  }
+
+  /* The tail knocks each icon upright as it goes by. */
+  .release.is-ahead img {
+    transform: rotate(-14deg) scale(0.86);
+  }
+
+  .version {
+    color: var(--quiet);
+  }
+
+  .note {
+    max-width: 62ch;
+    margin-top: 10px;
+    font-size: clamp(1.1rem, 1.45vw, 1.35rem);
+  }
+
+  .links {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
-  }
-
-  .cl-asset-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 6px 11px;
-    border-radius: 10px;
-    background: var(--surface-strong);
-    border: 1px solid var(--border);
-    color: var(--text-soft);
-    font-size: 0.78rem;
-    transition: border-color 0.15s ease, color 0.15s ease;
-  }
-
-  .cl-asset-pill:hover {
-    border-color: var(--accent-border);
-    color: var(--text);
-  }
-
-  .cl-asset-size {
-    color: var(--muted);
-    font-size: 0.72rem;
-  }
-
-  .cl-entry-foot {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    padding-top: 10px;
-    border-top: 1px solid var(--border);
-    font-size: 0.82rem;
-    color: var(--muted);
+    gap: 6px 22px;
+    margin-top: 8px;
   }
 </style>
+
+<script>
+  const log = document.querySelector<HTMLElement>('#log');
+  const line = log?.querySelector<SVGPathElement>('.tail-line');
+  const spade = log?.querySelector<SVGPathElement>('.tail-spade');
+  const svg = log?.querySelector<SVGSVGElement>('.tail');
+
+  if (log && line && spade && svg) {
+    const releases = [...log.querySelectorAll<HTMLElement>('.release')];
+    const days = [...log.querySelectorAll<HTMLElement>('.day')];
+    const buttons = [...document.querySelectorAll<HTMLButtonElement>('.filter')];
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+    /** Height of one bend. */
+    const BEND = 230;
+    let length = 0;
+    let queued = false;
+
+    function grow() {
+      const width = svg!.clientWidth;
+      const end = log!.clientHeight - 40;
+      const bends = Math.max(1, Math.round(end / BEND));
+      const step = end / bends;
+      const swing = width * 0.52;
+      let d = `M${width / 2} 0`;
+      for (let i = 0; i < bends; i++) {
+        const x = width / 2 + (i % 2 ? swing : -swing);
+        d += `C${x} ${step * (i + 0.34)} ${x} ${step * (i + 0.66)} ${width / 2} ${step * (i + 1)}`;
+      }
+      line!.setAttribute('d', d);
+      length = line!.getTotalLength();
+      draw();
+    }
+
+    function draw() {
+      queued = false;
+      const box = log!.getBoundingClientRect();
+      const reached = (window.innerHeight * 0.62 - box.top) / box.height;
+      const shown = length * (calm.matches ? 1 : Math.max(0.02, Math.min(1, reached)));
+      const tip = line!.getPointAtLength(shown);
+      const back = line!.getPointAtLength(Math.max(0, shown - 6));
+      const angle = Math.atan2(tip.y - back.y, tip.x - back.x) * (180 / Math.PI) - 90;
+      line!.style.strokeDasharray = `${shown} ${length}`;
+      spade!.setAttribute('transform', `translate(${tip.x} ${tip.y}) rotate(${angle})`);
+      for (const release of releases) {
+        release.classList.toggle('is-ahead', release.getBoundingClientRect().top - box.top > tip.y);
+      }
+    }
+
+    const queue = () => {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(draw);
+    };
+
+    buttons.forEach((button) => {
+      button.addEventListener('click', () => {
+        const key = button.dataset.filter;
+        buttons.forEach((other) => other.setAttribute('aria-pressed', String(other === button)));
+        for (const release of releases) release.hidden = key !== 'all' && release.dataset.key !== key;
+        for (const day of days) day.hidden = !day.querySelector('.release:not([hidden])');
+      });
+    });
+
+    window.addEventListener('scroll', queue, { passive: true });
+    new ResizeObserver(grow).observe(log);
+  }
+</script>

@@ -1,146 +1,202 @@
 @font-face {
-  font-family: "Outfit";
-  src: url("/fonts/outfit_variable.ttf") format("truetype");
-  font-weight: 100 900;
+  font-family: "Dela Gothic One";
+  src: url("/fonts/dela-gothic-one-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Zen Maru Gothic";
+  src: url("/fonts/zen-maru-gothic-latin-500-normal.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Zen Maru Gothic";
+  src: url("/fonts/zen-maru-gothic-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
   font-display: swap;
 }
 
 :root {
-  color-scheme: dark;
-  --font-sans: "Outfit", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
-  --font-mono: ui-monospace, "Cascadia Code", "JetBrains Mono", Consolas, monospace;
-
-  /* Dark Lab default */
-  --bg: #0b0e17;
-  --bg-elevated: #111625;
-  --surface: #141a2b;
-  --surface-strong: #1a2238;
-  --surface-glass: rgba(18, 24, 41, 0.82);
-  --surface-hover: #1e2740;
-  --text: #f4f6fc;
-  --text-soft: #c7d1e6;
-  --muted: #8f9eb8;
-  --border: rgba(196, 214, 255, 0.12);
-  --border-strong: rgba(196, 214, 255, 0.22);
-  --rim: rgba(255, 255, 255, 0.08);
-  --dot-grid: rgba(180, 198, 238, 0.08);
-  --shadow: 0 18px 44px -18px rgba(0, 4, 15, 0.72), 0 2px 8px rgba(0, 4, 15, 0.35);
-  --shadow-sm: 0 8px 24px -12px rgba(0, 4, 15, 0.55);
-
-  /* Brand & semantic */
-  --brand: #e12d4b;
-  --brand-hover: #f43f5e;
-  --brand-deep: #9e1428;
-  --brand-tint: rgba(225, 45, 75, 0.14);
-  --brand-border: rgba(225, 45, 75, 0.34);
-  --on-brand: #ffffff;
-
-  --accent: #e12d4b;
-  --accent-hover: #f43f5e;
-  --accent-tint: rgba(225, 45, 75, 0.14);
-  --accent-border: rgba(225, 45, 75, 0.34);
-
-  --ok: #34d399;
-  --ok-tint: rgba(52, 211, 153, 0.14);
-  --blue: #60a5fa;
-  --blue-tint: rgba(68, 138, 255, 0.16);
-  --coral: #ff6b66;
-  --coral-tint: rgba(241, 64, 60, 0.16);
-  --amber: #fbbf24;
-  --amber-tint: rgba(251, 191, 36, 0.14);
-  --indigo: #a5b4fc;
-  --kuro-ear-stroke: #535a82;
-
-  /* Route map illustration tokens (Sanka showcase) */
-  --rm-land: #131c31;
-  --rm-park: #122a2a;
-  --rm-block: #1b2742;
-  --rm-water: #0e2d52;
-  --rm-water-edge: #153c6b;
-  --rm-minor: #1d2a45;
-  --rm-road: #253456;
-  --rm-road-edge: #18233b;
-  --rm-arterial: #30446e;
-  --rm-arterial-edge: #1d2b4a;
-  --rm-casing: #0d1424;
-  --rm-label: rgba(203, 213, 225, 0.62);
-}
-
-[data-theme="light"] {
   color-scheme: light;
-  --bg: #f4f6fb;
-  --bg-elevated: #eaedf5;
-  --surface: #ffffff;
-  --surface-strong: #f8f9fd;
-  --surface-glass: rgba(255, 255, 255, 0.86);
-  --surface-hover: #f0f3fa;
-  --text: #121726;
-  --text-soft: #2e3a52;
-  --muted: #586780;
-  --border: rgba(18, 23, 38, 0.1);
-  --border-strong: rgba(18, 23, 38, 0.2);
-  --rim: rgba(255, 255, 255, 0.9);
-  --dot-grid: rgba(18, 23, 38, 0.065);
-  --shadow: 0 18px 40px -20px rgba(15, 25, 50, 0.16), 0 2px 6px rgba(15, 25, 50, 0.05);
-  --shadow-sm: 0 8px 20px -12px rgba(15, 25, 50, 0.12);
+  --font-display: "Dela Gothic One", "Arial Black", Impact, sans-serif;
+  --font-sans: "Zen Maru Gothic", ui-rounded, "Hiragino Maru Gothic ProN", "Segoe UI", system-ui, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Code", Consolas, monospace;
 
-  --brand: #c41e38;
-  --brand-hover: #a6162d;
-  --brand-deep: #9e1428;
-  --brand-tint: rgba(196, 30, 56, 0.1);
-  --brand-border: rgba(196, 30, 56, 0.28);
+  --gutter: clamp(20px, 4.4vw, 72px);
+  --footer-ear: clamp(84px, 13vw, 190px);
 
-  --accent: #c41e38;
-  --accent-hover: #a6162d;
-  --accent-tint: rgba(196, 30, 56, 0.1);
-  --accent-border: rgba(196, 30, 56, 0.28);
+  /* Overshoots once, then settles. Used wherever something pops up. */
+  --spring: linear(
+    0, 0.009, 0.035 2.1%, 0.141, 0.281 6.7%, 0.723 12.9%, 0.938 16.7%, 1.017, 1.077, 1.121,
+    1.149 24.3%, 1.159, 1.163, 1.161, 1.154 29.9%, 1.129 32.8%, 1.051 39.6%, 1.017 43.1%, 0.991,
+    0.977 51%, 0.974 53.8%, 0.975 57.1%, 0.997 69.8%, 1.003 76.9%, 1.004 83.8%, 1
+  );
+  --glide: cubic-bezier(0.22, 1, 0.36, 1);
 
-  --ok: #059669;
-  --ok-tint: rgba(5, 150, 105, 0.11);
-  --blue: #2563eb;
-  --blue-tint: rgba(37, 99, 235, 0.11);
-  --coral: #e13632;
-  --coral-tint: rgba(225, 54, 50, 0.11);
-  --amber: #b45309;
-  --amber-tint: rgba(180, 83, 9, 0.11);
-  --indigo: #4f46e5;
+  --crimson: #c41e38;
+
+  /* Kuro, lights on */
+  --kuro-face: #f6f2ea;
+  --kuro-line: #1e2030;
+  --kuro-ear: #282b42;
+  --kuro-ear-in: #e87a90;
+  --kuro-eye: #9e1428;
+  --kuro-cheek: #f29eb0;
+  --kuro-mouth: #1e2030;
   --kuro-ear-stroke: #1e2030;
 
-  --rm-land: #e8eef7;
-  --rm-park: #d4f0e4;
-  --rm-block: #dae3f2;
-  --rm-water: #bfdbfe;
-  --rm-water-edge: #93c5fd;
-  --rm-minor: #f4f7fc;
-  --rm-road: #ffffff;
-  --rm-road-edge: #cbd5e1;
-  --rm-arterial: #ffffff;
-  --rm-arterial-edge: #94a3b8;
-  --rm-casing: #ffffff;
-  --rm-label: rgba(51, 65, 85, 0.68);
+  /* Street map (Sanka trip replay) */
+  --map-park: #cdeedd;
+  --map-water: #bfdbfe;
 }
 
-/* Per-product accent overrides */
-[data-accent="sanka"] {
-  --accent: #f1403c;
-  --accent-hover: #dc2e2a;
-  --accent-tint: rgba(241, 64, 60, 0.14);
-  --accent-border: rgba(241, 64, 60, 0.34);
-}
-[data-theme="dark"][data-accent="sanka"] {
-  --accent: #ff5b57;
-  --accent-hover: #ff7470;
+[data-theme="dark"] {
+  color-scheme: dark;
+  --crimson: #ff4a68;
+
+  /* Kuro, lights off: a black cat with its eyes open */
+  --kuro-face: #1c0717;
+  --kuro-line: #1c0717;
+  --kuro-ear: #1c0717;
+  --kuro-ear-in: #8a2f55;
+  --kuro-eye: #ff3d5e;
+  --kuro-cheek: #6d2147;
+  --kuro-mouth: #e87a90;
+  --kuro-ear-stroke: #1c0717;
+
+  --map-park: #14403a;
+  --map-water: #153c6b;
 }
 
-[data-accent="piks"] {
-  --accent: #2563eb;
-  --accent-hover: #1d4ed8;
-  --accent-tint: rgba(37, 99, 235, 0.12);
-  --accent-border: rgba(37, 99, 235, 0.32);
+/*
+ * Fields: flat walls of colour. Set data-field on any element and everything
+ * inside picks up the right text, button and panel colours.
+ * Lights off keeps each wall's hue and turns the light down on it.
+ */
+[data-field="blush"] {
+  --ground: #f8b4c2;
+  --ground-2: #fcd0d9;
+  --text: #1e2030;
+  --quiet: #4b2c42;
+  --pop: #c41e38;
+  --btn: #1e2030;
+  --btn-text: #fff4f2;
+  --btn-2: #fff4f2;
+  --btn-2-text: #1e2030;
 }
-[data-theme="dark"][data-accent="piks"] {
-  --accent: #448aff;
-  --accent-hover: #60a5fa;
-  --accent-tint: rgba(68, 138, 255, 0.15);
-  --accent-border: rgba(68, 138, 255, 0.36);
+
+[data-field="coral"] {
+  --ground: #ff6558;
+  --ground-2: #ff857a;
+  --text: #1e1626;
+  --quiet: #331722;
+  --pop: #fff4f2;
+  --btn: #1e1626;
+  --btn-text: #fff4f2;
+  --btn-2: #fff4f2;
+  --btn-2-text: #1e1626;
+}
+
+[data-field="blue"] {
+  --ground: #6ba0ff;
+  --ground-2: #8db7ff;
+  --text: #141a33;
+  --quiet: #17214a;
+  --pop: #fff4f2;
+  --btn: #141a33;
+  --btn-text: #fff4f2;
+  --btn-2: #fff4f2;
+  --btn-2-text: #141a33;
+}
+
+[data-field="milk"] {
+  --ground: #fff4f2;
+  --ground-2: #fcdde2;
+  --text: #1e2030;
+  --quiet: #594559;
+  --pop: #c41e38;
+  --btn: #1e2030;
+  --btn-text: #fff4f2;
+  --btn-2: #fccbd5;
+  --btn-2-text: #1e2030;
+}
+
+[data-field="ink"] {
+  --ground: #1e2030;
+  --ground-2: #32354f;
+  --text: #fff4f2;
+  --quiet: #cfc3d2;
+  --pop: #f8b4c2;
+  --btn: #f8b4c2;
+  --btn-text: #1e2030;
+  --btn-2: #32354f;
+  --btn-2-text: #fff4f2;
+}
+
+[data-theme="dark"][data-field="blush"],
+[data-theme="dark"] [data-field="blush"] {
+  --ground: #43153a;
+  --ground-2: #5c2250;
+  --text: #ffdde5;
+  --quiet: #e7b1c4;
+  --pop: #ff6d87;
+  --btn: #f8b4c2;
+  --btn-text: #2d0b26;
+  --btn-2: #6b2b5d;
+  --btn-2-text: #ffe6ec;
+}
+
+[data-theme="dark"][data-field="coral"],
+[data-theme="dark"] [data-field="coral"] {
+  --ground: #74171c;
+  --ground-2: #90282b;
+  --text: #ffe4df;
+  --quiet: #f8c0b9;
+  --pop: #ffb9af;
+  --btn: #ffd3cc;
+  --btn-text: #470a0e;
+  --btn-2: #9c3334;
+  --btn-2-text: #ffeae6;
+}
+
+[data-theme="dark"][data-field="blue"],
+[data-theme="dark"] [data-field="blue"] {
+  --ground: #17327c;
+  --ground-2: #23459b;
+  --text: #e3ecff;
+  --quiet: #b6caf7;
+  --pop: #a5c5ff;
+  --btn: #d5e3ff;
+  --btn-text: #0e2052;
+  --btn-2: #2c50ab;
+  --btn-2-text: #eef4ff;
+}
+
+[data-theme="dark"][data-field="milk"],
+[data-theme="dark"] [data-field="milk"] {
+  --ground: #2d0d27;
+  --ground-2: #471a3e;
+  --text: #ffe3ea;
+  --quiet: #deafc0;
+  --pop: #ff6d87;
+  --btn: #f8b4c2;
+  --btn-text: #2d0b26;
+  --btn-2: #59244d;
+  --btn-2-text: #ffe6ec;
+}
+
+[data-theme="dark"][data-field="ink"],
+[data-theme="dark"] [data-field="ink"] {
+  --ground: #1c0717;
+  --ground-2: #3a1532;
+  --text: #ffdde5;
+  --quiet: #d3a0b4;
+  --pop: #ff6d87;
+  --btn: #f8b4c2;
+  --btn-text: #2d0b26;
+  --btn-2: #3a1532;
+  --btn-2-text: #ffdde5;
 }

@@ -7,7 +7,7 @@ import { SITE } from '../data/site';
 interface Props {
   title?: string;
   description?: string;
-  accent?: 'studio' | 'sanka' | 'piks';
+  accent?: 'studio' | 'sanka' | 'piks' | 'night';
   ogImage?: string;
   canonicalPath?: string;
 }
@@ -20,14 +20,16 @@ const {
   canonicalPath,
 } = Astro.props;
 
-const fullTitle = title ? `${title} — ${SITE.name}` : `${SITE.name} — ${SITE.tagline}`;
+const field = { studio: 'blush', sanka: 'coral', piks: 'blue', night: 'ink' }[accent];
+const themeColor = { studio: '#f8b4c2', sanka: '#ff6558', piks: '#6ba0ff', night: '#1e2030' }[accent];
+const fullTitle = title ? `${title} | ${SITE.name}` : `${SITE.name}: ${SITE.tagline}`;
 const pathname = canonicalPath ?? Astro.url.pathname;
 const canonicalUrl = new URL(pathname, SITE.url).toString();
 const ogImageUrl = new URL(ogImage, SITE.url).toString();
 ---
 
 <!doctype html>
-<html lang="en" data-theme="dark" data-accent={accent}>
+<html lang="en" data-theme="light" data-field={field}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -52,33 +54,54 @@ const ogImageUrl = new URL(ogImage, SITE.url).toString();
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-    <meta name="theme-color" content="#0b0e17" />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/dela-gothic-one-latin-400-normal.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/zen-maru-gothic-latin-500-normal.woff2" crossorigin />
+    <meta name="theme-color" content={themeColor} />
 
+    <style is:inline>
+      @media (prefers-reduced-motion: no-preference) {
+        @view-transition {
+          navigation: auto;
+        }
+      }
+    </style>
     <script is:inline>
       (() => {
+        const root = document.documentElement;
+        root.classList.add('js');
         try {
-          const pref = localStorage.getItem('doomlabs-theme') || 'dark';
+          const pref = localStorage.getItem('doomlabs-theme') || 'light';
           const resolved =
             pref === 'system'
-              ? window.matchMedia('(prefers-color-scheme: light)').matches
-                ? 'light'
-                : 'dark'
+              ? window.matchMedia('(prefers-color-scheme: dark)').matches
+                ? 'dark'
+                : 'light'
               : pref;
-          document.documentElement.setAttribute('data-theme', resolved);
+          root.setAttribute('data-theme', resolved);
         } catch {}
       })();
     </script>
   </head>
   <body>
-    <div class="lab-backdrop" aria-hidden="true"></div>
-    <div class="lab-glow" aria-hidden="true"></div>
-
+    <a class="skip-link" href="#main">Skip to content</a>
     <Header currentPath={pathname} />
 
-    <main>
+    <main id="main">
       <slot />
     </main>
 
     <Footer />
+
+    <script>
+      import { startEggs } from '../scripts/eggs';
+      import { startGaze } from '../scripts/gaze';
+      import { startLights } from '../scripts/lights';
+      import { startSound } from '../scripts/sound';
+
+      startSound();
+      startLights();
+      startGaze();
+      startEggs();
+    </script>
   </body>
 </html>

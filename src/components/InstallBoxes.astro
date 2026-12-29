@@ -1,0 +1,237 @@
+---
+/** Three cardboard boxes, one per platform. Kuro sits in whichever is open. */
+import Kuro from './Kuro.astro';
+
+interface Props {
+  boxes: { id: string; label: string }[];
+}
+
+const { boxes } = Astro.props;
+---
+
+<div class="install" id="installBoxes">
+  <div class="boxes" role="tablist" aria-label="What are you installing on?">
+    {boxes.map((box, i) => (
+      <button
+        type="button"
+        class="box"
+        role="tab"
+        id={`tab-${box.id}`}
+        aria-controls={`panel-${box.id}`}
+        aria-selected={i === 0 ? 'true' : 'false'}
+        tabindex={i === 0 ? undefined : -1}
+      >
+        <span class="box-back" aria-hidden="true"></span>
+        <span class="box-cat"><Kuro peek gaze /></span>
+        <span class="box-front">
+          <svg viewBox="0 0 200 26" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0 0H92L78 26H-16Z" />
+            <path d="M200 0H108L122 26H216Z" />
+          </svg>
+          <span>{box.label}</span>
+        </span>
+      </button>
+    ))}
+  </div>
+
+  {boxes.map((box, i) => (
+    <div class:list={['panel', { 'is-open': i === 0 }]} role="tabpanel" id={`panel-${box.id}`} aria-labelledby={`tab-${box.id}`} tabindex="0">
+      <Fragment set:html={Astro.slots.render(box.id)} />
+    </div>
+  ))}
+</div>
+
+<style>
+  .install {
+    --card: #d9a36c;
+    --card-dark: #a8713f;
+    --card-flap: #e8bb8a;
+    --card-text: #2b1709;
+  }
+
+  :global([data-theme="dark"]) .install {
+    --card: #8d5c37;
+    --card-dark: #55331b;
+    --card-flap: #a87146;
+    --card-text: #fff0e0;
+  }
+
+  .boxes {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 260px));
+    gap: clamp(16px, 4vw, 64px);
+  }
+
+  .box {
+    position: relative;
+    display: grid;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--card-text);
+    cursor: pointer;
+    transition: transform 0.4s var(--spring);
+  }
+
+  .box:hover {
+    transform: translateY(-5px);
+  }
+
+  .box:active {
+    transform: scale(1.03, 0.95);
+    transform-origin: 50% 100%;
+  }
+
+  .box-back {
+    position: absolute;
+    left: 6%;
+    right: 6%;
+    top: calc(100% - var(--front) - 18px);
+    height: 24px;
+    background: var(--card-dark);
+  }
+
+  .box {
+    --front: clamp(74px, 9.4vw, 136px);
+  }
+
+  .box-cat {
+    position: relative;
+    z-index: 2;
+    width: 68%;
+    margin-inline: auto;
+    pointer-events: none;
+  }
+
+  .box-cat :global(.k-rise) {
+    transform: translateY(84px);
+    transition: transform 0.16s ease-in;
+  }
+
+  .box-cat :global(.k-paw) {
+    transform: scale(0);
+    transition: transform 0.1s ease-in;
+  }
+
+  .box[aria-selected="true"] .box-cat :global(.k-rise) {
+    transform: none;
+    transition: transform 0.7s var(--spring) 0.14s;
+  }
+
+  .box[aria-selected="true"] .box-cat :global(.k-paw) {
+    transform: none;
+    transition: transform 0.4s var(--spring) 0.1s;
+  }
+
+  .box-front {
+    position: relative;
+    display: grid;
+    place-items: center;
+    height: var(--front);
+    border-radius: 0 0 10px 10px;
+    background: var(--card);
+    font: 400 clamp(0.95rem, 2vw, 1.7rem) / 1.2 var(--font-display);
+  }
+
+  .box-front svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: clamp(12px, 1.8vw, 24px);
+    overflow: visible;
+    fill: var(--card-flap);
+  }
+
+  .box-front > span {
+    padding-top: clamp(8px, 1.4vw, 20px);
+  }
+
+  .box:focus-visible {
+    border-radius: 14px;
+  }
+
+  .panel {
+    max-width: 76ch;
+    margin-top: clamp(32px, 4vw, 56px);
+  }
+
+  :global(.js) .panel:not(.is-open) {
+    display: none;
+  }
+
+  .panel.is-open {
+    animation: panel-in 0.4s var(--glide);
+  }
+
+  @keyframes panel-in {
+    from {
+      transform: translateY(14px);
+    }
+  }
+
+  .panel :global(ol) {
+    display: grid;
+    gap: 18px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: step;
+  }
+
+  .panel :global(li) {
+    display: grid;
+    grid-template-columns: 1.7em minmax(0, 1fr);
+    align-items: baseline;
+    counter-increment: step;
+  }
+
+  .panel :global(li)::before {
+    content: counter(step);
+    color: var(--pop);
+    font: 400 1.5rem/1 var(--font-display);
+  }
+
+  .panel :global(li a) {
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2em;
+  }
+</style>
+
+<script>
+  import { play } from '../scripts/sound';
+
+  const install = document.querySelector<HTMLElement>('#installBoxes');
+  if (install) {
+    const tabs = [...install.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+    const panels = [...install.querySelectorAll<HTMLElement>('.panel')];
+
+    const open = (index: number) => {
+      if (tabs[index].getAttribute('aria-selected') === 'true') return;
+      tabs.forEach((tab, i) => {
+        tab.setAttribute('aria-selected', String(i === index));
+        tab.tabIndex = i === index ? 0 : -1;
+        panels[i].classList.toggle('is-open', i === index);
+      });
+      play('boop');
+    };
+
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => open(i));
+      tab.addEventListener('keydown', (event) => {
+        const to = {
+          ArrowRight: (i + 1) % tabs.length,
+          ArrowLeft: (i + tabs.length - 1) % tabs.length,
+          Home: 0,
+          End: tabs.length - 1,
+        }[event.key];
+        if (to === undefined) return;
+        event.preventDefault();
+        tabs[to].focus();
+        open(to);
+      });
+    });
+  }
+</script>

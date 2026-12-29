@@ -1,48 +1,239 @@
 ---
-import LegalLayout from '../layouts/LegalLayout.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { APPS } from '../data/apps';
 import { SITE } from '../data/site';
 
-const toc = [
-  { id: 'app-support', label: 'Choose an App' },
-  { id: 'email', label: 'Direct Email' },
-  { id: 'github', label: 'Bug Reports & Source' },
+const doors = [
+  {
+    app: APPS.find((a) => a.id === 'sanka')!,
+    field: 'coral',
+    topics: ['Joining the TestFlight beta', 'Subscriptions and restoring purchases', 'Location stopping in the background', 'Deleting your account', 'Running your own server'],
+  },
+  {
+    app: APPS.find((a) => a.id === 'piks')!,
+    field: 'blue',
+    topics: ['Installing the .ipa on an iPhone', 'Keeping it signed with Sideloadly or SideStore', 'Backups that stop on Android', 'Unlocking the Encryption Vault'],
+  },
 ];
+
+const trackers = [
+  { label: 'Sanka', href: 'https://github.com/Doomtrain14/sanka/issues' },
+  { label: 'Piks for iPhone', href: 'https://github.com/Doomtrain14/piks-ios/issues' },
+  { label: 'Piks for Android', href: 'https://github.com/Doomtrain14/piks-android/issues' },
+];
+
+const ear = 'M0 130V34C0 20 2 10 5 4C6 1 9 0 12 1C54 9 86 38 100 84V130Z';
 ---
 
-<LegalLayout
-  title="Support Hub"
-  description="Unified support hub for Doomlabs apps—including Sanka and Piks on iOS and Android."
-  scopeLabel="Doomlabs Studio"
-  scopeHref="/"
-  scopeIcon="/favicon.svg"
-  accent="studio"
-  updatedAt="December 29, 2026"
-  updatedIso="2026-12-29"
-  activeTab="support"
-  basePath=""
-  toc={toc}
->
-  <p>Need help with a Doomlabs app? Jump to the dedicated support guide below or contact us directly.</p>
+<BaseLayout title="Support" description="Help with Sanka and Piks on iPhone and Android, and how to reach the people who make them.">
+  <section class="wrap head">
+    <h1>Which one is misbehaving?</h1>
+  </section>
 
-  <h2 id="app-support">Choose an App</h2>
-  <ul>
-    <li>
-      <a href="/sanka/support"><strong>Sanka Support</strong></a> — TestFlight beta access, subscriptions &amp; Restore Purchases, background location setup, account deletion, and Docker self-hosting.
-    </li>
-    <li>
-      <a href="/piks/support"><strong>Piks Support</strong></a> — Free iOS <code>.ipa</code> sideloading (Sideloadly / SideStore), Android Release APK background backup setup, and Encryption Vault troubleshooting.
-    </li>
-  </ul>
+  <div class="doors" id="app-support">
+    {doors.map(({ app, field, topics }) => (
+      <section class="door" data-field={field}>
+        <svg class="ear ear-l" viewBox="0 0 100 130" aria-hidden="true"><path d={ear} /></svg>
+        <svg class="ear ear-r" viewBox="0 0 100 130" aria-hidden="true"><path d={ear} /></svg>
+        <svg class="peep" data-gaze viewBox="0 0 200 74" fill="none" aria-hidden="true">
+          <rect width="200" height="74" rx="37" fill="#1e2030" />
+          <g class="peep-eyes">
+            <g class="peep-eye"><ellipse cx="68" cy="37" rx="18" ry="22" fill="#ff3d5e" /><circle cx="61" cy="28" r="6.6" fill="#fff" /><circle cx="74" cy="46" r="3" fill="#fff" /></g>
+            <g class="peep-eye"><ellipse cx="132" cy="37" rx="18" ry="22" fill="#ff3d5e" /><circle cx="125" cy="28" r="6.6" fill="#fff" /><circle cx="138" cy="46" r="3" fill="#fff" /></g>
+          </g>
+        </svg>
+        <h2><a href={app.legal.support}>{app.name}</a></h2>
+        <ul>
+          {topics.map((topic) => <li>{topic}</li>)}
+        </ul>
+        <span class="btn" aria-hidden="true">Get help with {app.name}</span>
+      </section>
+    ))}
+  </div>
 
-  <h2 id="email">Direct Email</h2>
-  <p>
-    Email <a href={`mailto:${SITE.supportEmail}`}>{SITE.supportEmail}</a> with the app name, platform (iOS or Android), app version, and a short description of what happened.
-  </p>
+  <section class="section" data-field="milk">
+    <div class="wrap split">
+      <div class="stack" id="email">
+        <h2>Ask a person</h2>
+        <p class="lead">Tell us which app, which phone, the version number and what happened. We’ll take it from there.</p>
+        <a class="btn" href={`mailto:${SITE.supportEmail}`}>{SITE.supportEmail}</a>
+      </div>
+      <div class="stack" id="github">
+        <h2>Found a bug?</h2>
+        <p class="lead">Report it on GitHub and you can watch it get fixed.</p>
+        <ul class="trackers">
+          {trackers.map((tracker) => (
+            <li><a class="link" href={tracker.href} target="_blank" rel="noopener noreferrer">{tracker.label} issues</a></li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
 
-  <h2 id="github">Bug Reports &amp; Source</h2>
-  <ul>
-    <li>Sanka: <a href="https://github.com/Doomtrain14/sanka/issues" target="_blank" rel="noopener noreferrer">github.com/Doomtrain14/sanka/issues</a></li>
-    <li>Piks iOS: <a href="https://github.com/Doomtrain14/piks-ios/issues" target="_blank" rel="noopener noreferrer">github.com/Doomtrain14/piks-ios/issues</a></li>
-    <li>Piks Android: <a href="https://github.com/Doomtrain14/piks-android/issues" target="_blank" rel="noopener noreferrer">github.com/Doomtrain14/piks-android/issues</a></li>
-  </ul>
-</LegalLayout>
+<style>
+  .head {
+    padding-block: clamp(32px, 4vw, 64px) clamp(110px, 13vw, 200px);
+  }
+
+  .head h1 {
+    max-width: 11em;
+    padding-right: 0.8em;
+    font-size: clamp(2.5rem, 7.4vw, 8rem);
+    line-height: 1;
+  }
+
+  .doors {
+    display: flex;
+  }
+
+  .door {
+    position: relative;
+    flex: 1 1 0;
+    min-width: 0;
+    display: grid;
+    justify-items: start;
+    align-content: start;
+    gap: clamp(18px, 2vw, 30px);
+    padding: clamp(36px, 4.4vw, 72px) var(--gutter) clamp(56px, 6vw, 96px);
+    transition: flex-grow 0.6s var(--glide);
+  }
+
+  .door:hover,
+  .door:focus-within {
+    flex-grow: 1.35;
+  }
+
+  .ear {
+    position: absolute;
+    z-index: 0;
+    top: 0;
+    width: clamp(54px, 9vw, 130px);
+    fill: var(--ground);
+    transition: transform 0.25s ease-in;
+  }
+
+  .ear-l {
+    left: 7%;
+    transform: translateY(-22%) rotate(-5deg);
+  }
+
+  .ear-r {
+    right: 7%;
+    transform: translateY(-22%) scaleX(-1) rotate(-5deg);
+  }
+
+  .door:is(:hover, :focus-within) .ear {
+    transition: transform 0.65s var(--spring);
+  }
+
+  .door:is(:hover, :focus-within) .ear-l {
+    transform: translateY(-64%) rotate(-5deg);
+  }
+
+  .door:is(:hover, :focus-within) .ear-r {
+    transform: translateY(-64%) scaleX(-1) rotate(-5deg);
+  }
+
+  .peep {
+    --lx: 0;
+    --ly: 0;
+    position: relative;
+    justify-self: center;
+    width: clamp(120px, 15vw, 220px);
+  }
+
+  .peep-eyes {
+    transform: translate(calc(var(--lx) * 24px), calc(var(--ly) * 9px));
+  }
+
+  .peep-eye {
+    transform-box: fill-box;
+    transform-origin: 50% 60%;
+    transform: scaleY(0.62);
+    transition: transform 0.5s var(--spring);
+  }
+
+  .door:is(:hover, :focus-within) .peep-eye {
+    transform: none;
+  }
+
+  .peep.is-blinking .peep-eye {
+    transform: scaleY(0.05);
+    transition: transform 0.09s ease-in;
+  }
+
+  .door h2 {
+    font-size: clamp(2.6rem, 9.4vw, 9.4rem);
+    line-height: 0.95;
+  }
+
+  /* The whole door opens. */
+  .door h2 a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+
+  .door h2 a:focus-visible {
+    outline: none;
+  }
+
+  .door h2 a:focus-visible::after {
+    outline: 4px solid var(--text);
+    outline-offset: -12px;
+  }
+
+  ul {
+    display: grid;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .door ul {
+    font-size: clamp(1.05rem, 1.3vw, 1.2rem);
+  }
+
+  .door .btn {
+    margin-top: 6px;
+  }
+
+  .door:is(:hover, :focus-within) .btn::before {
+    transform: translateY(-13px) rotate(-4deg);
+    transition: transform 0.55s var(--spring);
+  }
+
+  .door:is(:hover, :focus-within) .btn::after {
+    transform: translateY(-13px) scaleX(-1) rotate(-4deg);
+    transition: transform 0.55s 0.04s var(--spring);
+  }
+
+  @media (max-width: 480px) {
+    .head {
+      padding-top: 62px;
+    }
+    /* One long word has to fit the smallest phones. */
+    .head h1 {
+      font-size: min(2.5rem, 10.2vw);
+    }
+  }
+
+  @media (max-width: 760px) {
+    .doors {
+      display: grid;
+    }
+    /* The second door's ears need somewhere to stand. */
+    .door + .door {
+      padding-top: 56px;
+    }
+    .door + .door .ear {
+      z-index: 1;
+    }
+    .door:first-child {
+      padding-bottom: 130px;
+    }
+  }
+</style>

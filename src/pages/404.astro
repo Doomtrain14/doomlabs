@@ -1,49 +1,151 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import MascotLogo from '../components/MascotLogo.astro';
+import Kuro from '../components/Kuro.astro';
 ---
 
-<BaseLayout title="404 — Lost in the Lab" description="This page doesn’t exist on doomlabs.cc.">
-  <section class="section">
-    <div class="container-narrow">
-      <div class="lab-card nf-card">
-        <MascotLogo size={112} label="Kuro looking mischievous on a 404 page" />
-        <span class="tag-pill mono">ERROR 404</span>
-        <h1>Kuro hid this page.</h1>
-        <p>The link you followed doesn’t exist in the lab—head back to the homepage or jump directly to one of our apps.</p>
-        <div class="nf-actions">
-          <a class="btn btn-primary" href="/">Back to doomlabs.cc</a>
-          <a class="btn btn-secondary" href="/sanka">Sanka</a>
-          <a class="btn btn-secondary" href="/piks">Piks</a>
-        </div>
+<BaseLayout title="Page not found" description="This page doesn’t exist on doomlabs.cc." accent="night">
+  <section class="wrap lost">
+    <div class="stack">
+      <h1>Kuro is sitting on it.</h1>
+      <p class="lead" aria-live="polite" id="lostSays">Either that or this page doesn’t exist. You could try moving him.</p>
+      <div class="btn-row">
+        <a class="btn" href="/">Go home</a>
+        <a class="btn btn-2" href="/sanka">Sanka</a>
+        <a class="btn btn-2" href="/piks">Piks</a>
       </div>
+    </div>
+
+    <div class="desk" id="desk">
+      <svg class="paper" viewBox="0 0 400 480" aria-hidden="true">
+        <path d="M22 14L378 4L392 462L10 476Z" fill="#fff4f2" />
+        <g stroke="#f8b4c2" stroke-width="15" stroke-linecap="round">
+          <path d="M66 74H232M66 118H330M66 162H306M66 392H334M66 432H210" />
+        </g>
+        <g class="dent" fill="none" stroke="#c41e38" stroke-width="5" stroke-dasharray="3 15" stroke-linecap="round">
+          <ellipse cx="200" cy="292" rx="112" ry="84" />
+          <path d="M104 246L98 180L160 214M296 246L302 180L240 214" />
+        </g>
+      </svg>
+      <p class="under" aria-hidden="true">Nope.</p>
+      <button type="button" class="sitter" data-boop aria-label="Move Kuro">
+        <Kuro gaze />
+      </button>
     </div>
   </section>
 </BaseLayout>
 
-<style>
-  .nf-card {
-    padding: clamp(32px, 6vw, 60px) 24px;
-    display: grid;
-    justify-items: center;
-    text-align: center;
-    gap: 14px;
+<style is:global>
+  /* This wall is the footer's usual colour, so lift the footer for its ears to show. */
+  .site-footer[data-field] {
+    --ground: #32354f;
+    --btn-2: #1e2030;
   }
 
-  .nf-card h1 {
-    font-size: clamp(1.8rem, 4vw, 2.5rem);
-  }
-
-  .nf-card p {
-    color: var(--muted);
-    max-width: 44ch;
-  }
-
-  .nf-actions {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 10px;
-    margin-top: 8px;
+  [data-theme='dark'] .site-footer[data-field] {
+    --ground: #3a1532;
+    --btn-2: #1c0717;
   }
 </style>
+
+<style>
+  .lost {
+    display: grid;
+    grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+    align-items: center;
+    gap: clamp(40px, 5vw, 96px);
+    padding-top: clamp(32px, 4vw, 64px);
+    overflow-x: clip;
+  }
+
+  h1 {
+    font-size: clamp(2.8rem, 7.4vw, 8rem);
+    line-height: 1;
+  }
+
+  .desk {
+    position: relative;
+    width: min(100% - 96px, 430px);
+    /* Room for the tail hanging in the corner */
+    margin: 0 96px 0 auto;
+  }
+
+  .paper {
+    width: 100%;
+    transform: rotate(-3deg);
+  }
+
+  .under {
+    position: absolute;
+    top: 53%;
+    left: 0;
+    right: 0;
+    text-align: center;
+    color: #c41e38;
+    font: 400 clamp(1.6rem, 3vw, 2.4rem) / 1 var(--font-display);
+    transform: rotate(-3deg);
+  }
+
+  .sitter {
+    position: absolute;
+    left: 13%;
+    top: 34%;
+    width: 78%;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    transition: transform 1.1s var(--glide);
+  }
+
+  .has-moved .sitter {
+    transform: translate(46%, 46%) rotate(9deg);
+  }
+
+  .is-shuffling .sitter :global(.kuro) {
+    animation: shuffle 0.22s ease-in-out 5 alternate;
+  }
+
+  @keyframes shuffle {
+    from {
+      transform: rotate(-5deg);
+    }
+    to {
+      transform: translateY(-9px) rotate(6deg);
+    }
+  }
+
+  .sitter:focus-visible {
+    border-radius: 40px;
+  }
+
+  @media (max-width: 900px) {
+    .lost {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    h1 {
+      padding-right: 1.3em;
+    }
+    .desk {
+      width: min(84%, 380px);
+      margin: 0 auto;
+    }
+  }
+</style>
+
+<script>
+  const desk = document.querySelector<HTMLElement>('#desk');
+  const says = document.querySelector<HTMLElement>('#lostSays');
+  const sitter = desk?.querySelector<HTMLButtonElement>('.sitter');
+
+  if (desk && says && sitter) {
+    sitter.addEventListener('click', () => {
+      const moved = desk.classList.toggle('has-moved');
+      desk.classList.add('is-shuffling');
+      setTimeout(() => desk.classList.remove('is-shuffling'), 1100);
+      sitter.setAttribute('aria-label', moved ? 'Let Kuro sit back down' : 'Move Kuro');
+      says.textContent = moved
+        ? 'He moved. There was nothing under him, so the page really doesn’t exist.'
+        : 'He’s back. The page still doesn’t exist.';
+    });
+  }
+</script>

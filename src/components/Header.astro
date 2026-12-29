@@ -1,5 +1,6 @@
 ---
-import MascotLogo from './MascotLogo.astro';
+import Kuro from './Kuro.astro';
+import TailSwitch from './TailSwitch.astro';
 import { SITE } from '../data/site';
 
 interface Props {
@@ -9,283 +10,205 @@ interface Props {
 const { currentPath = '/' } = Astro.props;
 
 function isActive(href: string): boolean {
-  if (href === '/#apps') return currentPath === '/';
-  return currentPath === href || currentPath.startsWith(`${href}/`);
+  return currentPath.replace(/\/$/, '') === href || currentPath.startsWith(`${href}/`);
 }
 ---
 
-<header class="site-header">
-  <div class="container header-inner">
-    <a class="brand-lockup" href="/" aria-label="Doomlabs home">
-      <MascotLogo size={34} decorative />
-      <span class="brand-text">doomlabs<span class="brand-tld">.cc</span></span>
-    </a>
+<header class="site-header wrap">
+  <a class="brand" href="/" aria-label="Doomlabs home">
+    <Kuro gaze class="brand-kuro" />
+    <span>Doomlabs</span>
+  </a>
 
-    <nav class="desktop-nav lab-glass" aria-label="Primary navigation">
-      {SITE.nav.map((item) => (
-        <a
-          href={item.href}
-          class:list={['nav-link', { active: isActive(item.href) }]}
-          aria-current={isActive(item.href) && item.href !== '/#apps' ? 'page' : undefined}
-        >
-          {item.label}
-        </a>
-      ))}
-    </nav>
-
-    <div class="header-actions">
-      <label class="theme-control lab-glass" aria-label="Color theme">
-        <svg class="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="12" cy="12" r="4" />
-          <path d="M12 2v2" />
-          <path d="M12 20v2" />
-          <path d="m4.93 4.93 1.41 1.41" />
-          <path d="m17.66 17.66 1.41 1.41" />
-          <path d="M2 12h2" />
-          <path d="M20 12h2" />
-          <path d="m6.34 17.66-1.41 1.41" />
-          <path d="m19.07 4.93-1.41 1.41" />
-        </svg>
-        <select id="themeSelect" class="theme-select" aria-label="Appearance theme">
-          <option value="dark">Dark</option>
-          <option value="light">Light</option>
-          <option value="system">System</option>
-        </select>
-      </label>
-
-      <a class="btn btn-primary btn-sm github-cta" href={SITE.githubProfile} target="_blank" rel="noopener noreferrer">
-        GitHub
+  <nav class="nav" aria-label="Main">
+    {SITE.nav.map((item) => (
+      <a href={item.href} class="nav-link eared" aria-current={isActive(item.href) ? 'page' : undefined}>
+        {item.label}
       </a>
+    ))}
+  </nav>
 
-      <button
-        type="button"
-        id="mobileMenuBtn"
-        class="mobile-menu-btn lab-glass"
-        aria-label="Toggle navigation menu"
-        aria-expanded="false"
-        aria-controls="mobileNav"
-      >
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
-          <path d="M4 7h16" />
-          <path d="M4 12h16" />
-          <path d="M4 17h16" />
-        </svg>
-      </button>
-    </div>
-  </div>
-
-  <div id="mobileNav" class="mobile-nav-panel lab-glass" hidden>
-    <div class="container mobile-nav-links">
-      {SITE.nav.map((item) => (
-        <a
-          href={item.href}
-          class:list={['mobile-nav-link', { active: isActive(item.href) }]}
-        >
-          {item.label}
-        </a>
-      ))}
-      <a class="mobile-nav-link" href={SITE.githubProfile} target="_blank" rel="noopener noreferrer">
-        GitHub &rarr;
-      </a>
-    </div>
-  </div>
+  <a class="btn menu-open" id="menuOpen" href="#site-footer">Menu</a>
+  <TailSwitch />
 </header>
+
+<dialog class="menu" id="menu" data-field="ink" aria-label="Menu">
+  <nav aria-label="Menu">
+    {SITE.nav.map((item) => (
+      <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>{item.label}</a>
+    ))}
+  </nav>
+  <button type="button" class="btn" id="menuClose">Close</button>
+</dialog>
 
 <style>
   .site-header {
-    position: sticky;
-    top: 0;
-    z-index: 40;
-    padding-block: 12px;
-    background: linear-gradient(to bottom, var(--bg) 52%, transparent 100%);
-  }
-
-  .header-inner {
+    position: relative;
+    z-index: 20;
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 14px;
+    gap: clamp(20px, 3vw, 48px);
+    padding-top: 22px;
   }
 
-  .brand-lockup {
+  .brand {
     display: inline-flex;
     align-items: center;
     gap: 10px;
-    color: var(--text);
-    text-decoration: none;
-    flex: none;
+    font: 400 1.5rem/1 var(--font-display);
   }
 
-  .brand-text {
-    font-size: 1.18rem;
-    font-weight: 800;
-    letter-spacing: -0.035em;
-    line-height: 1;
+  .brand :global(.brand-kuro) {
+    width: 56px;
   }
 
-  .brand-tld {
-    color: var(--brand);
-    font-weight: 700;
-  }
-
-  .desktop-nav {
-    display: inline-flex;
-    align-items: center;
-    gap: 3px;
-    padding: 4px 6px;
-    border-radius: 999px;
-  }
-
-  .nav-link {
-    color: var(--muted);
-    font-size: 0.86rem;
-    font-weight: 600;
-    padding: 6px 13px;
-    border-radius: 999px;
-    transition: color 0.16s ease, background-color 0.16s ease;
-  }
-
-  .nav-link:hover {
-    color: var(--text);
-    background: var(--surface-hover);
-  }
-
-  .nav-link.active {
-    color: var(--text);
-    background: var(--accent-tint);
-  }
-
-  .header-actions {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .theme-control {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    height: 34px;
-    padding: 0 10px;
-    border-radius: 999px;
-    color: var(--text-soft);
-  }
-
-  .theme-icon {
-    width: 15px;
-    height: 15px;
-    flex: none;
-    color: var(--muted);
-  }
-
-  .theme-select {
-    appearance: none;
-    border: 0;
-    background: transparent;
-    color: var(--text);
-    font: 600 0.8rem/1 var(--font-sans);
-    padding-right: 4px;
-    cursor: pointer;
-  }
-
-  .theme-select option {
-    background: var(--surface);
-    color: var(--text);
-  }
-
-  .mobile-menu-btn {
-    display: none;
-    width: 36px;
-    height: 36px;
-    border-radius: 10px;
-    place-items: center;
-    color: var(--text);
-    cursor: pointer;
-  }
-
-  .mobile-menu-btn svg {
-    width: 18px;
-    height: 18px;
-  }
-
-  .mobile-nav-panel {
-    margin: 10px 16px 0;
-    border-radius: 16px;
-    padding-block: 10px;
-  }
-
-  .mobile-nav-links {
-    display: grid;
+  .nav {
+    display: flex;
     gap: 4px;
   }
 
-  .mobile-nav-link {
-    padding: 10px 12px;
-    border-radius: 10px;
-    color: var(--text-soft);
-    font-weight: 620;
-    font-size: 0.94rem;
+  .nav-link {
+    position: relative;
+    isolation: isolate;
+    padding: 9px 16px;
+    border-radius: 16px;
+    font-weight: 700;
   }
 
-  .mobile-nav-link:hover,
-  .mobile-nav-link.active {
-    background: var(--accent-tint);
-    color: var(--text);
+  .nav-link:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 0.3em;
   }
 
-  @media (max-width: 820px) {
-    .desktop-nav,
-    .github-cta {
+  .nav-link[aria-current] {
+    background: var(--btn);
+    color: var(--btn-text);
+    text-decoration: none;
+  }
+
+  .nav-link::before,
+  .nav-link::after {
+    width: 15px;
+    height: 15px;
+    clip-path: path("M1 0C8 1 12 4 15 10V15H0C-1 9 0 4 1 0Z");
+  }
+
+  .nav-link::before {
+    left: 12px;
+  }
+
+  .nav-link::after {
+    right: 12px;
+  }
+
+  .nav-link[aria-current]::before {
+    transform: translateY(-8px) rotate(-4deg);
+  }
+
+  .nav-link[aria-current]::after {
+    transform: translateY(-8px) scaleX(-1) rotate(-4deg);
+  }
+
+  .menu-open {
+    display: none;
+    margin-left: auto;
+    margin-right: 62px;
+    min-height: 46px;
+    padding-inline: 1.2em;
+    border-radius: 18px;
+  }
+
+  .menu {
+    width: 100vw;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    padding: 28px var(--gutter);
+    border: 0;
+  }
+
+  .menu[open] {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 24px;
+    animation: menu-wake 0.5s cubic-bezier(0.16, 0.9, 0.3, 1);
+  }
+
+  /* Opens like an eye. */
+  @keyframes menu-wake {
+    from {
+      clip-path: ellipse(90% 0% at 50% 50%);
+    }
+    to {
+      clip-path: ellipse(130% 110% at 50% 50%);
+    }
+  }
+
+  .menu nav {
+    display: grid;
+    align-content: start;
+  }
+
+  .menu nav a {
+    padding-block: 0.16em;
+    font: 400 clamp(2.4rem, 12vw, 4rem) / 1.15 var(--font-display);
+  }
+
+  .menu nav a[aria-current] {
+    color: var(--pop);
+  }
+
+  @media (max-width: 900px) {
+    .nav {
       display: none;
     }
-    .mobile-menu-btn {
-      display: grid;
+    .menu-open {
+      display: inline-flex;
+    }
+    .brand {
+      font-size: 1.25rem;
+    }
+    .brand :global(.brand-kuro) {
+      width: 46px;
+    }
+  }
+
+  @media (max-width: 350px) {
+    .site-header {
+      gap: 10px;
+    }
+    .brand {
+      gap: 6px;
+      font-size: 1.05rem;
+    }
+    .brand :global(.brand-kuro) {
+      width: 36px;
+    }
+    .menu-open {
+      padding-inline: 0.9em;
     }
   }
 </style>
 
-<script is:inline>
-  (() => {
-    const select = document.getElementById('themeSelect');
-    const storageKey = 'doomlabs-theme';
-    const media = window.matchMedia('(prefers-color-scheme: light)');
+<script>
+  const menu = document.querySelector<HTMLDialogElement>('#menu');
+  const opener = document.querySelector<HTMLAnchorElement>('#menuOpen');
 
-    function applyTheme(pref) {
-      const resolved = pref === 'system' ? (media.matches ? 'light' : 'dark') : pref;
-      document.documentElement.setAttribute('data-theme', resolved);
-      if (select && select.value !== pref) select.value = pref;
-    }
-
-    const saved = localStorage.getItem(storageKey) || 'dark';
-    applyTheme(saved);
-
-    if (select) {
-      select.addEventListener('change', () => {
-        const next = select.value;
-        localStorage.setItem(storageKey, next);
-        applyTheme(next);
-      });
-    }
-
-    media.addEventListener('change', () => {
-      const current = localStorage.getItem(storageKey) || 'dark';
-      if (current === 'system') applyTheme('system');
+  if (menu && opener) {
+    opener.setAttribute('role', 'button');
+    opener.addEventListener('click', (event) => {
+      event.preventDefault();
+      menu.showModal();
     });
-
-    const btn = document.getElementById('mobileMenuBtn');
-    const panel = document.getElementById('mobileNav');
-    if (btn && panel) {
-      btn.addEventListener('click', () => {
-        const open = btn.getAttribute('aria-expanded') === 'true';
-        btn.setAttribute('aria-expanded', String(!open));
-        panel.hidden = open;
-      });
-      panel.querySelectorAll('a').forEach((link) => {
-        link.addEventListener('click', () => {
-          btn.setAttribute('aria-expanded', 'false');
-          panel.hidden = true;
-        });
-      });
-    }
-  })();
+    opener.addEventListener('keydown', (event) => {
+      if (event.key !== ' ') return;
+      event.preventDefault();
+      menu.showModal();
+    });
+    menu.querySelector('#menuClose')?.addEventListener('click', () => menu.close());
+    menu.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => menu.close()));
+  }
 </script>

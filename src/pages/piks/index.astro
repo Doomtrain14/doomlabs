@@ -1,9 +1,10 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import InstallBoxes from '../../components/InstallBoxes.astro';
 import PhoneFrame from '../../components/PhoneFrame.astro';
+import PhotoLock from '../../components/PhotoLock.astro';
 import PiksMockScreen from '../../components/PiksMockScreen.astro';
 import StoreBadge from '../../components/StoreBadge.astro';
-import ReleaseBadge from '../../components/ReleaseBadge.astro';
 import { APPS, RELEASES, formatBytes } from '../../data/apps';
 
 const piks = APPS.find((a) => a.id === 'piks')!;
@@ -11,571 +12,237 @@ const iosLatest = RELEASES.latest['piks-ios'];
 const androidLatest = RELEASES.latest['piks-android'];
 const iosAsset = iosLatest?.assets.find((a) => a.name.endsWith('.ipa'));
 const androidAsset = androidLatest?.assets.find((a) => a.name.endsWith('.apk'));
+const iosHref = iosAsset?.downloadUrl ?? iosLatest?.url ?? piks.links.githubIos;
+const androidHref = androidAsset?.downloadUrl ?? androidLatest?.url ?? piks.links.githubAndroid;
+const plain = (tag?: string) => (tag ? tag.replace(/^v/, '') : '');
 ---
 
 <BaseLayout
-  title="Piks — Zero-Knowledge Encrypted Photo & Video Library"
-  description="Piks delivers native SwiftUI iOS and Jetpack Compose Android clients for self-hosted Piks Server—with chunked PIKS1 AES-256-GCM encryption, 1-RTT streaming video, and reliable background backup."
+  title="Piks, your photo library on your own server"
+  description="Piks backs up the photos and videos on your iPhone or Android phone to a server you run. Turn on the Encryption Vault and they’re scrambled before they leave your phone."
   accent="piks"
 >
-  <!-- Hero -->
-  <section class="piks-hero-wrap">
-    <div class="container piks-hero">
-      <div class="piks-copy">
-        <div class="piks-badge-row">
-          <span class="eyebrow">
-            <span class="eyebrow-dot" aria-hidden="true"></span>
-            Self-Hosted Photos &amp; Videos · iOS &amp; Android
-          </span>
-          {iosLatest && (
-            <ReleaseBadge label="iOS" tag={iosLatest.tag} href={iosLatest.url} dotColor="#448aff" />
-          )}
-          {androidLatest && (
-            <ReleaseBadge label="Android" tag={androidLatest.tag} href={androidLatest.url} dotColor="#34d399" />
-          )}
-        </div>
+  <section class="hero wrap">
+    <div class="hero-copy stack">
+      <h1>Keep your photos at home.</h1>
+      <p class="lead">
+        Piks backs up your photos and videos to a server you run. Turn on the Encryption Vault and they’re scrambled before they leave your phone.
+      </p>
+      <div class="btn-row" id="download">
+        <StoreBadge
+          kind="github-ios"
+          href={iosHref}
+          kicker={iosAsset ? `iPhone app, ${formatBytes(iosAsset.size)}` : 'iPhone app'}
+          label={`Download ${plain(iosLatest?.tag)}`.trim()}
+        />
+        <StoreBadge
+          kind="github-android"
+          href={androidHref}
+          kicker={androidAsset ? `Android app, ${formatBytes(androidAsset.size)}` : 'Android app'}
+          label={`Download ${plain(androidLatest?.tag)}`.trim()}
+          secondary
+        />
+      </div>
+      <p class="quiet">Free and open source. It isn’t in the app stores, so <a class="link" href="#install">installing takes a few steps</a>.</p>
+    </div>
+    <PhotoLock />
+  </section>
 
-        <div class="piks-title-lockup">
-          <div class="piks-mark-box">
-            <img src="/apps/piks/piks-icon.svg" width="36" height="36" alt="Piks 4-blade icon" />
+  <section class="section" id="features" data-field="milk" aria-labelledby="featuresHeading">
+    <div class="wrap features">
+      <div class="phone-pair">
+        <PhoneFrame os="ios" caption="A drawing of the timeline">
+          <PiksMockScreen variant="timeline" />
+        </PhoneFrame>
+        <PhoneFrame os="android" caption="A drawing of the video player">
+          <PiksMockScreen variant="player" />
+        </PhoneFrame>
+      </div>
+      <div class="stack">
+        <h2 id="featuresHeading">It should feel like the photo app you had</h2>
+        <div class="notes">
+          <div>
+            <h3>Backs up while you forget about it</h3>
+            <p>New photos upload in the background, even after a restart. Storage Saver makes them smaller first, and Free Up Space clears the copies on your phone once they’re safe.</p>
           </div>
           <div>
-            <span class="piks-wordmark">piks<span class="piks-dot">.</span></span>
-            <span class="piks-tagline">Private. Fast. Simple.</span>
+            <h3>Finds the day you mean</h3>
+            <p>Pinch to change the grid, drag the edge to jump between months, look around the Places map, or let On This Day pick for you.</p>
           </div>
-        </div>
-
-        <h1>
-          Your memories, <span class="piks-accent">zero-knowledge</span> encrypted.
-        </h1>
-
-        <p class="piks-lead">
-          Native <strong>SwiftUI (iOS)</strong> and <strong>Kotlin + Jetpack Compose (Android)</strong> clients for self-hosted <strong>Piks Server</strong>—with 1:1 <code>PIKS1</code> AES-256-GCM vault parity, instant encrypted HD video streaming, and rock-solid background backup.
-        </p>
-
-        <div class="store-badges" id="download">
-          <StoreBadge
-            kind="github-ios"
-            href={iosAsset?.downloadUrl ?? iosLatest?.url ?? piks.links.githubIos}
-            kicker={iosAsset ? `iOS IPA · ${formatBytes(iosAsset.size)}` : 'iOS Release IPA'}
-            label={`Piks iOS ${iosLatest?.tag ?? ''}`.trim()}
-          />
-          <StoreBadge
-            kind="github-android"
-            href={androidAsset?.downloadUrl ?? androidLatest?.url ?? piks.links.githubAndroid}
-            kicker={androidAsset ? `Android APK · ${formatBytes(androidAsset.size)}` : 'Android Release APK'}
-            label={`Piks Android ${androidLatest?.tag ?? ''}`.trim()}
-            secondary
-          />
-        </div>
-
-        <ul class="piks-trust" aria-label="Piks guarantees">
-          <li><strong>PIKS1</strong> AES-256-GCM + Argon2id</li>
-          <li><strong>1-RTT</strong> encrypted video streaming</li>
-          <li><strong>100%</strong> self-hosted ownership</li>
-        </ul>
-      </div>
-
-      <div class="hero-stage" aria-label="Piks iOS and Android interface previews">
-        <div class="float-chip float-chip-top lab-glass" aria-hidden="true">
-          <span class="chip-dot chip-blue"></span>
-          <span><strong>PIKS1 Vault</strong> · AES-256-GCM 1 MiB chunks</span>
-        </div>
-        <div class="float-chip float-chip-bottom lab-glass" aria-hidden="true">
-          <span class="chip-dot chip-emerald"></span>
-          <span><strong>Auto Backup</strong> · Storage Saver ready</span>
-        </div>
-
-        <div class="phone-pair">
-          <PhoneFrame os="ios" caption="iOS · SwiftUI Timeline">
-            <PiksMockScreen variant="timeline" />
-          </PhoneFrame>
-          <PhoneFrame os="android" caption="Android · Stream & Vault">
-            <PiksMockScreen variant="vault" />
-          </PhoneFrame>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 4 Feature Pillars -->
-  <section class="section" id="features" aria-label="Piks core highlights">
-    <div class="container">
-      <div class="piks-grid-4">
-        <article class="lab-card pk-card">
-          <span class="pk-swatch" style="background:#ea4335;" aria-hidden="true"></span>
-          <h2>High-FPS Timeline &amp; Lightbox</h2>
-          <p>Sticky date headers, one-tap Select Day checkboxes, pinch-to-zoom (2–5 columns), right-edge month scrubber, 2-row floating multi-select dock, and progressive low-res &rarr; HD Lightbox with mini filmstrip.</p>
-        </article>
-
-        <article class="lab-card pk-card">
-          <span class="pk-swatch" style="background:#fbbc04;" aria-hidden="true"></span>
-          <h2>Zero-Knowledge PIKS1 Vault</h2>
-          <p>Byte-for-byte compatible chunked AES-256-GCM encryption (1 MiB chunks) derived with official PHC Argon2id v1.3, X25519 album share keys, and <code>#k=...</code> public share links whose key never touches the server.</p>
-        </article>
-
-        <article class="lab-card pk-card">
-          <span class="pk-swatch" style="background:#34a853;" aria-hidden="true"></span>
-          <h2>1-RTT Encrypted Streaming</h2>
-          <p>Coalesced header + chunk 0 initial Range fetch, parallel EOF <code>moov</code> tail prefetch, presigned R2/S3 streaming with VPS fallback, in-RAM LRU cache, and multi-core background read-ahead.</p>
-        </article>
-
-        <article class="lab-card pk-card">
-          <span class="pk-swatch" style="background:#448aff;" aria-hidden="true"></span>
-          <h2>Backup, Editor &amp; Places</h2>
-          <p>Background auto-backup, Storage Saver compression, Free Up Device Space local cleaner, Share Extension, On This Day memories, interactive Places map, and an in-app photo editor.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- Full Suite Architecture -->
-  <section class="section" id="suite" aria-labelledby="suiteHeading">
-    <div class="container">
-      <div class="section-header">
-        <span class="eyebrow">
-          <span class="eyebrow-dot" aria-hidden="true"></span>
-          Complete Self-Hosted Suite
-        </span>
-        <h2 id="suiteHeading">1:1 feature, visual, and encryption parity across platforms.</h2>
-        <p>Every client speaks the exact same <code>PIKS1</code> zero-knowledge protocol and syncs your grid preferences, themes, albums, and setup wizard state.</p>
-      </div>
-
-      <div class="suite-grid">
-        <article class="lab-card suite-card">
-          <div class="suite-top">
-            <span class="tag-pill mono">iOS · Swift + SwiftUI</span>
-            {iosLatest && <span class="mono suite-ver">{iosLatest.tag}</span>}
-          </div>
-          <h3>Piks iOS</h3>
-          <ul>
-            <li>Hardware-accelerated Apple <code>CryptoKit</code> + Argon2id KDF</li>
-            <li><code>AVPlayer</code> + <code>AVAssetResourceLoaderDelegate</code> encrypted streaming</li>
-            <li><code>PiksShareExtension</code> with previews &amp; temporary quality toggle</li>
-            <li>PhotoKit background backup, Face ID / Touch ID App Lock &amp; Swift Charts Admin Dashboard</li>
-          </ul>
-          <a class="suite-link" href={piks.links.githubIos} target="_blank" rel="noopener noreferrer">
-            Doomtrain14/piks-ios &nearr;
-          </a>
-        </article>
-
-        <article class="lab-card suite-card">
-          <div class="suite-top">
-            <span class="tag-pill mono">Android 8.0+ · Kotlin + Compose</span>
-            {androidLatest && <span class="mono suite-ver">{androidLatest.tag}</span>}
-          </div>
-          <h3>Piks Android</h3>
-          <ul>
-            <li>Zero-copy multi-core <code>PIKS1</code> decryption + Media3 ExoPlayer &amp; Coil 3</li>
-            <li><code>WorkManager</code> foreground upload queue with reboot recovery</li>
-            <li>5-second Undo Trash countdown toast, bulk multi-share &amp; Storage Saver via Media3 Transformer</li>
-            <li>Daylight &amp; One Dark themes, 8 accent presets &amp; portrait Admin Dashboard</li>
-          </ul>
-          <a class="suite-link" href={piks.links.githubAndroid} target="_blank" rel="noopener noreferrer">
-            Doomtrain14/piks-android &nearr;
-          </a>
-        </article>
-
-        <article class="lab-card suite-card">
-          <div class="suite-top">
-            <span class="tag-pill mono">Docker · Server &amp; Web PWA</span>
-            <span class="mono suite-ver">Self-Hosted</span>
-          </div>
-          <h3>Piks Server</h3>
-          <ul>
-            <li>Runs on your home server, VPS, or private Tailscale / WireGuard LAN</li>
-            <li>Supports local storage, rclone mounts, or presigned S3 / Cloudflare R2 blobs</li>
-            <li>Matching Web PWA with client-side Service Worker decryption</li>
-            <li>Multi-user quotas, invite management, Trash retention &amp; runtime health metrics</li>
-          </ul>
-          <a class="suite-link" href={piks.links.serverRepo} target="_blank" rel="noopener noreferrer">
-            git.doomtrain.org/doomtrain/piks-server &nearr;
-          </a>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- Install Guide -->
-  <section class="section" id="install" aria-labelledby="installHeading">
-    <div class="container">
-      <div class="lab-card install-card">
-        <div class="install-head">
           <div>
-            <span class="eyebrow">
-              <span class="eyebrow-dot eyebrow-dot-ok" aria-hidden="true"></span>
-              Quick Install
-            </span>
-            <h2 id="installHeading" class="install-title">Get Piks running in minutes</h2>
+            <h3>Plays video without the wait</h3>
+            <p>Encrypted video starts streaming straight away. You don’t have to download the whole thing first.</p>
           </div>
-
-          <div class="install-tabs" role="tablist" aria-label="Piks installation platforms">
-            <button type="button" class="itab active" role="tab" aria-selected="true" data-tab="ios">iOS (.ipa)</button>
-            <button type="button" class="itab" role="tab" aria-selected="false" data-tab="android">Android (.apk)</button>
-            <button type="button" class="itab" role="tab" aria-selected="false" data-tab="server">Piks Server</button>
+          <div>
+            <h3>Shares an album, not the key to everything</h3>
+            <p>Share an encrypted album with someone, or send a public link. The key travels inside the link and never reaches the server.</p>
           </div>
-        </div>
-
-        <div class="itab-panel" data-panel="ios">
-          <ol class="install-steps">
-            <li>Download the latest <code>{iosAsset?.name ?? 'Piks-unsigned.ipa'}</code> from <a href={iosLatest?.url ?? piks.links.githubIos} target="_blank" rel="noopener noreferrer">GitHub Releases</a>.</li>
-            <li>Install for free ($0/yr) using <strong>Sideloadly</strong> (Windows/macOS) or <strong>SideStore</strong> (on-device Wi-Fi refresh). For a main-app-only install in Sideloadly, open <em>Advanced Options &rarr; Remove App Extensions</em>.</li>
-            <li>Enable <strong>Settings &rarr; Privacy &amp; Security &rarr; Developer Mode</strong> on iPhone, restart, and trust your developer profile under <em>VPN &amp; Device Management</em>.</li>
-            <li>Launch Piks, enter your Piks Server URL, and complete the 4-step Setup Wizard (Encryption Vault, Auto Backup, Storage Quality, App Lock).</li>
-          </ol>
-        </div>
-
-        <div class="itab-panel" data-panel="android" hidden>
-          <ol class="install-steps">
-            <li>Download the AOT-compiled <code>{androidAsset?.name ?? 'Piks-release.apk'}</code> from <a href={androidLatest?.url ?? piks.links.githubAndroid} target="_blank" rel="noopener noreferrer">GitHub Releases</a>.</li>
-            <li>Open the downloaded <code>.apk</code> on Android 8.0+ and allow installing from your browser or file manager if prompted.</li>
-            <li>Sign in to your self-hosted Piks Server (HTTPS recommended over the internet; LAN/Tailscale HTTP supported).</li>
-            <li>Grant photo/video &amp; notification permissions and disable battery optimization for reliable background backups.</li>
-          </ol>
-        </div>
-
-        <div class="itab-panel" data-panel="server" hidden>
-          <ol class="install-steps">
-            <li>Deploy <strong>Piks Server</strong> via Docker Compose from <a href={piks.links.serverRepo} target="_blank" rel="noopener noreferrer">git.doomtrain.org/doomtrain/piks-server</a>.</li>
-            <li>Connect local disks, rclone remotes, or Cloudflare R2 / S3 object storage for presigned direct streaming.</li>
-            <li>Point both Piks iOS and Piks Android at your server URL—your Vault keys stay exclusively on your devices.</li>
-          </ol>
-        </div>
-
-        <div class="install-legal">
-          <a href="/piks/privacy">Piks Privacy Policy</a>
-          <span>&middot;</span>
-          <a href="/piks/terms">Piks Terms of Service</a>
-          <span>&middot;</span>
-          <a href="/piks/support">Piks Support &amp; Sideloading FAQ</a>
+          <div>
+            <h3>Fixes the crooked one</h3>
+            <p>There’s a photo editor built in.</p>
+          </div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section class="section" id="who" data-field="ink" aria-labelledby="whoHeading">
+    <div class="wrap">
+      <h2 id="whoHeading">Who sees what, with the Vault on</h2>
+      <dl class="who">
+        <div>
+          <dt>You</dt>
+          <dd>Every photo, just as you took it. The key stays on your devices.</dd>
+        </div>
+        <div>
+          <dt>Your server</dt>
+          <dd>Noise. It stores the blocks and hands them back, without ever holding the key.</dd>
+        </div>
+        <div>
+          <dt>Us</dt>
+          <dd>Nothing. There’s no analytics or crash reporting in Piks, so it never reports back to us.</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section" id="install" data-field="blush" aria-labelledby="installHeading">
+    <div class="wrap">
+      <h2 id="installHeading">Open a box</h2>
+      <p class="lead install-lead">You need the server first, then the app on each phone.</p>
+      <InstallBoxes boxes={[{ id: 'ios', label: 'iPhone' }, { id: 'android', label: 'Android' }, { id: 'server', label: 'Server' }]}>
+        <ol slot="ios">
+          <li><span>Download <code>{iosAsset?.name ?? 'Piks-unsigned.ipa'}</code> from <a href={iosLatest?.url ?? piks.links.githubIos} target="_blank" rel="noopener noreferrer">GitHub Releases</a>.</span></li>
+          <li><span>Install it for free with <strong>Sideloadly</strong> on Windows or Mac, or with <strong>SideStore</strong> on the phone itself. If Sideloadly runs out of App IDs, choose <em>Advanced Options &rarr; Remove App Extensions</em>.</span></li>
+          <li><span>On the iPhone, turn on Developer Mode in <em>Settings &rarr; Privacy &amp; Security</em> and restart. Then trust your profile under <em>VPN &amp; Device Management</em>.</span></li>
+          <li><span>Open Piks, type in your server’s address and follow the four setup steps: Encryption Vault, Auto Backup, Storage Quality and App Lock.</span></li>
+        </ol>
+        <ol slot="android">
+          <li><span>Download <code>{androidAsset?.name ?? 'Piks-release.apk'}</code> from <a href={androidLatest?.url ?? piks.links.githubAndroid} target="_blank" rel="noopener noreferrer">GitHub Releases</a>. You need Android 8.0 or newer.</span></li>
+          <li><span>Open the file. If Android asks, allow installs from your browser or file manager.</span></li>
+          <li><span>Sign in to your server. Use HTTPS over the internet. Plain HTTP is fine at home or over Tailscale.</span></li>
+          <li><span>Allow photos, videos and notifications, and turn off battery optimization for Piks so backups can finish.</span></li>
+        </ol>
+        <ol slot="server">
+          <li><span>Start <strong>Piks Server</strong> with Docker Compose from <a href={piks.links.serverRepo} target="_blank" rel="noopener noreferrer">git.doomtrain.org/doomtrain/piks-server</a>.</span></li>
+          <li><span>Tell it where to keep things: local disks, an rclone remote, or S3 or Cloudflare R2 storage.</span></li>
+          <li><span>Point the app on each phone at your server’s address. Your Vault keys stay on the phones.</span></li>
+        </ol>
+      </InstallBoxes>
+    </div>
+  </section>
+
+  <section class="section" id="suite" data-field="blue" aria-labelledby="suiteHeading">
+    <div class="wrap">
+      <h2 id="suiteHeading">The technical bits</h2>
+      <dl class="facts">
+        <dt>Encryption</dt>
+        <dd>The format is called <code>PIKS1</code>: AES-256-GCM in 1 MiB chunks, with keys derived by Argon2id v1.3. Every app reads and writes exactly the same bytes. Shared albums use X25519 keys, and public links keep theirs in the <code>#k=...</code> part, which browsers never send.</dd>
+        <dt>Streaming</dt>
+        <dd>The header and first chunk arrive in one Range request, and the <code>moov</code> atom at the end is fetched alongside. Chunks are cached in memory and decrypted ahead on several cores. Files can stream straight from R2 or S3 with presigned links, falling back to your server.</dd>
+        <dt>iPhone</dt>
+        <dd>SwiftUI and <code>CryptoKit</code>, with <code>AVPlayer</code> reading encrypted video through <code>AVAssetResourceLoaderDelegate</code>. PhotoKit background backup, a Share Extension, Face ID or Touch ID lock, and an admin dashboard in Swift Charts. <a class="link" href={piks.links.githubIos} target="_blank" rel="noopener noreferrer">See the iPhone source</a></dd>
+        <dt>Android</dt>
+        <dd>Kotlin and Compose, with zero-copy decryption, Media3 ExoPlayer and Coil 3. Uploads run in <code>WorkManager</code> and survive reboots. Storage Saver uses Media3 Transformer. There are two themes, eight accent colours, and five seconds to undo a delete. <a class="link" href={piks.links.githubAndroid} target="_blank" rel="noopener noreferrer">See the Android source</a></dd>
+        <dt>Server</dt>
+        <dd>Docker, on a home server, a VPS, or a private Tailscale or WireGuard network. It includes a web app that decrypts in a Service Worker, plus user quotas, invites, trash retention and health metrics. <a class="link" href={piks.links.serverRepo} target="_blank" rel="noopener noreferrer">See the server source</a></dd>
+      </dl>
+      <p class="legal-row">
+        <a class="link" href="/piks/support">Get help</a>
+        <a class="link" href="/piks/privacy">Privacy policy</a>
+        <a class="link" href="/piks/terms">Terms of service</a>
+      </p>
     </div>
   </section>
 </BaseLayout>
 
-<script is:inline>
-  (() => {
-    const buttons = document.querySelectorAll('.itab');
-    const panels = document.querySelectorAll('.itab-panel');
-    buttons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const target = btn.getAttribute('data-tab');
-        buttons.forEach((b) => {
-          const active = b === btn;
-          b.classList.toggle('active', active);
-          b.setAttribute('aria-selected', String(active));
-        });
-        panels.forEach((p) => {
-          p.hidden = p.getAttribute('data-panel') !== target;
-        });
-      });
-    });
-  })();
-</script>
-
 <style>
-  .piks-hero-wrap {
-    padding: clamp(22px, 4vw, 52px) 0 clamp(24px, 4vw, 44px);
-  }
-
-  .piks-hero {
+  .hero {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.04fr);
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
     align-items: center;
-    gap: clamp(28px, 4.5vw, 54px);
+    gap: clamp(40px, 5vw, 96px);
+    padding-block: clamp(32px, 4vw, 64px) clamp(64px, 8vw, 120px);
   }
 
-  .piks-copy {
+  .hero h1 {
+    font-size: clamp(3rem, 8.2vw, 9rem);
+    line-height: 0.98;
+  }
+
+  .hero .btn-row {
+    margin-top: 6px;
+  }
+
+  .hero :global(.lock) {
+    /* Room for the tail hanging in the corner */
+    margin-right: 76px;
+  }
+
+  .features {
     display: grid;
-    gap: 16px;
-    justify-items: start;
-  }
-
-  .piks-badge-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     align-items: center;
+    gap: clamp(48px, 6vw, 110px);
   }
 
-  .piks-title-lockup {
-    display: inline-flex;
+  .features .stack {
+    gap: clamp(28px, 3vw, 48px);
+  }
+
+  .who {
+    display: grid;
+    gap: clamp(24px, 3vw, 48px);
+    margin: clamp(32px, 4vw, 64px) 0 0;
+  }
+
+  .who div {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
     align-items: center;
-    gap: 14px;
+    gap: 6px clamp(24px, 4vw, 72px);
   }
 
-  .piks-mark-box {
-    width: 54px;
-    height: 54px;
-    border-radius: 14px;
-    background: #1e222a;
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    display: grid;
-    place-items: center;
-    box-shadow: 0 10px 24px -12px rgba(68, 138, 255, 0.45);
+  .who dt {
+    font: 400 clamp(2.6rem, 8.6vw, 8.4rem) / 1 var(--font-display);
+    letter-spacing: -0.012em;
+    color: var(--pop);
   }
 
-  .piks-wordmark {
-    display: block;
-    font-size: 1.5rem;
-    font-weight: 800;
-    letter-spacing: -0.04em;
-    line-height: 1;
-  }
-
-  .piks-dot {
-    color: var(--accent);
-  }
-
-  .piks-tagline {
-    display: block;
-    font-size: 0.82rem;
-    color: var(--muted);
-    font-weight: 560;
-    margin-top: 3px;
-  }
-
-  .piks-copy h1 {
-    font-size: clamp(2.15rem, 4.2vw, 3.25rem);
-    font-weight: 800;
-    line-height: 1.06;
-    letter-spacing: -0.038em;
-    max-width: 15ch;
-  }
-
-  .piks-accent {
-    color: var(--accent);
-  }
-
-  .piks-lead {
-    font-size: clamp(0.98rem, 1.35vw, 1.09rem);
-    color: var(--muted);
-    line-height: 1.62;
-    max-width: 48ch;
-  }
-
-  .piks-lead strong {
-    color: var(--text);
-  }
-
-  .piks-lead code {
-    font-family: var(--font-mono);
-    font-size: 0.88em;
-    padding: 1px 6px;
-    border-radius: 6px;
-    background: var(--surface-strong);
-    border: 1px solid var(--border);
-    color: var(--text);
-  }
-
-  .piks-trust {
-    list-style: none;
-    margin: 2px 0 0;
-    padding: 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px 18px;
-    color: var(--muted);
-    font-size: 0.84rem;
-  }
-
-  .piks-trust strong {
-    color: var(--text);
-  }
-
-  .piks-grid-4 {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 16px;
-  }
-
-  .pk-card {
-    padding: 22px;
-    display: grid;
-    gap: 10px;
-    align-content: start;
-  }
-
-  .pk-swatch {
-    width: 34px;
-    height: 7px;
-    border-radius: 999px;
-    display: block;
-  }
-
-  .pk-card h2 {
-    font-size: 1.05rem;
-  }
-
-  .pk-card p {
-    color: var(--muted);
-    font-size: 0.89rem;
-    line-height: 1.58;
-  }
-
-  .pk-card code {
-    font-family: var(--font-mono);
-    font-size: 0.85em;
-    color: var(--text-soft);
-  }
-
-  /* Suite */
-  .suite-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 16px;
-  }
-
-  .suite-card {
-    padding: 24px;
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-  }
-
-  .suite-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-  }
-
-  .suite-ver {
-    font-size: 0.78rem;
-    font-weight: 700;
-    color: var(--accent);
-  }
-
-  .suite-card h3 {
-    font-size: 1.25rem;
-  }
-
-  .suite-card ul {
+  .who dd {
     margin: 0;
-    padding-left: 1.15rem;
-    display: grid;
-    gap: 8px;
-    color: var(--muted);
-    font-size: 0.89rem;
-    line-height: 1.54;
-    flex: 1;
+    max-width: 38ch;
+    font-size: clamp(1.1rem, 1.45vw, 1.35rem);
   }
 
-  .suite-card code {
-    font-family: var(--font-mono);
-    font-size: 0.86em;
-    color: var(--text-soft);
+  .install-lead {
+    margin: 18px 0 clamp(36px, 4vw, 60px);
   }
 
-  .suite-link {
-    font-size: 0.86rem;
-    font-weight: 660;
-    padding-top: 6px;
-    border-top: 1px solid var(--border);
+  .legal-row {
+    margin-top: clamp(40px, 5vw, 72px);
   }
 
-  /* Install Card */
-  .install-card {
-    padding: clamp(24px, 4.2vw, 40px);
-    display: grid;
-    gap: 22px;
-  }
-
-  .install-head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 16px;
-  }
-
-  .install-title {
-    margin-top: 10px;
-    font-size: clamp(1.5rem, 2.8vw, 2rem);
-  }
-
-  .install-tabs {
-    display: inline-flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    padding: 4px;
-    border-radius: 12px;
-    background: var(--surface-strong);
-    border: 1px solid var(--border);
-  }
-
-  .itab {
-    border: 0;
-    background: transparent;
-    color: var(--muted);
-    font: 660 0.84rem/1 var(--font-sans);
-    padding: 9px 14px;
-    border-radius: 9px;
-    cursor: pointer;
-    transition: background-color 0.15s ease, color 0.15s ease;
-  }
-
-  .itab:hover {
-    color: var(--text);
-  }
-
-  .itab.active {
-    background: var(--accent);
-    color: var(--on-brand);
-  }
-
-  .install-steps {
-    margin: 0;
-    padding-left: 1.35rem;
-    display: grid;
-    gap: 12px;
-    color: var(--text-soft);
-    font-size: 0.95rem;
-    line-height: 1.62;
-  }
-
-  .install-steps strong {
-    color: var(--text);
-  }
-
-  .install-steps code {
-    font-family: var(--font-mono);
-    font-size: 0.86em;
-    padding: 2px 6px;
-    border-radius: 6px;
-    background: var(--surface-strong);
-    border: 1px solid var(--border);
-    color: var(--text);
-  }
-
-  .install-steps a {
-    text-decoration: underline;
-  }
-
-  .install-legal {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    padding-top: 14px;
-    border-top: 1px solid var(--border);
-    font-size: 0.84rem;
-    color: var(--muted);
-  }
-
-  @media (max-width: 960px) {
-    .piks-hero,
-    .suite-grid {
-      grid-template-columns: 1fr;
+  @media (max-width: 900px) {
+    .hero,
+    .features {
+      grid-template-columns: minmax(0, 1fr);
     }
-    .piks-grid-4 {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+    .hero h1 {
+      padding-right: 1em;
+    }
+    .hero :global(.lock) {
+      width: min(100%, 480px);
+      margin-right: 0;
+    }
+    .features .stack {
+      order: -1;
     }
   }
 
-  @media (max-width: 560px) {
-    .piks-grid-4 {
-      grid-template-columns: 1fr;
+  @media (max-width: 640px) {
+    .who div {
+      grid-template-columns: minmax(0, 1fr);
     }
   }
 </style>

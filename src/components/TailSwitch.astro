@@ -1,0 +1,90 @@
+<button type="button" id="tailSwitch" class="tail-switch">
+  <svg viewBox="0 0 80 176" fill="none" aria-hidden="true">
+    <g class="ts-swing">
+      <path class="ts-tail" d="M42 -30V6C42 40 20 52 24 82C28 110 46 104 42 134" stroke="var(--crimson)" stroke-width="10" stroke-linecap="round" />
+      <path class="ts-spade" d="M42 172L22 134Q34 142 42 136Q50 142 62 134Z" fill="var(--crimson)" stroke="var(--crimson)" stroke-width="5" stroke-linejoin="round" />
+    </g>
+  </svg>
+  <span class="ts-label ts-off">Lights off</span>
+  <span class="ts-label ts-on">Lights on</span>
+</button>
+
+<style>
+  .tail-switch {
+    --pull: 0;
+    position: absolute;
+    top: 0;
+    right: calc(var(--gutter) - 14px);
+    z-index: 30;
+    display: grid;
+    justify-items: center;
+    padding: 0 0 6px;
+    border: 0;
+    background: none;
+    color: var(--text);
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+  }
+
+  .tail-switch.is-held {
+    cursor: grabbing;
+  }
+
+  svg {
+    width: 80px;
+    height: 176px;
+    overflow: visible;
+  }
+
+  .ts-swing {
+    transform-origin: 42px 0;
+    transition: transform 0.9s var(--spring);
+  }
+
+  .tail-switch:hover .ts-swing {
+    transform: rotate(5deg);
+  }
+
+  /* The tail stretches from the top; the spade only travels. */
+  .ts-tail {
+    transform-origin: 42px 0;
+    transform: scaleY(calc(1 + var(--pull) / 134));
+    transition: transform 0.8s var(--spring);
+  }
+
+  .ts-spade {
+    transform: translateY(calc(var(--pull) * 1px));
+    transition: transform 0.8s var(--spring);
+  }
+
+  .is-held .ts-tail,
+  .is-held .ts-spade {
+    transition: none;
+  }
+
+  .ts-label {
+    font-size: 0.875rem;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+
+  .ts-on,
+  :global([data-theme="dark"]) .ts-off {
+    display: none;
+  }
+
+  :global([data-theme="dark"]) .ts-on {
+    display: block;
+  }
+
+  @media (max-width: 900px) {
+    .tail-switch {
+      right: calc(var(--gutter) - 12px);
+    }
+    svg {
+      width: 56px;
+      height: 123px;
+    }
+  }
+</style>

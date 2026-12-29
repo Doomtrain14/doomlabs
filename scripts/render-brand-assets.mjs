@@ -35,56 +35,37 @@ function buildIco(pngBuffers) {
   return Buffer.concat(chunks);
 }
 
+// Dela Gothic One, already converted to outlines so the image doesn't depend on installed fonts.
+const lettering = JSON.parse(fs.readFileSync(path.join(root, 'scripts', 'og-lettering.json'), 'utf8'));
+const { 'doomlabs.cc': domain, ...headline } = lettering;
+
 const ogSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
-  <rect width="1200" height="630" fill="#0B0E17"/>
-  <rect x="28" y="28" width="1144" height="574" rx="28" fill="#121726" stroke="#252E47" stroke-width="2"/>
-  <g opacity="0.22" fill="#94A3B8">
-    <circle cx="96" cy="96" r="2.2"/><circle cx="136" cy="96" r="2.2"/><circle cx="176" cy="96" r="2.2"/>
-    <circle cx="96" cy="136" r="2.2"/><circle cx="136" cy="136" r="2.2"/><circle cx="176" cy="136" r="2.2"/>
-    <circle cx="1024" cy="494" r="2.2"/><circle cx="1064" cy="494" r="2.2"/><circle cx="1104" cy="494" r="2.2"/>
-    <circle cx="1024" cy="534" r="2.2"/><circle cx="1064" cy="534" r="2.2"/><circle cx="1104" cy="534" r="2.2"/>
+  <rect width="1200" height="630" fill="#F8B4C2"/>
+  <rect y="560" width="1200" height="70" fill="#FF6558"/>
+  <g transform="translate(1040 -4)" stroke="#C41E38" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M42 -30V6C42 40 20 52 24 82C28 110 46 104 42 134" stroke-width="10"/>
+    <path d="M42 172L22 134Q34 142 42 136Q50 142 62 134Z" fill="#C41E38" stroke-width="5"/>
   </g>
-  <rect x="88" y="138" width="244" height="244" rx="54" fill="#171D30" stroke="#2D3754" stroke-width="2"/>
-  <g transform="translate(106 154) scale(1.76)">
-    <path d="M88 83Q105 81 105 64" stroke="#C41E38" stroke-width="5.4" stroke-linecap="round"/>
-    <path d="M105 51L113.5 65.5L105 62.5L96.5 65.5Z" fill="#C41E38"/>
-    <path d="M17 22C29 23 38 30 43 40L18 55C14 44 14 31 17 22Z" fill="#282B42" stroke="#535A82" stroke-width="2" stroke-linejoin="round"/>
-    <path d="M89 22C77 23 68 30 63 40L88 55C92 44 92 31 89 22Z" fill="#282B42" stroke="#535A82" stroke-width="2" stroke-linejoin="round"/>
-    <path d="M21 29C28 30 34 35 37 41L22 48C20 42 20 35 21 29Z" fill="#E87A90"/>
-    <path d="M85 29C78 30 72 35 69 41L84 48C86 42 86 35 85 29Z" fill="#E87A90"/>
-    <ellipse cx="53" cy="69" rx="39" ry="32" fill="#F6F2EA" stroke="#1E2030" stroke-width="3.2"/>
-    <ellipse cx="24" cy="78" rx="6.2" ry="3.6" fill="#F29EB0"/>
-    <ellipse cx="82" cy="78" rx="6.2" ry="3.6" fill="#F29EB0"/>
-    <ellipse cx="36.5" cy="68" rx="8.6" ry="10.2" fill="#9E1428"/>
-    <ellipse cx="69.5" cy="68" rx="8.6" ry="10.2" fill="#9E1428"/>
-    <circle cx="33.2" cy="64" r="3.2" fill="#FFFFFF"/>
-    <circle cx="39" cy="72" r="1.4" fill="#FFFFFF"/>
-    <circle cx="66.2" cy="64" r="3.2" fill="#FFFFFF"/>
-    <circle cx="72" cy="72" r="1.4" fill="#FFFFFF"/>
-    <path d="M44 78Q48.5 83 53 78.5Q57.5 83 62 78" stroke="#1E2030" stroke-width="3.2" stroke-linecap="round"/>
-    <path d="M57 80.5L59 85.5L61 79.5Z" fill="#FFFFFF" stroke="#1E2030" stroke-width="1.2" stroke-linejoin="round"/>
+  <g fill="#1E2030">${Object.values(headline).map((d) => `<path d="${d}"/>`).join('')}<path d="${domain}"/></g>
+  <clipPath id="edge"><rect width="1200" height="560"/></clipPath>
+  <g clip-path="url(#edge)">
+    <g transform="translate(742 173) scale(4.3)">
+      <path d="M17 22C29 23 38 30 43 40L18 55C14 44 14 31 17 22ZM89 22C77 23 68 30 63 40L88 55C92 44 92 31 89 22Z" fill="#282B42" stroke="#1E2030" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M21 29C28 30 34 35 37 41L22 48C20 42 20 35 21 29ZM85 29C78 30 72 35 69 41L84 48C86 42 86 35 85 29Z" fill="#E87A90"/>
+      <ellipse cx="53" cy="69" rx="39" ry="32" fill="#F6F2EA" stroke="#1E2030" stroke-width="3.2"/>
+      <g fill="#F29EB0"><ellipse cx="24" cy="78" rx="6.2" ry="3.6"/><ellipse cx="82" cy="78" rx="6.2" ry="3.6"/></g>
+      <g transform="translate(-5 -2)">
+        <g fill="#9E1428"><ellipse cx="36.5" cy="68" rx="8.6" ry="10.2"/><ellipse cx="69.5" cy="68" rx="8.6" ry="10.2"/></g>
+        <g fill="#FFFFFF"><circle cx="33.2" cy="64" r="3.2"/><circle cx="39" cy="72" r="1.4"/><circle cx="66.2" cy="64" r="3.2"/><circle cx="72" cy="72" r="1.4"/></g>
+        <path d="M44 78Q48.5 83 53 78.5Q57.5 83 62 78" stroke="#1E2030" stroke-width="3.2" stroke-linecap="round"/>
+        <path d="M57 80.5L59 85.5L61 79.5Z" fill="#FFFFFF" stroke="#1E2030" stroke-width="1.2" stroke-linejoin="round"/>
+      </g>
+    </g>
   </g>
-  <rect x="386" y="150" width="236" height="36" rx="18" fill="#1D2338" stroke="#364163" stroke-width="1.5"/>
-  <circle cx="408" cy="168" r="5" fill="#C41E38"/>
-  <text x="424" y="174" fill="#CBD5E1" font-family="Segoe UI, system-ui, sans-serif" font-size="15" font-weight="600" letter-spacing="1.2">INDEPENDENT MOBILE LAB</text>
-  <text x="386" y="274" fill="#F8FAFC" font-family="Segoe UI, system-ui, sans-serif" font-size="82" font-weight="800" letter-spacing="-2.5">doomlabs<tspan fill="#C41E38">.cc</tspan></text>
-  <text x="386" y="334" fill="#94A3B8" font-family="Segoe UI, system-ui, sans-serif" font-size="30" font-weight="500">Privacy-first native apps for iOS &amp; Android.</text>
-  <g transform="translate(386 382)">
-    <rect width="170" height="48" rx="14" fill="#1A2136" stroke="#303C5E" stroke-width="1.5"/>
-    <circle cx="24" cy="24" r="6" fill="#F1403C"/>
-    <text x="42" y="30" fill="#F1F5F9" font-family="Segoe UI, system-ui, sans-serif" font-size="20" font-weight="700">Sanka</text>
+  <g transform="translate(742 173) scale(4.3)" fill="#F6F2EA" stroke="#1E2030" stroke-width="3.2" stroke-linecap="round">
+    <rect x="9" y="81" width="23" height="17" rx="8.5"/><rect x="74" y="81" width="23" height="17" rx="8.5"/>
+    <path d="M17 97V92.5M24 97V92.5M82 97V92.5M89 97V92.5" stroke-width="2.4"/>
   </g>
-  <g transform="translate(574 382)">
-    <rect width="154" height="48" rx="14" fill="#1A2136" stroke="#303C5E" stroke-width="1.5"/>
-    <circle cx="24" cy="24" r="6" fill="#448AFF"/>
-    <text x="42" y="30" fill="#F1F5F9" font-family="Segoe UI, system-ui, sans-serif" font-size="20" font-weight="700">Piks</text>
-  </g>
-  <g transform="translate(746 382)">
-    <rect width="210" height="48" rx="14" fill="#1A2136" stroke="#303C5E" stroke-width="1.5"/>
-    <circle cx="24" cy="24" r="6" fill="#10B981"/>
-    <text x="42" y="30" fill="#F1F5F9" font-family="Segoe UI, system-ui, sans-serif" font-size="20" font-weight="700">Zero-Trust</text>
-  </g>
-  <text x="88" y="544" fill="#64748B" font-family="Segoe UI, system-ui, sans-serif" font-size="20" font-weight="600">https://doomlabs.cc</text>
 </svg>`;
 
 async function main() {

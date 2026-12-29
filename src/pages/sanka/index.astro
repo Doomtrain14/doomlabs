@@ -1,803 +1,378 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import Kuro from '../../components/Kuro.astro';
 import PhoneFrame from '../../components/PhoneFrame.astro';
 import StoreBadge from '../../components/StoreBadge.astro';
-import ReleaseBadge from '../../components/ReleaseBadge.astro';
+import TripReplay from '../../components/TripReplay.astro';
 import { APPS, RELEASES, formatBytes } from '../../data/apps';
 
 const sanka = APPS.find((a) => a.id === 'sanka')!;
 const latest = RELEASES.latest.sanka;
 const apkAsset = latest?.assets.find((a) => a.name.endsWith('.apk'));
-const ipaAsset = latest?.assets.find((a) => a.name.includes('unsigned') && a.name.endsWith('.ipa')) ??
+const ipaAsset =
+  latest?.assets.find((a) => a.name.includes('unsigned') && a.name.endsWith('.ipa')) ??
   latest?.assets.find((a) => a.name.endsWith('.ipa'));
+
+const asks = [
+  {
+    ask: 'Are you home yet?',
+    answer: 'Put a Bubble around home, work or school. You get a nudge when someone arrives or leaves, so nobody has to remember to text.',
+  },
+  {
+    ask: 'How far away are you?',
+    answer: 'Tap a person for directions and how long it takes to reach them. You can also see how fast they’re moving.',
+  },
+  {
+    ask: 'Is your phone dying again?',
+    answer: 'Battery, charging and network show next to their name while they’re sharing.',
+  },
+  {
+    ask: 'Where did everyone go?',
+    answer: 'Pins merge as you zoom out. Anyone off the edge of the map gets an arrow pointing their way.',
+  },
+  {
+    ask: 'When did we last hang out?',
+    answer: 'Sanka counts the times you were in the same place, and how far each of you travelled this month.',
+  },
+  {
+    ask: 'Can you get milk?',
+    answer: 'There’s a chat for the group and one for just the two of you, with replies, reactions and a mute button.',
+  },
+];
 ---
 
 <BaseLayout
-  title="Sanka — Private Circle Location Sharing"
-  description="Sanka (“Saan ka?”) keeps friends and family connected with live maps, journey replay, place alerts (Bubbles), and group chat—with zero-trust privacy on iOS and Android."
+  title="Sanka, a private map for friends and family"
+  description="“Saan ka?” is Filipino for “Where are you?” Sanka answers it on a live map that only the people you choose can see. For iPhone, iPad and Android."
   accent="sanka"
 >
-  <!-- Hero -->
-  <section class="sanka-hero-wrap">
-    <div class="container sanka-hero">
-      <div class="sanka-copy">
-        <div class="sanka-badge-row">
-          <span class="eyebrow">
-            <span class="eyebrow-dot eyebrow-dot-ok" aria-hidden="true"></span>
-            Private location sharing · iOS &amp; Android
-          </span>
-          {latest && (
-            <ReleaseBadge label="Release" tag={latest.tag} href={latest.url} dotColor="#f1403c" />
-          )}
-        </div>
-
-        <div class="sanka-title-lockup">
-          <img src="/apps/sanka/sanka-icon.svg" width="52" height="52" alt="Sanka icon" class="sanka-hero-icon" />
-          <span class="sanka-wordmark">Sanka</span>
-        </div>
-
-        <h1>
-          Know where your circle is, <span class="sanka-accent">privately.</span>
-        </h1>
-
-        <p class="sanka-lead">
-          <strong>Sanka</strong> (<em>&ldquo;Saan ka?&rdquo;</em>) keeps friends and family connected with live maps, journey replay, place alerts (Bubbles), and group chat—without handing your location to advertisers or server admins.
-        </p>
-
-        <div class="store-badges" id="download">
-          <StoreBadge kind="testflight" href={sanka.links.testflight} />
-          <StoreBadge kind="playstore" disabled kicker="Coming soon" label="Google Play" />
-          {apkAsset && (
-            <StoreBadge
-              kind="github-android"
-              href={apkAsset.downloadUrl}
-              kicker={`Android APK · ${formatBytes(apkAsset.size)}`}
-              label={latest.tag}
-              secondary
-            />
-          )}
-        </div>
-
-        <ul class="trust-row" aria-label="Privacy guarantees">
-          <li>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="3" /><path d="M8 10V7a4 4 0 0 1 8 0v3" /></svg>
-            Zero-trust servers
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94" /><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19" /><path d="M1 1l22 22" /></svg>
-            Pause sharing anytime
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M22 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /></svg>
-            Consent-based groups
-          </li>
-        </ul>
-      </div>
-
-      <div class="hero-stage" aria-label="Sanka mobile app screenshots">
-        <div class="stage-radar" aria-hidden="true">
-          <span></span><span></span><span></span>
-        </div>
-
-        <div class="float-chip float-chip-top lab-glass" aria-hidden="true">
-          <span class="chip-dot chip-emerald"></span>
-          <span><strong>Greenbelt</strong> · Arrived just now</span>
-        </div>
-        <div class="float-chip float-chip-bottom lab-glass" aria-hidden="true">
-          <span class="chip-dot chip-indigo"></span>
-          <span><strong>Chloe</strong> · Driving 41 km/h</span>
-        </div>
-
-        <div class="phone-pair">
-          <PhoneFrame
-            os="ios"
-            src="/apps/sanka/screen-ios-1x.webp"
-            srcset="/apps/sanka/screen-ios-1x.webp 280w, /apps/sanka/screen-ios.webp 768w"
-            sizes="(max-width: 560px) 44vw, 258px"
-            alt="Sanka live group map on iPhone showing real-time member pin and People sheet"
-            caption="iOS · Live Map"
-            fetchpriority="high"
+  <section class="hero wrap">
+    <h1>Saan ka?</h1>
+    <div class="hero-copy stack">
+      <p class="lead">
+        That’s Filipino for “Where are you?” Sanka answers it on a live map for the friends and family you choose, and for nobody else.
+      </p>
+      <div class="btn-row" id="download">
+        <StoreBadge kind="testflight" href={sanka.links.testflight} />
+        {apkAsset && (
+          <StoreBadge
+            kind="github-android"
+            href={apkAsset.downloadUrl}
+            kicker={`Android app, ${formatBytes(apkAsset.size)}`}
+            label={`Download ${latest.tag.replace(/^v/, '')}`}
+            secondary
           />
-          <PhoneFrame
-            os="android"
-            src="/apps/sanka/screen-android-1x.webp"
-            srcset="/apps/sanka/screen-android-1x.webp 280w, /apps/sanka/screen-android.webp 780w"
-            sizes="(max-width: 560px) 44vw, 248px"
-            alt="Sanka live driving telemetry, stats, and hangouts on Android"
-            caption="Android · Insights"
-          />
+        )}
+        <StoreBadge kind="playstore" disabled />
+      </div>
+      <p class="quiet">Every group is by invitation. You pick which ones see you, and you can stop at any time.</p>
+    </div>
+    <div class="phone-pair hero-phones">
+      <PhoneFrame
+        os="ios"
+        src="/apps/sanka/screen-ios-1x.webp"
+        srcset="/apps/sanka/screen-ios-1x.webp 280w, /apps/sanka/screen-ios.webp 768w"
+        sizes="(max-width: 560px) 44vw, 258px"
+        alt="Sanka on iPhone: a live map with your own pin and the list of people in the Family group"
+        caption="The live map on iPhone"
+        fetchpriority="high"
+      />
+      <PhoneFrame
+        os="android"
+        src="/apps/sanka/screen-android-1x.webp"
+        srcset="/apps/sanka/screen-android-1x.webp 280w, /apps/sanka/screen-android.webp 780w"
+        sizes="(max-width: 560px) 44vw, 248px"
+        alt="Sanka on Android: Chloe’s card, showing her drive, battery, distances and hangouts"
+        caption="Chloe’s card on Android"
+      />
+    </div>
+  </section>
+
+  <section class="section replay" id="journeys" data-field="milk" aria-labelledby="journeysHeading">
+    <div class="wrap replay-head">
+      <h2 id="journeysHeading">Play the day back</h2>
+      <p class="lead">
+        Sanka sorts a day into walks, runs, drives and stops, then replays it on the map. Drag Kuro along his morning. It’s a pretend trip, because he is a cat.
+      </p>
+    </div>
+    <TripReplay />
+  </section>
+
+  <section class="section pause" id="privacy" data-field="ink" aria-labelledby="privacyHeading">
+    <div class="wrap pause-grid">
+      <div class="pause-kuro" data-boop><Kuro mood="shut" /></div>
+      <div class="stack">
+        <h2 id="privacyHeading">Go quiet whenever you like</h2>
+        <div class="notes">
+          <div>
+            <h3>For an hour, or four</h3>
+            <p>One tap stops sharing everywhere, and it starts again by itself. Or leave it off until you feel like it.</p>
+          </div>
+          <div>
+            <h3>From some people, not others</h3>
+            <p>Every group has its own switch. Family can still see you while the weekend crew can’t.</p>
+          </div>
+          <div>
+            <h3>The admin can’t peek</h3>
+            <p>Whoever runs the server can manage accounts and invites. They can’t see where you are unless you’re both in a group and you’re sharing there.</p>
+          </div>
+          <div>
+            <h3>History doesn’t hang around</h3>
+            <p>Old trips are deleted automatically. You can also clear your timeline, or your whole account, from Settings.</p>
+          </div>
+        </div>
+      </div>
+      <PhoneFrame
+        os="ios"
+        single
+        src="/apps/sanka/screen-ios-privacy-1x.webp"
+        srcset="/apps/sanka/screen-ios-privacy-1x.webp 280w, /apps/sanka/screen-ios-privacy.webp 768w"
+        sizes="(max-width: 720px) 62vw, 264px"
+        alt="Sanka settings on iPhone, with the sharing switch and the 1 hour and 4 hour pause buttons"
+        caption="The 1h and 4h buttons, in Settings"
+      />
+    </div>
+  </section>
+
+  <section class="section" id="features" data-field="coral" aria-labelledby="featuresHeading">
+    <div class="wrap asks-grid">
+      <div class="asks-side">
+        <h2 id="featuresHeading">Texts you can stop sending</h2>
+        <PhoneFrame
+          os="android"
+          single
+          src="/apps/sanka/screen-android-map-1x.webp"
+          srcset="/apps/sanka/screen-android-map-1x.webp 280w, /apps/sanka/screen-android-map.webp 780w"
+          sizes="(max-width: 720px) 62vw, 264px"
+          alt="Sanka on Android: a 3D map with two people nearby and an arrow pointing to a third"
+          caption="Chloe is off to the right"
+        />
+      </div>
+      <dl class="asks">
+        {asks.map(({ ask, answer }) => (
+          <div>
+            <dt class="eared">{ask}</dt>
+            <dd>{answer}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <section class="section" id="how-it-works" data-field="blush" aria-labelledby="howHeading">
+    <div class="wrap">
+      <h2 id="howHeading">Our server or yours</h2>
+      <div class="split servers">
+        <div class="stack">
+          <h3>Sanka Cloud</h3>
+          <p>We run it. You sign in and it works, notifications included. It’s free to use, with paid Sanka Pro and Circle Pass plans if your family wants more.</p>
+          <a class="link" href={sanka.links.liveCloud} target="_blank" rel="noopener noreferrer">Visit Sanka Cloud</a>
+        </div>
+        <div class="stack">
+          <h3>Your own box</h3>
+          <p>You run it with Docker Compose. The first person to register becomes the admin, and sign-ups close behind them.</p>
+          <a class="link" href={sanka.links.githubMain} target="_blank" rel="noopener noreferrer">Read the setup docs on GitHub</a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 4 Core Highlights -->
-  <section class="section" id="features" aria-label="Key features">
-    <div class="container">
-      <div class="highlights-grid">
-        <article class="lab-card hi-card">
-          <div class="hi-icon hi-coral" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z" /><circle cx="12" cy="10" r="2.6" /></svg>
-          </div>
-          <h2>Live Map &amp; PhotoPins</h2>
-          <p>See live locations, merging pins, moving speeds, and off-screen radar arrows across your private groups.</p>
-        </article>
-
-        <article class="lab-card hi-card">
-          <div class="hi-icon hi-indigo" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="18" r="2.5" /><circle cx="18" cy="6" r="2.5" /><path d="M8.5 18H13a3 3 0 0 0 3-3V9a3 3 0 0 1 3-3" /><path d="M6 15.5V9a3 3 0 0 1 3-3h6.5" /></svg>
-          </div>
-          <h2>Journey Replay</h2>
-          <p>Walk, run, drive, and stop routes grouped into journeys you can highlight and replay as a smooth time-lapse.</p>
-        </article>
-
-        <article class="lab-card hi-card">
-          <div class="hi-icon hi-emerald" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3" /><circle cx="12" cy="12" r="7" stroke-dasharray="3 3" /><circle cx="12" cy="12" r="10.5" opacity=".45" /></svg>
-          </div>
-          <h2>Place alerts (Bubbles)</h2>
-          <p>Mark home, work, or school on the map for instant private or group arrival and departure notifications.</p>
-        </article>
-
-        <article class="lab-card hi-card">
-          <div class="hi-icon hi-blue" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" /><path d="m9 12 2 2 4-4" /></svg>
-          </div>
-          <h2>Zero-Trust Privacy</h2>
-          <p>Toggle sharing per group, pause sharing anytime, and know that server admins can never view your location.</p>
-        </article>
-      </div>
+  <section class="section" id="technical" data-field="milk" aria-labelledby="technicalHeading">
+    <div class="wrap">
+      <h2 id="technicalHeading">The technical bits</h2>
+      <dl class="facts">
+        <dt>iPhone and iPad</dt>
+        <dd>SwiftUI. Walks, runs and drives come from <code>CoreMotion</code>. iPad gets a two-column layout with <code>NavigationSplitView</code>.</dd>
+        <dt>Android</dt>
+        <dd>Kotlin and Jetpack Compose, with <code>ActivityRecognitionClient</code> for movement. Tablets get two panes and a <code>NavigationRail</code>.</dd>
+        <dt>Map</dt>
+        <dd>MapLibre, in 3D, with merging pins and arrows for people off screen. Stops are named after your own Bubbles first, then nearby landmarks.</dd>
+        <dt>Notifications</dt>
+        <dd>Bubbles are geofences. Arrival and departure alerts go out through APNs on Apple devices and FCM on Android.</dd>
+        <dt>Server</dt>
+        <dd>One Go API with a WebSocket hub, PostGIS and Redis, all in a single Docker Compose file.</dd>
+        <dt>Admin access</dt>
+        <dd>Zero-trust. Location points, travel history and device status are blocked for admins unless you share them inside a group you both belong to.</dd>
+      </dl>
     </div>
   </section>
 
-  <!-- Journey Replay & Live Map Showcase -->
-  <section class="section" id="journeys" aria-labelledby="journeysHeading">
-    <div class="container">
-      <div class="lab-card showcase-block">
-        <div class="showcase-copy">
-          <span class="tag-pill">Activity Recognition &amp; Live Map</span>
-          <h2 id="journeysHeading">Every walk, drive, and stop—clear at a glance.</h2>
-          <p class="section-lead">
-            Sanka uses native motion sensors (<code>CoreMotion</code> on iOS and <code>ActivityRecognitionClient</code> on Android) to separate walks, runs, drives, and stops into clean journeys named after your saved places (Bubbles) and nearby landmarks.
-          </p>
-
-          <div class="route-viz" aria-label="Animated journey replay route on street map">
-            <div class="route-viz-head">
-              <span class="route-title">Ayala Triangle &rarr; Bonifacio High Street</span>
-              <span class="route-pill">Time-lapse replay</span>
-            </div>
-            <svg class="route-svg" viewBox="0 0 460 196" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Street map showing color-coded walking and driving paths with stop pin and animated live beacon">
-              <defs>
-                <clipPath id="routeMapClip">
-                  <rect width="460" height="196" rx="14" />
-                </clipPath>
-                <path id="roadWalk" d="M 16 150 L 80 150 Q 92 150 97 139 L 116 98 L 146 32" />
-                <path id="roadArterial" d="M -8 148 L 116 98 L 186 70 Q 198 65 209 73 L 280 118 Q 292 126 303 117 L 365 65 Q 374 58 386 58 L 470 58" />
-                <path id="roadSecondary" d="M 38 -8 L 80 150 L 94 206 M 160 -8 L 186 70 L 228 206 M -8 66 L 116 98 L 266 196 M 242 -8 L 292 122 L 324 206 M 342 -8 L 365 65 L 404 206 M 116 98 L 154 206 M 280 118 L 470 156" />
-                <path id="roadMinor" d="M 60 36 L 166 10 M 22 108 L 178 156 M 196 34 L 348 16 M 220 82 L 336 44 M 332 104 L 468 96 M 388 18 L 440 160" />
-                <path id="segWalk" d="M 36 150 L 80 150 Q 92 150 97 139 L 116 98" />
-                <path id="segDrive" d="M 116 98 L 186 70 Q 198 65 209 73 L 280 118 Q 292 126 303 117 L 365 65 Q 374 58 386 58 L 416 58" />
-                <path id="fullJourneyPath" d="M 36 150 L 80 150 Q 92 150 97 139 L 116 98 L 186 70 Q 198 65 209 73 L 280 118 Q 292 126 303 117 L 365 65 Q 374 58 386 58 L 416 58" />
-              </defs>
-              <g clip-path="url(#routeMapClip)">
-                <rect width="460" height="196" fill="var(--rm-land)" />
-                <path d="M 14 114 L 74 128 L 84 166 L 20 176 Z" fill="var(--rm-park)" />
-                <path d="M 254 24 L 332 14 L 348 56 L 284 74 Z" fill="var(--rm-park)" />
-                <path d="M 382 40 L 448 38 L 452 78 L 382 78 Z" fill="var(--rm-park)" />
-                <path d="M 144 148 L 210 132 L 222 182 L 154 190 Z" fill="var(--rm-park)" opacity=".75" />
-                <g fill="var(--rm-block)">
-                  <rect x="64" y="20" width="38" height="24" rx="4" transform="rotate(-14 64 20)" />
-                  <rect x="114" y="18" width="30" height="22" rx="4" transform="rotate(-14 114 18)" />
-                  <rect x="134" y="114" width="36" height="22" rx="4" transform="rotate(24 134 114)" />
-                  <rect x="202" y="24" width="38" height="24" rx="4" transform="rotate(-10 202 24)" />
-                  <rect x="210" y="96" width="34" height="20" rx="4" transform="rotate(32 210 96)" />
-                  <rect x="310" y="128" width="44" height="24" rx="4" transform="rotate(14 310 128)" />
-                  <rect x="394" y="96" width="36" height="26" rx="4" transform="rotate(8 394 96)" />
-                  <rect x="20" y="42" width="28" height="22" rx="4" transform="rotate(16 20 42)" />
-                </g>
-                <path d="M 224 -12 C 234 46, 260 72, 250 116 C 242 152, 258 176, 278 210" stroke="var(--rm-water-edge)" stroke-width="22" stroke-linecap="round" />
-                <path d="M 224 -12 C 234 46, 260 72, 250 116 C 242 152, 258 176, 278 210" stroke="var(--rm-water)" stroke-width="18" stroke-linecap="round" />
-                <use href="#roadMinor" stroke="var(--rm-minor)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
-                <use href="#roadSecondary" stroke="var(--rm-road-edge)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
-                <use href="#roadSecondary" stroke="var(--rm-road)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" />
-                <use href="#roadWalk" stroke="var(--rm-road-edge)" stroke-width="10.5" stroke-linecap="round" stroke-linejoin="round" />
-                <use href="#roadWalk" stroke="var(--rm-road)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
-                <use href="#roadArterial" stroke="var(--rm-arterial-edge)" stroke-width="13.5" stroke-linecap="round" stroke-linejoin="round" />
-                <use href="#roadArterial" stroke="var(--rm-arterial)" stroke-width="10.5" stroke-linecap="round" stroke-linejoin="round" />
-                <g fill="var(--rm-label)" font-family="Outfit, sans-serif" font-size="8.5" font-weight="600">
-                  <text x="26" y="168">Ayala Triangle</text>
-                  <text x="128" y="64" transform="rotate(-22 128 64)">Ayala Ave</text>
-                  <text x="220" y="96" transform="rotate(32 220 96)">Kalayaan Ave</text>
-                  <text x="320" y="114" transform="rotate(-38 320 114)">5th Ave</text>
-                  <text x="382" y="34">High Street</text>
-                </g>
-                <use href="#segDrive" stroke="#6366F1" stroke-opacity="0.24" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" />
-                <use href="#fullJourneyPath" stroke="var(--rm-casing)" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" />
-                <use href="#segWalk" class="route-walk" stroke="#10B981" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6" />
-                <use href="#segDrive" stroke="#6366F1" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
-                <circle cx="36" cy="150" r="7" fill="#10B981" stroke="#FFFFFF" stroke-width="2.5" />
-                <g transform="translate(116, 98)">
-                  <circle r="10.5" fill="#64748B" stroke="#FFFFFF" stroke-width="2.5" />
-                  <rect x="-3.2" y="-3.8" width="2.2" height="7.6" rx="1" fill="#FFFFFF" />
-                  <rect x="1" y="-3.8" width="2.2" height="7.6" rx="1" fill="#FFFFFF" />
-                </g>
-                <circle cx="416" cy="58" r="20" fill="#F1403C" fill-opacity="0.16" stroke="#F1403C" stroke-opacity="0.65" stroke-width="1.5" stroke-dasharray="4 3" />
-                <circle cx="416" cy="58" r="6.5" fill="#F1403C" stroke="#FFFFFF" stroke-width="2.5" />
-                <g>
-                  <circle r="11.5" fill="#2563EB" fill-opacity="0.24" />
-                  <circle r="5.8" fill="#2563EB" stroke="#FFFFFF" stroke-width="2.2" />
-                  <animateMotion dur="7.6s" repeatCount="indefinite" keyPoints="0;0.245;0.245;1;1" keyTimes="0;0.27;0.39;0.90;1" calcMode="linear">
-                    <mpath href="#fullJourneyPath" />
-                  </animateMotion>
-                </g>
-              </g>
-            </svg>
-            <div class="activity-legend">
-              <span><i style="background:#10b981"></i>Walk</span>
-              <span><i style="background:#f59e0b"></i>Run</span>
-              <span><i style="background:#6366f1"></i>Drive</span>
-              <span><i style="background:#64748b"></i>Stop</span>
-            </div>
-          </div>
-
-          <ul class="feature-points">
-            <li><strong>3D live map &amp; radar chips:</strong> Overlapping pins merge smoothly as you zoom out, while off-screen friends show directional edge arrows.</li>
-            <li><strong>Device telemetry &amp; hangouts:</strong> Tap any member to see battery, charging state, network, ETA directions, monthly distance, and hangouts together.</li>
-            <li><strong>Private group &amp; direct chat:</strong> Message the group or send a 1-to-1 pin with reactions, replies, and per-chat mute controls.</li>
-          </ul>
-        </div>
-
-        <div class="showcase-media">
-          <PhoneFrame
-            os="android"
-            single
-            src="/apps/sanka/screen-android-map-1x.webp"
-            srcset="/apps/sanka/screen-android-map-1x.webp 280w, /apps/sanka/screen-android-map.webp 780w"
-            sizes="(max-width: 720px) 62vw, 264px"
-            alt="Sanka Android 3D live group map with multiple members and off-screen radar arrow"
-            caption="3D Live Map · 3 Active Members"
-          />
-        </div>
+  <section class="section" data-field="coral" aria-labelledby="getHeading">
+    <div class="wrap stack">
+      <h2 class="get" id="getHeading">Go find your people</h2>
+      <p class="lead">Install it, start a group, and invite people with a QR code, a one-use link or their username.</p>
+      <div class="btn-row">
+        <StoreBadge kind="testflight" href={sanka.links.testflight} />
+        {apkAsset && (
+          <StoreBadge kind="github-android" href={apkAsset.downloadUrl} kicker={`Android app, ${formatBytes(apkAsset.size)}`} label="Download the .apk" secondary />
+        )}
+        {ipaAsset && (
+          <StoreBadge kind="github-ios" href={ipaAsset.downloadUrl} kicker={`To sideload on iPhone, ${formatBytes(ipaAsset.size)}`} label="Download the .ipa" secondary />
+        )}
       </div>
-    </div>
-  </section>
-
-  <!-- Privacy Section -->
-  <section class="section" id="privacy" aria-labelledby="privacyHeading">
-    <div class="container">
-      <div class="lab-card showcase-block showcase-reverse">
-        <div class="showcase-media">
-          <PhoneFrame
-            os="ios"
-            single
-            src="/apps/sanka/screen-ios-privacy-1x.webp"
-            srcset="/apps/sanka/screen-ios-privacy-1x.webp 280w, /apps/sanka/screen-ios-privacy.webp 768w"
-            sizes="(max-width: 720px) 62vw, 264px"
-            alt="Sanka iOS Settings and Privacy screen showing Pause sharing, Timed pause, and theme accents"
-            caption="iOS · Settings & Pause Sharing"
-          />
-        </div>
-
-        <div class="showcase-copy">
-          <span class="tag-pill" style="color:var(--ok);border-color:rgba(52,211,153,.3);">Built for Trust</span>
-          <h2 id="privacyHeading">Privacy you control down to the minute.</h2>
-          <p class="section-lead">
-            Location sharing should feel comfortable, never invasive. Every group is opt-in, every toggle is instant, and nobody—not even the server admin—can peek at your map.
-          </p>
-
-          <div class="privacy-list">
-            <div class="privacy-item">
-              <span class="pi-num mono">01</span>
-              <div>
-                <h3>Timed pause &amp; per-group switches</h3>
-                <p>Pause sharing globally for 1 hour or 4 hours in one tap, or stay visible to Family while pausing another circle.</p>
-              </div>
-            </div>
-            <div class="privacy-item">
-              <span class="pi-num mono">02</span>
-              <div>
-                <h3>Strict zero-trust admin isolation</h3>
-                <p>Admin tools only manage accounts and invites. Location points, travel history, and device status are strictly blocked unless explicitly shared in a mutual group.</p>
-              </div>
-            </div>
-            <div class="privacy-item">
-              <span class="pi-num mono">03</span>
-              <div>
-                <h3>Your data, your retention</h3>
-                <p>History auto-expires after the retention window—and you can clear your timeline or permanently erase your account anytime inside Settings.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- How it works + Cloud vs Self-Hosted -->
-  <section class="section" id="how-it-works" aria-labelledby="howHeading">
-    <div class="container">
-      <div class="section-header">
-        <span class="eyebrow">
-          <span class="eyebrow-dot" aria-hidden="true"></span>
-          Get Started in Seconds
-        </span>
-        <h2 id="howHeading">Cloud convenience or your own Docker VPS.</h2>
-        <p>Works across iPhone, iPad (<code>NavigationSplitView</code>), Android phones, and tablets (<code>NavigationRail</code> dual-pane).</p>
-      </div>
-
-      <div class="steps-grid">
-        <article class="lab-card step-card">
-          <span class="step-num mono">01</span>
-          <h3>Install Sanka</h3>
-          <p>Join the iOS TestFlight beta or download the Android APK from GitHub Releases—and choose Sanka Cloud or enter your self-hosted server URL.</p>
-        </article>
-        <article class="lab-card step-card">
-          <span class="step-num mono">02</span>
-          <h3>Create a private circle</h3>
-          <p>Start separate groups for family, friends, or road trips and invite members by QR code, single-use invite link, or username.</p>
-        </article>
-        <article class="lab-card step-card">
-          <span class="step-num mono">03</span>
-          <h3>Stay connected calmly</h3>
-          <p>Check live pins, replay journeys, get Bubble arrival alerts, and chat—with Pause sharing always one tap away.</p>
-        </article>
-      </div>
-
-      <div class="deploy-grid">
-        <article class="lab-card deploy-card">
-          <span class="tag-pill">Sanka Cloud</span>
-          <h3>Zero-setup managed hosting</h3>
-          <p>Sign in immediately with APNs/FCM push alerts, automatic retention cleanup, and optional <strong>Sanka Pro</strong> or <strong>Circle Pass</strong> family plans.</p>
-          <a class="deploy-link" href={sanka.links.liveCloud} target="_blank" rel="noopener noreferrer">
-            Visit api-sanka.doomtrain.org &nearr;
-          </a>
-        </article>
-        <article class="lab-card deploy-card">
-          <span class="tag-pill">Self-Hosted Docker</span>
-          <h3>Run on your own VPS</h3>
-          <p>Single Go API + WebSocket hub + PostGIS + Redis stack via Docker Compose. First registered user becomes Admin, closing public signups automatically.</p>
-          <a class="deploy-link" href={sanka.links.githubMain} target="_blank" rel="noopener noreferrer">
-            Deployment docs on GitHub &nearr;
-          </a>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- Final Download & Legal Bar -->
-  <section class="section">
-    <div class="container">
-      <div class="lab-card bottom-cta">
-        <div>
-          <h2>Ready to bring your circle onto Sanka?</h2>
-          <p>iPhone, iPad, Android phones &amp; tablets — on Sanka Cloud or your own Docker VPS.</p>
-        </div>
-        <div class="store-badges">
-          <StoreBadge kind="testflight" href={sanka.links.testflight} />
-          {apkAsset && (
-            <StoreBadge
-              kind="github-android"
-              href={apkAsset.downloadUrl}
-              kicker="Android Release APK"
-              label={latest.tag}
-              secondary
-            />
-          )}
-          {ipaAsset && (
-            <StoreBadge
-              kind="github-ios"
-              href={ipaAsset.downloadUrl}
-              kicker="iOS Sideload IPA"
-              label={latest.tag}
-              secondary
-            />
-          )}
-        </div>
-        <div class="bottom-legal">
-          <a href="/sanka/privacy">Sanka Privacy Policy</a>
-          <span>&middot;</span>
-          <a href="/sanka/terms">Sanka Terms of Service</a>
-          <span>&middot;</span>
-          <a href="/sanka/support">Sanka Support &amp; FAQ</a>
-          <span>&middot;</span>
-          <a href={sanka.links.githubMain} target="_blank" rel="noopener noreferrer">Source on GitHub</a>
-        </div>
-      </div>
+      <p class="legal-row">
+        <a class="link" href="/sanka/support">Get help</a>
+        <a class="link" href="/sanka/privacy">Privacy policy</a>
+        <a class="link" href="/sanka/terms">Terms of service</a>
+        <a class="link" href={sanka.links.githubMain} target="_blank" rel="noopener noreferrer">Source on GitHub</a>
+      </p>
     </div>
   </section>
 </BaseLayout>
 
 <style>
-  .sanka-hero-wrap {
-    padding: clamp(22px, 4vw, 52px) 0 clamp(24px, 4vw, 44px);
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+    gap: clamp(24px, 3vw, 56px) clamp(32px, 5vw, 90px);
+    padding-block: clamp(28px, 3vw, 48px) clamp(64px, 8vw, 120px);
   }
 
-  .sanka-hero {
+  .hero h1 {
+    grid-column: 1 / -1;
+    padding-right: 90px;
+    font-size: clamp(3.4rem, 15.2vw, 17rem);
+    line-height: 0.98;
+  }
+
+  .hero-copy {
+    padding-top: clamp(0px, 2vw, 32px);
+  }
+
+  .hero-copy .quiet {
+    max-width: 42ch;
+  }
+
+  .replay {
+    overflow: clip;
+  }
+
+  .replay-head {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.04fr);
+    gap: 18px;
+    margin-bottom: clamp(20px, 3vw, 44px);
+  }
+
+  .pause-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 6fr) minmax(0, 3.4fr);
     align-items: center;
-    gap: clamp(28px, 4.5vw, 54px);
+    gap: clamp(32px, 5vw, 88px);
   }
 
-  .sanka-copy {
+  .pause .stack {
+    gap: clamp(28px, 3vw, 48px);
+  }
+
+  .asks-grid {
     display: grid;
-    gap: 16px;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: clamp(48px, 6vw, 110px);
+  }
+
+  .asks-side {
+    display: grid;
     justify-items: start;
-  }
-
-  .sanka-badge-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    align-items: center;
-  }
-
-  .sanka-title-lockup {
-    display: inline-flex;
-    align-items: center;
-    gap: 12px;
-  }
-
-  .sanka-hero-icon {
-    border-radius: 13px;
-    box-shadow: 0 8px 20px -10px rgba(241, 64, 60, 0.55);
-  }
-
-  .sanka-wordmark {
-    font-size: 1.3rem;
-    font-weight: 800;
-    letter-spacing: -0.03em;
-  }
-
-  .sanka-copy h1 {
-    font-size: clamp(2.15rem, 4.2vw, 3.25rem);
-    font-weight: 800;
-    line-height: 1.06;
-    letter-spacing: -0.038em;
-    max-width: 14.5ch;
-  }
-
-  .sanka-accent {
-    color: var(--accent);
-  }
-
-  .sanka-lead {
-    font-size: clamp(0.98rem, 1.35vw, 1.09rem);
-    color: var(--muted);
-    line-height: 1.62;
-    max-width: 47ch;
-  }
-
-  .sanka-lead strong {
-    color: var(--text);
-  }
-
-  .trust-row {
-    list-style: none;
-    margin: 2px 0 0;
-    padding: 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px 18px;
-    color: var(--muted);
-    font-size: 0.84rem;
-    font-weight: 560;
-  }
-
-  .trust-row li {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-  }
-
-  .trust-row svg {
-    width: 15px;
-    height: 15px;
-    color: var(--accent);
-    flex: none;
-  }
-
-  /* Highlights */
-  .highlights-grid {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 16px;
-  }
-
-  .hi-card {
-    padding: 22px;
-    display: grid;
-    gap: 10px;
     align-content: start;
+    gap: clamp(36px, 4vw, 64px);
   }
 
-  .hi-icon {
-    width: 40px;
-    height: 40px;
-    border-radius: 12px;
+  .asks-side :global(.device-wrap) {
+    width: min(100%, 290px);
+  }
+
+  .asks {
     display: grid;
-    place-items: center;
-  }
-  .hi-icon svg {
-    width: 20px;
-    height: 20px;
-  }
-  .hi-coral { background: var(--coral-tint); color: var(--coral); }
-  .hi-indigo { background: rgba(99, 102, 241, 0.16); color: var(--indigo); }
-  .hi-emerald { background: var(--ok-tint); color: var(--ok); }
-  .hi-blue { background: var(--blue-tint); color: var(--blue); }
-
-  .hi-card h2 {
-    font-size: 1.06rem;
-  }
-
-  .hi-card p {
-    color: var(--muted);
-    font-size: 0.89rem;
-    line-height: 1.56;
-  }
-
-  /* Showcase Blocks */
-  .showcase-block {
-    display: grid;
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-    gap: clamp(24px, 4.5vw, 48px);
-    align-items: center;
-    padding: clamp(24px, 4.2vw, 44px);
-  }
-
-  .showcase-reverse {
-    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-  }
-
-  .showcase-copy {
-    display: grid;
-    gap: 16px;
-    justify-items: start;
-  }
-
-  .showcase-copy h2 {
-    font-size: clamp(1.55rem, 2.8vw, 2.15rem);
-  }
-
-  .section-lead {
-    color: var(--muted);
-    font-size: 0.98rem;
-    line-height: 1.62;
-  }
-
-  .showcase-media {
-    display: flex;
-    justify-content: center;
-  }
-
-  /* Route Map Viz */
-  .route-viz {
-    width: 100%;
-    padding: 12px;
-    border-radius: 16px;
-    background: var(--surface-strong);
-    border: 1px solid var(--border);
-    display: grid;
-    gap: 10px;
-  }
-
-  .route-viz-head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    padding-inline: 4px;
-  }
-
-  .route-title {
-    font-size: 0.86rem;
-    font-weight: 700;
-  }
-
-  .route-pill {
-    font-size: 0.72rem;
-    font-weight: 660;
-    padding: 2px 9px;
-    border-radius: 999px;
-    background: var(--blue-tint);
-    color: var(--blue);
-  }
-
-  .route-svg {
-    width: 100%;
-    height: auto;
-    display: block;
-    border-radius: 12px;
-  }
-
-  .activity-legend {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    padding-inline: 4px;
-    font-size: 0.76rem;
-    font-weight: 600;
-    color: var(--muted);
-  }
-
-  .activity-legend span {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-  }
-
-  .activity-legend i {
-    width: 9px;
-    height: 9px;
-    border-radius: 50%;
-    display: block;
-  }
-
-  .feature-points {
+    gap: clamp(26px, 2.8vw, 42px);
     margin: 0;
-    padding-left: 1.2rem;
-    display: grid;
-    gap: 10px;
-    color: var(--muted);
-    font-size: 0.92rem;
-    line-height: 1.56;
   }
 
-  .feature-points strong {
-    color: var(--text);
+  .asks dt {
+    position: relative;
+    isolation: isolate;
+    width: fit-content;
+    padding: 13px 24px 14px;
+    border-radius: 24px 24px 24px 6px;
+    background: var(--btn-2);
+    color: var(--btn-2-text);
+    font: 400 clamp(1.15rem, 1.8vw, 1.6rem) / 1.25 var(--font-display);
   }
 
-  .privacy-list {
-    display: grid;
+  .asks > div:hover dt::before {
+    transform: translateY(-13px) rotate(-4deg);
+    transition: transform 0.55s var(--spring);
+  }
+
+  .asks > div:hover dt::after {
+    transform: translateY(-13px) scaleX(-1) rotate(-4deg);
+    transition: transform 0.55s 0.04s var(--spring);
+  }
+
+  .asks dd {
+    margin: 12px 0 0 24px;
+    max-width: 50ch;
+  }
+
+  .servers {
+    margin-top: clamp(32px, 4vw, 60px);
+  }
+
+  .servers .stack {
     gap: 14px;
-    width: 100%;
   }
 
-  .privacy-item {
-    display: flex;
-    gap: 14px;
-    align-items: flex-start;
-    padding: 14px;
-    border-radius: 14px;
-    background: var(--surface-strong);
-    border: 1px solid var(--border);
+  .servers h3 {
+    font-size: clamp(1.5rem, 2.6vw, 2.4rem);
   }
 
-  .pi-num {
-    font-size: 0.74rem;
-    font-weight: 800;
-    padding: 4px 8px;
-    border-radius: 8px;
-    background: var(--ok-tint);
-    color: var(--ok);
-    flex: none;
+  .servers p {
+    max-width: 46ch;
   }
 
-  .privacy-item h3 {
-    font-size: 0.98rem;
-    margin-bottom: 4px;
+  .get {
+    font-size: clamp(2.4rem, 7.6vw, 7.4rem);
+    line-height: 1;
   }
 
-  .privacy-item p {
-    color: var(--muted);
-    font-size: 0.88rem;
-    line-height: 1.55;
+  .legal-row {
+    margin-top: 14px;
   }
 
-  /* Steps & Deploy */
-  .steps-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 16px;
-    margin-bottom: 18px;
-  }
-
-  .step-card {
-    padding: 22px;
-    display: grid;
-    gap: 10px;
-    align-content: start;
-  }
-
-  .step-num {
-    font-size: 0.78rem;
-    font-weight: 800;
-    color: var(--accent);
-    background: var(--accent-tint);
-    border: 1px solid var(--accent-border);
-    padding: 3px 9px;
-    border-radius: 8px;
-    justify-self: start;
-  }
-
-  .step-card h3 {
-    font-size: 1.06rem;
-  }
-
-  .step-card p {
-    color: var(--muted);
-    font-size: 0.9rem;
-    line-height: 1.56;
-  }
-
-  .deploy-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
-  }
-
-  .deploy-card {
-    padding: 24px;
-    display: grid;
-    gap: 10px;
-    justify-items: start;
-  }
-
-  .deploy-card h3 {
-    font-size: 1.12rem;
-  }
-
-  .deploy-card p {
-    color: var(--muted);
-    font-size: 0.92rem;
-    line-height: 1.6;
-  }
-
-  .deploy-link {
-    font-size: 0.88rem;
-    font-weight: 660;
-    margin-top: 4px;
-  }
-
-  .bottom-cta {
-    padding: clamp(26px, 4.5vw, 44px);
-    display: grid;
-    gap: 20px;
-    justify-items: center;
-    text-align: center;
-  }
-
-  .bottom-cta h2 {
-    font-size: clamp(1.45rem, 2.8vw, 2.05rem);
-  }
-
-  .bottom-cta p {
-    color: var(--muted);
-    margin-top: 6px;
-  }
-
-  .bottom-legal {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 8px;
-    font-size: 0.84rem;
-    color: var(--muted);
-  }
-
-  @media (max-width: 960px) {
-    .sanka-hero,
-    .showcase-block,
-    .showcase-reverse {
-      grid-template-columns: 1fr;
+  @media (max-width: 1080px) {
+    .pause-grid {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
     }
-    .showcase-reverse .showcase-media {
-      order: 2;
-    }
-    .highlights-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-    .steps-grid,
-    .deploy-grid {
-      grid-template-columns: 1fr;
+    .pause-kuro {
+      grid-column: 1 / -1;
+      width: 170px;
     }
   }
 
-  @media (max-width: 560px) {
-    .highlights-grid {
-      grid-template-columns: 1fr;
+  @media (max-width: 900px) {
+    .hero,
+    .asks-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  /* One word per line, clear of the tail. */
+  @media (max-width: 640px) {
+    .hero h1 {
+      width: min-content;
+      padding-right: 0;
+      font-size: min(23.5vw, 100vw - 252px);
+      line-height: 0.92;
+    }
+  }
+
+  @media (max-width: 720px) {
+    .pause-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .pause-grid :global(.device-wrap),
+    .asks-side :global(.device-wrap) {
+      width: min(72%, 264px);
+      margin-inline: auto;
     }
   }
 </style>

@@ -1,0 +1,178 @@
+---
+import CatPin from './CatPin.astro';
+
+/** A toy version of a Sanka group: your pin walks as you scroll, and leaves the map when you pause. */
+const friends = [
+  { name: 'Mika', x: 24, y: 25, body: '#fff4f2', eyes: '#1e1626' },
+  { name: 'Chloe', x: 86, y: 47, body: '#ffc2cd', eyes: '#1e1626' },
+];
+---
+
+<div class="circle-map" id="circleMap">
+  <div class="map">
+    <svg viewBox="0 0 720 600" fill="none" aria-hidden="true">
+      <path class="park" d="M352 58Q470 36 512 92Q536 160 470 178Q386 196 344 160Q306 98 352 58Z" />
+      <g class="streets">
+        <path d="M24 214Q190 190 330 214T690 196" />
+        <path d="M60 402Q220 378 372 404T716 372" />
+        <path d="M172 36Q158 210 176 330T150 580" />
+        <path d="M306 190Q296 330 322 420T304 590" />
+        <path d="M560 40Q546 200 566 330T548 588" />
+        <path d="M438 208Q428 300 442 396T424 566" />
+      </g>
+      <g class="lanes">
+        <path d="M40 300Q110 294 170 300" />
+        <path d="M176 116Q240 108 338 116" />
+        <path d="M312 306H436" />
+        <path d="M568 284Q640 276 700 288" />
+        <path d="M160 496Q230 486 312 500" />
+        <path d="M430 486Q500 476 556 484" />
+        <path d="M640 206Q634 290 650 374" />
+        <path d="M236 206Q228 300 240 384" />
+      </g>
+      <path class="route" pathLength="1" d="M92 398Q220 378 318 396Q296 330 302 214Q370 218 434 209Q428 300 440 397Q500 400 556 392" />
+    </svg>
+
+    {friends.map(({ x, y, ...friend }) => (
+      <div class="pin" style={`left:${x}%;top:${y}%`}>
+        <CatPin {...friend} />
+      </div>
+    ))}
+
+    <div class="pin pin-you" id="yourPin" style="left:77.2%;top:65.3%">
+      <CatPin name="You" />
+    </div>
+  </div>
+
+  <div class="map-control">
+    <button type="button" class="btn btn-2" id="pauseSharing">Pause sharing</button>
+    <p aria-live="polite" id="sharingStatus">Mika and Chloe can see where you are.</p>
+  </div>
+</div>
+
+<style>
+  .map {
+    position: relative;
+  }
+
+  .map > svg {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+
+  .park {
+    fill: var(--ground-2);
+  }
+
+  .streets,
+  .lanes {
+    stroke: var(--ground-2);
+    stroke-linecap: round;
+    stroke-width: 24;
+  }
+
+  .lanes {
+    stroke-width: 12;
+  }
+
+  .route {
+    --walked: 1;
+    stroke: var(--text);
+    stroke-width: 9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: var(--walked) 2;
+    transition: opacity 0.3s ease;
+  }
+
+  .pin {
+    position: absolute;
+    width: clamp(56px, 12.5%, 92px);
+    transform: translate(-50%, -76%);
+  }
+
+  .pin-you {
+    z-index: 2;
+  }
+
+  /* Paused: the pin drops through the map. */
+  .is-paused .pin-you :global(svg) {
+    transform: scale(0.2, 0);
+    transition: transform 0.28s cubic-bezier(0.6, -0.4, 0.9, 0.4);
+  }
+
+  .is-paused .pin-you :global(span),
+  .is-paused .route {
+    opacity: 0;
+  }
+
+  .map-control {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px 20px;
+    margin-top: 24px;
+  }
+
+  .map-control p {
+    font-weight: 700;
+  }
+
+  .map-control button {
+    min-width: 11.5em;
+  }
+</style>
+
+<script>
+  import { play } from '../scripts/sound';
+
+  const map = document.querySelector<HTMLElement>('#circleMap');
+  const route = map?.querySelector<SVGPathElement>('.route');
+  const pin = map?.querySelector<HTMLElement>('#yourPin');
+  const button = map?.querySelector<HTMLButtonElement>('#pauseSharing');
+  const status = map?.querySelector<HTMLElement>('#sharingStatus');
+
+  if (map && route && pin && button && status) {
+    const length = route.getTotalLength();
+    let queued = false;
+
+    const walk = () => {
+      queued = false;
+      const box = map.getBoundingClientRect();
+      const start = window.innerHeight * 0.75;
+      const travelled = (start - box.top) / (box.height * 0.85);
+      const progress = Math.max(0.02, Math.min(1, travelled));
+      const point = route.getPointAtLength(length * progress);
+      route.style.setProperty('--walked', progress.toFixed(4));
+      pin.style.left = `${(point.x / 7.2).toFixed(2)}%`;
+      pin.style.top = `${(point.y / 6).toFixed(2)}%`;
+    };
+
+    const queue = () => {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(walk);
+    };
+
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      new IntersectionObserver(([entry]) => {
+        if (entry.isIntersecting) {
+          window.addEventListener('scroll', queue, { passive: true });
+          queue();
+        } else {
+          window.removeEventListener('scroll', queue);
+        }
+      }).observe(map);
+    }
+
+    button.addEventListener('click', () => {
+      const paused = map.classList.toggle('is-paused');
+      play(paused ? 'lock' : 'pop');
+      button.textContent = paused ? 'Start sharing' : 'Pause sharing';
+      status.textContent = paused
+        ? 'Mika and Chloe can’t see where you are.'
+        : 'Mika and Chloe can see where you are.';
+    });
+  }
+</script>

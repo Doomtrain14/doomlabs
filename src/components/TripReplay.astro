@@ -1,0 +1,536 @@
+---
+/**
+ * A pretend trip you can scrub: walk, stop, drive, arrive.
+ * The markup shows the finished trip; the script rewinds it and adds the controls.
+ */
+import CatPin from './CatPin.astro';
+
+const walk = 'M36 150L80 150Q92 150 97 139L116 98';
+const drive = 'M116 98L186 70Q198 65 209 73L280 118Q292 126 303 117L365 65Q374 58 386 58L416 58';
+
+const stages = [
+  { id: 'walk', label: 'Walk', minutes: 12 },
+  { id: 'stop', label: 'Stop', minutes: 18 },
+  { id: 'drive', label: 'Drive', minutes: 18 },
+  { id: 'there', label: 'There', minutes: 10 },
+];
+const total = stages.reduce((sum, stage) => sum + stage.minutes, 0);
+---
+
+<div class="trip" id="trip" data-stage="there">
+  <div class="trip-map">
+    <div class="trip-stage">
+      <svg viewBox="0 0 460 196" fill="none" aria-hidden="true">
+        <path class="park" d="M14 112Q40 108 72 124Q90 150 76 172Q40 186 16 172Q4 140 14 112Z" />
+        <path class="park" d="M252 22Q296 4 336 16Q354 40 340 58Q306 76 280 72Q250 52 252 22Z" />
+        <path class="water" d="M224 -14C234 46 260 72 250 116C242 152 258 176 278 214" />
+        <g class="lanes">
+          <path d="M-10 36L178 6M22 108L178 156M196 34L352 14M220 82L336 44M332 104L474 96M388 14L442 204" />
+          <path d="M116 98L154 210M280 118L474 156M46 210L60 178" />
+        </g>
+        <g class="streets">
+          <path d="M36 -12L80 150L96 210M160 -12L186 70L230 210M-12 66L116 98L270 204" />
+          <path d="M242 -12L292 122L326 210M342 -12L365 65L406 210" />
+        </g>
+        <path class="avenue" d="M-12 150L80 150Q92 150 97 139L116 98L186 70Q198 65 209 73L280 118Q292 126 303 117L365 65Q374 58 386 58L474 58" />
+        <circle class="place" cx="416" cy="58" r="25" />
+        <circle class="place-ring" cx="416" cy="58" r="25" />
+        <g class="labels">
+          <text x="22" y="167">Ayala Triangle</text>
+          <text x="146" y="72" transform="rotate(-22 146 72)">Ayala Ave</text>
+          <text x="222" y="98" transform="rotate(32 222 98)">Kalayaan Ave</text>
+          <text x="318" y="118" transform="rotate(-40 318 118)">5th Ave</text>
+          <text x="396" y="98">High Street</text>
+        </g>
+        <mask id="walkedMask" maskUnits="userSpaceOnUse" x="0" y="0" width="460" height="196">
+          <path class="walked" pathLength="1" d={walk} />
+        </mask>
+        <path class="walk-line" d={walk} mask="url(#walkedMask)" />
+        <path class="drive-line" pathLength="1" d={drive} />
+      </svg>
+
+      <div class="trip-pin" style="left:90.43%;top:29.59%">
+        <CatPin name="Kuro">
+          <g class="prop prop-cup">
+            <path d="M74 84H100L97 114H77Z" fill="#fff4f2" stroke="#1e2030" stroke-width="3" stroke-linejoin="round" />
+            <path d="M75.500 94H98.500L97.500 105H76.500Z" fill="#c41e38" />
+            <path d="M72 84H102" stroke="#1e2030" stroke-width="5" stroke-linecap="round" />
+          </g>
+          <g class="prop prop-car">
+            <path d="M-4 112V98Q-4 86 10 84L90 82Q106 84 108 98V112Z" fill="var(--crimson)" />
+            <path d="M99 91H106V98H99Z" fill="#ffd77a" />
+            <circle cx="22" cy="113" r="11" fill="#1e2030" /><circle cx="22" cy="113" r="4" fill="#fff4f2" />
+            <circle cx="84" cy="113" r="11" fill="#1e2030" /><circle cx="84" cy="113" r="4" fill="#fff4f2" />
+          </g>
+        </CatPin>
+      </div>
+    </div>
+
+    <p class="nudge" aria-hidden="true">
+      <strong>Kuro arrived at High Street</strong>
+      <span>Your group just got this</span>
+    </p>
+  </div>
+
+  <div class="wrap trip-controls">
+    <p class="trip-says">
+      <span class="trip-clock" id="tripClock">9:08</span>
+      <span id="tripText" aria-live="polite">Kuro is there. You got a nudge.</span>
+    </p>
+
+    <div class="trip-line">
+      <button type="button" class="btn" id="tripPlay">Play the trip</button>
+      <div class="track">
+        <div class="track-stages" style={`grid-template-columns:${stages.map((s) => `${s.minutes}fr`).join(' ')}`} aria-hidden="true">
+          {stages.map((stage) => (
+            <span class={`leg leg-${stage.id}`}>
+              {stage.label}
+              <i></i>
+            </span>
+          ))}
+        </div>
+        <input type="range" id="tripRange" min="0" max={total} step="0.1" value={total} aria-label="Time of day" aria-valuetext="9:08, arrived at High Street" />
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .trip-map {
+    position: relative;
+    height: clamp(330px, 42.6vw, min(620px, 64svh));
+    overflow: clip;
+  }
+
+  .trip-stage {
+    position: absolute;
+    top: 50%;
+    width: max(100%, 860px);
+    aspect-ratio: 460 / 196;
+    transform: translate(var(--camera, 0), -50%);
+  }
+
+  .trip-stage > svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  .park {
+    fill: var(--map-park);
+  }
+
+  .water {
+    stroke: var(--map-water);
+    stroke-width: 18;
+  }
+
+  .lanes,
+  .streets,
+  .avenue {
+    stroke: var(--ground-2);
+    stroke-width: 4.5;
+    stroke-linecap: round;
+  }
+
+  .streets {
+    stroke-width: 7.5;
+  }
+
+  .avenue {
+    stroke-width: 13;
+  }
+
+  .place {
+    fill: var(--pop);
+    opacity: 0.22;
+  }
+
+  .place-ring {
+    stroke: var(--pop);
+    stroke-width: 2.4;
+    transform-origin: 416px 58px;
+    transform: scale(0.4);
+    opacity: 0;
+    transition: transform 0.7s var(--spring), opacity 0.2s ease;
+  }
+
+  [data-stage="there"] .place-ring {
+    transform: none;
+    opacity: 1;
+  }
+
+  .labels {
+    fill: var(--quiet);
+    font: 700 6.4px var(--font-sans);
+  }
+
+  .walk-line {
+    stroke: var(--text);
+    stroke-width: 4.6;
+    stroke-linecap: round;
+    stroke-dasharray: 0.01 7.4;
+  }
+
+  .walked {
+    stroke: #fff;
+    stroke-width: 12;
+    stroke-linecap: round;
+    stroke-dasharray: var(--walked, 1) 2;
+  }
+
+  .drive-line {
+    stroke: var(--text);
+    stroke-width: 4.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: var(--driven, 1) 2;
+  }
+
+  .trip-pin {
+    position: absolute;
+    width: clamp(62px, 6.6vw, 100px);
+    /* The label hangs below the tip, so pull up by the drawing's height only. */
+    margin-top: calc(clamp(62px, 6.6vw, 100px) * -1.22);
+    transform: translateX(-50%);
+  }
+
+  .trip-pin :global(.cat-pin > svg) {
+    transition: none;
+  }
+
+  /* A round cap would leave a dot behind before he sets off. */
+  [data-stage="walk"] .drive-line,
+  [data-stage="stop"] .drive-line {
+    opacity: 0;
+  }
+
+  .prop {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    transform: scale(0);
+    transition: transform 0.18s ease-in;
+  }
+
+  [data-stage="stop"] .prop-cup,
+  [data-stage="drive"] .prop-car {
+    transform: none;
+    transition: transform 0.45s var(--spring);
+  }
+
+  .nudge {
+    position: absolute;
+    top: clamp(14px, 3vw, 40px);
+    left: var(--gutter);
+    display: grid;
+    padding: 14px 22px 15px;
+    border-radius: 22px;
+    background: var(--btn);
+    color: var(--btn-text);
+    line-height: 1.4;
+    transform: translateY(-240%);
+    transition: transform 0.25s ease-in;
+  }
+
+  [data-stage="there"] .nudge {
+    transform: none;
+    transition: transform 0.7s var(--spring);
+  }
+
+  .trip-controls {
+    display: grid;
+    gap: clamp(20px, 2.4vw, 34px);
+    margin-top: clamp(20px, 2.6vw, 40px);
+  }
+
+  .trip-says {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 0.6em;
+    font: 400 clamp(1.35rem, 2.9vw, 2.7rem) / 1.2 var(--font-display);
+  }
+
+  .trip-clock {
+    min-width: 2.5em;
+    color: var(--pop);
+  }
+
+  .trip-line {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: end;
+    gap: 20px clamp(20px, 3vw, 48px);
+  }
+
+  .trip-line .btn {
+    min-width: 10em;
+  }
+
+  .track {
+    --thumb: 58px;
+    position: relative;
+    padding-bottom: 18px;
+  }
+
+  .track-stages {
+    display: grid;
+    gap: 5px;
+    padding-inline: calc(var(--thumb) / 2);
+  }
+
+  .leg {
+    display: grid;
+    gap: 20px;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  .leg i {
+    height: 14px;
+    border-radius: 7px;
+    background: var(--text);
+  }
+
+  .leg-walk i {
+    border-radius: 0;
+    background: radial-gradient(circle, var(--text) 5.5px, transparent 6px) 0 50% / 18px 14px repeat-x;
+  }
+
+  .leg-stop i {
+    background: var(--ground-2);
+  }
+
+  .leg-there i {
+    background: var(--pop);
+  }
+
+  input {
+    --kuro: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='10 18 86 86'%3E%3Cg stroke='%231e2030' stroke-width='3' stroke-linejoin='round'%3E%3Cpath d='M17 22C29 23 38 30 43 40L18 55C14 44 14 31 17 22ZM89 22C77 23 68 30 63 40L88 55C92 44 92 31 89 22Z' fill='%23282b42'/%3E%3Cellipse cx='53' cy='69' rx='39' ry='32' fill='%23f6f2ea' stroke-width='4'/%3E%3C/g%3E%3Cg fill='%239e1428'%3E%3Cellipse cx='36.5' cy='68' rx='8.6' ry='10.2'/%3E%3Cellipse cx='69.5' cy='68' rx='8.6' ry='10.2'/%3E%3C/g%3E%3Cpath d='M44 80Q48.5 85 53 80.500Q57.500 85 62 80' fill='none' stroke='%231e2030' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E");
+    position: absolute;
+    inset: auto 0 0;
+    width: 100%;
+    height: 50px;
+    margin: 0;
+    appearance: none;
+    background: none;
+    cursor: grab;
+    touch-action: pan-y;
+  }
+
+  :global([data-theme="dark"]) input {
+    --kuro: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='10 18 86 86'%3E%3Cg fill='%231c0717' stroke='%23f8b4c2' stroke-width='3' stroke-linejoin='round'%3E%3Cpath d='M17 22C29 23 38 30 43 40L18 55C14 44 14 31 17 22ZM89 22C77 23 68 30 63 40L88 55C92 44 92 31 89 22Z'/%3E%3Cellipse cx='53' cy='69' rx='39' ry='32'/%3E%3C/g%3E%3Cg fill='%23ff3d5e'%3E%3Cellipse cx='36.5' cy='68' rx='8.6' ry='10.2'/%3E%3Cellipse cx='69.5' cy='68' rx='8.6' ry='10.2'/%3E%3C/g%3E%3Cpath d='M44 80Q48.5 85 53 80.500Q57.500 85 62 80' fill='none' stroke='%23e87a90' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E");
+  }
+
+  input:active {
+    cursor: grabbing;
+  }
+
+  input:focus-visible {
+    border-radius: 25px;
+  }
+
+  input::-webkit-slider-runnable-track {
+    height: 50px;
+    background: none;
+  }
+
+  input::-moz-range-track {
+    height: 50px;
+    background: none;
+  }
+
+  input::-webkit-slider-thumb {
+    appearance: none;
+    width: var(--thumb);
+    height: 50px;
+    border: 0;
+    border-radius: 0;
+    background: var(--kuro) center / contain no-repeat;
+    transition: transform 0.4s var(--spring);
+  }
+
+  input::-moz-range-thumb {
+    width: var(--thumb);
+    height: 50px;
+    border: 0;
+    border-radius: 0;
+    background: var(--kuro) center / contain no-repeat;
+    transition: transform 0.4s var(--spring);
+  }
+
+  input:hover::-webkit-slider-thumb {
+    transform: scale(1.14);
+  }
+
+  input:active::-webkit-slider-thumb {
+    transform: scale(1.2, 1.02);
+  }
+
+  :global(html:not(.js)) .trip-line {
+    display: none;
+  }
+
+  @media (max-width: 760px) {
+    .trip-line {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .trip-line .btn {
+      justify-self: start;
+      order: 1;
+    }
+    .trip-says {
+      display: grid;
+      min-height: 4.8em;
+      align-content: start;
+    }
+  }
+</style>
+
+<script>
+  import { play as sound } from '../scripts/sound';
+
+  const trip = document.querySelector<HTMLElement>('#trip');
+  if (trip) {
+    const $ = <T extends Element>(selector: string) => trip.querySelector<T>(selector)!;
+    const map = $<HTMLElement>('.trip-map');
+    const stage = $<HTMLElement>('.trip-stage');
+    const walked = $<SVGPathElement>('.walked');
+    const driven = $<SVGPathElement>('.drive-line');
+    const pin = $<HTMLElement>('.trip-pin');
+    const cat = $<SVGElement>('.trip-pin .cat-pin > svg');
+    const clock = $<HTMLElement>('#tripClock');
+    const text = $<HTMLElement>('#tripText');
+    const range = $<HTMLInputElement>('#tripRange');
+    const button = $<HTMLButtonElement>('#tripPlay');
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    const legs = [
+      { id: 'walk', until: 12, says: 'Kuro is walking up to Ayala Avenue.' },
+      { id: 'stop', until: 30, says: 'Kuro has stopped. There was a coffee.' },
+      { id: 'drive', until: 48, says: 'Kuro is driving. Please don’t ask how.' },
+      { id: 'there', until: Infinity, says: 'Kuro is there. You got a nudge.' },
+    ];
+    const END = Number(range.max);
+    const LEAVES = 8 * 60 + 10;
+    /** Trip minutes shown per second of playback. */
+    const SPEED = 6;
+
+    const walkLength = walked.getTotalLength();
+    const driveLength = driven.getTotalLength();
+    const unit = (n: number) => Math.max(0, Math.min(1, n));
+
+    let now = 39;
+    let playing = false;
+    let frame = 0;
+    let before = 0;
+
+    const legAt = (minute: number) => legs.find((leg) => minute < leg.until)!;
+
+    function clockAt(minute: number) {
+      const at = Math.floor(LEAVES + minute);
+      return `${Math.floor(at / 60)}:${String(at % 60).padStart(2, '0')}`;
+    }
+
+    function draw() {
+      const leg = legAt(now);
+      const onFoot = unit(now / 12);
+      const onWheels = unit((now - 30) / 18);
+      const path = now < 30 ? walked : driven;
+      const along = now < 30 ? walkLength * onFoot : driveLength * onWheels;
+      const here = path.getPointAtLength(along);
+
+      walked.style.setProperty('--walked', onFoot.toFixed(4));
+      driven.style.setProperty('--driven', onWheels.toFixed(4));
+      pin.style.left = `${((here.x / 460) * 100).toFixed(2)}%`;
+      pin.style.top = `${((here.y / 196) * 100).toFixed(2)}%`;
+
+      // On narrow screens the map is wider than the window and follows the pin.
+      const spare = map.clientWidth - stage.clientWidth;
+      const camera = Math.max(spare, Math.min(0, map.clientWidth / 2 - (here.x / 460) * stage.clientWidth));
+      stage.style.setProperty('--camera', `${camera.toFixed(1)}px`);
+
+      let pose = 'none';
+      if (leg.id === 'walk' && !calm.matches) {
+        const step = Math.sin(now * Math.PI * 1.5);
+        pose = `translateY(${(-Math.abs(step) * 9).toFixed(1)}%) rotate(${(step * 7).toFixed(1)}deg)`;
+      } else if (leg.id === 'drive') {
+        const ahead = path.getPointAtLength(Math.min(driveLength, along + 5));
+        const back = path.getPointAtLength(Math.max(0, along - 5));
+        const slope = Math.atan2(ahead.y - back.y, ahead.x - back.x) * (180 / Math.PI);
+        pose = `rotate(${(slope * 0.55).toFixed(1)}deg)`;
+      }
+      cat.style.transform = pose;
+
+      const time = clockAt(now);
+      clock.textContent = time;
+      range.value = String(now);
+      range.setAttribute('aria-valuetext', `${time}, ${leg.says}`);
+
+      if (trip!.dataset.stage !== leg.id) {
+        trip!.dataset.stage = leg.id;
+        text.textContent = leg.says;
+        if (leg.id === 'there') sound('pop');
+      }
+    }
+
+    function label() {
+      if (calm.matches) button.textContent = now >= 48 ? 'Start again' : 'Next part';
+      else button.textContent = playing ? 'Pause' : now >= END ? 'Play it again' : 'Play the trip';
+    }
+
+    function stop() {
+      playing = false;
+      cancelAnimationFrame(frame);
+      label();
+    }
+
+    function tick(at: number) {
+      now = Math.min(END, now + ((at - before) / 1000) * SPEED);
+      before = at;
+      draw();
+      if (now >= END) stop();
+      else frame = requestAnimationFrame(tick);
+    }
+
+    let fresh = true;
+    button.addEventListener('click', () => {
+      if (calm.matches) {
+        const next = [6, 20, 39, END].find((minute) => minute > now);
+        now = next ?? 6;
+        draw();
+        label();
+        return;
+      }
+      if (playing) return stop();
+      if (fresh || now >= END) now = 0;
+      fresh = false;
+      playing = true;
+      label();
+      before = performance.now();
+      frame = requestAnimationFrame(tick);
+    });
+
+    function scrubTo(minute: number) {
+      fresh = false;
+      stop();
+      now = Math.max(0, Math.min(END, minute));
+      draw();
+      label();
+    }
+
+    range.addEventListener('input', () => scrubTo(Number(range.value)));
+
+    // The fine step is for dragging. Arrow keys move a minute at a time.
+    range.addEventListener('keydown', (event) => {
+      const by = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[event.key];
+      if (!by) return;
+      event.preventDefault();
+      scrubTo(Math.round(now) + by);
+    });
+
+    new ResizeObserver(draw).observe(map);
+    draw();
+    label();
+  }
+</script>

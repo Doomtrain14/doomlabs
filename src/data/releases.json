@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2027-01-01T06:22:08.846Z",
+  "fetchedAt": "2027-01-01T07:14:33.368Z",
   "latest": {
     "sanka": {
       "tag": "v0.1.73",
@@ -25,25 +25,57 @@
       ]
     },
     "piks": {
-      "tag": "v0.1.59",
-      "name": "v0.1.59",
-      "publishedAt": "2027-01-01T03:40:03Z",
-      "url": "https://github.com/Doomtrain14/Piks/releases/tag/v0.1.59",
+      "tag": "v0.1.60",
+      "name": "v0.1.60",
+      "publishedAt": "2027-01-01T07:02:57Z",
+      "url": "https://github.com/Doomtrain14/Piks/releases/tag/v0.1.60",
       "assets": [
         {
-          "name": "Piks-v0.1.59-release.apk",
-          "size": 247997639,
-          "downloadUrl": "https://github.com/Doomtrain14/Piks/releases/download/v0.1.59/Piks-v0.1.59-release.apk"
+          "name": "Piks-v0.1.60-release.apk",
+          "size": 248026259,
+          "downloadUrl": "https://github.com/Doomtrain14/Piks/releases/download/v0.1.60/Piks-v0.1.60-release.apk"
         },
         {
-          "name": "Piks-v0.1.59-unsigned.ipa",
-          "size": 11559148,
-          "downloadUrl": "https://github.com/Doomtrain14/Piks/releases/download/v0.1.59/Piks-v0.1.59-unsigned.ipa"
+          "name": "Piks-v0.1.60-unsigned.ipa",
+          "size": 13933957,
+          "downloadUrl": "https://github.com/Doomtrain14/Piks/releases/download/v0.1.60/Piks-v0.1.60-unsigned.ipa"
         }
       ]
     }
   },
   "entries": [
+    {
+      "id": "piks-v0.1.60",
+      "key": "piks",
+      "productId": "piks",
+      "label": "Piks",
+      "platform": "iOS & Android",
+      "repo": "Doomtrain14/Piks",
+      "tag": "v0.1.60",
+      "name": "v0.1.60",
+      "publishedAt": "2027-01-01T07:02:57Z",
+      "prerelease": false,
+      "url": "https://github.com/Doomtrain14/Piks/releases/tag/v0.1.60",
+      "compareUrl": null,
+      "highlights": [
+        "App icon is now one row in Settings that opens a picker. Auto, Light and Dark are free for everyone; the other colors come with any paid plan.",
+        "With Auto, the app icon follows your phone's dark mode.",
+        "People can now show 5 faces per row.",
+        "Deleting photos for good from Trash asks you to type or paste \"delete\" first, so it can't happen by accident."
+      ],
+      "assets": [
+        {
+          "name": "Piks-v0.1.60-release.apk",
+          "size": 248026259,
+          "downloadUrl": "https://github.com/Doomtrain14/Piks/releases/download/v0.1.60/Piks-v0.1.60-release.apk"
+        },
+        {
+          "name": "Piks-v0.1.60-unsigned.ipa",
+          "size": 13933957,
+          "downloadUrl": "https://github.com/Doomtrain14/Piks/releases/download/v0.1.60/Piks-v0.1.60-unsigned.ipa"
+        }
+      ]
+    },
     {
       "id": "piks-v0.1.59",
       "key": "piks",

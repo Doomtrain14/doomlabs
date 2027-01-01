@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2027-01-01T07:14:33.368Z",
+  "fetchedAt": "2027-01-01T07:17:13.206Z",
   "latest": {
     "sanka": {
       "tag": "v0.1.73",
@@ -56,12 +56,14 @@
       "publishedAt": "2027-01-01T07:02:57Z",
       "prerelease": false,
       "url": "https://github.com/Doomtrain14/Piks/releases/tag/v0.1.60",
-      "compareUrl": null,
+      "compareUrl": "https://github.com/Doomtrain14/Piks/compare/v0.1.59...v0.1.60",
       "highlights": [
         "App icon is now one row in Settings that opens a picker. Auto, Light and Dark are free for everyone; the other colors come with any paid plan.",
         "With Auto, the app icon follows your phone's dark mode.",
         "People can now show 5 faces per row.",
-        "Deleting photos for good from Trash asks you to type or paste \"delete\" first, so it can't happen by accident."
+        "Deleting photos for good from Trash asks you to type or paste \"delete\" first, so it can't happen by accident.",
+        "Terms of Service, Privacy Policy and Support are now in the profile menu and on the plans page.",
+        "On a person's page, the Cover button and long names no longer wrap or overlap."
       ],
       "assets": [
         {
@@ -88,11 +90,8 @@
       "publishedAt": "2027-01-01T03:40:03Z",
       "prerelease": false,
       "url": "https://github.com/Doomtrain14/Piks/releases/tag/v0.1.59",
-      "compareUrl": null,
-      "highlights": [
-        "Full Changelog: https://github.com/Doomtrain14/Piks/compare/v0.1.58...v0.1.59",
-        "Full Changelog: https://github.com/Doomtrain14/Piks/compare/v0.1.58...v0.1.59"
-      ],
+      "compareUrl": "https://github.com/Doomtrain14/Piks/compare/v0.1.58...v0.1.59",
+      "highlights": [],
       "assets": [
         {
           "name": "Piks-v0.1.59-release.apk",
@@ -118,11 +117,8 @@
       "publishedAt": "2026-12-31T22:59:00Z",
       "prerelease": false,
       "url": "https://github.com/Doomtrain14/Piks/releases/tag/v0.1.58",
-      "compareUrl": null,
-      "highlights": [
-        "Full Changelog: https://github.com/Doomtrain14/Piks/compare/v0.1.57...v0.1.58",
-        "Full Changelog: https://github.com/Doomtrain14/Piks/compare/v0.1.57...v0.1.58"
-      ],
+      "compareUrl": "https://github.com/Doomtrain14/Piks/compare/v0.1.57...v0.1.58",
+      "highlights": [],
       "assets": [
         {
           "name": "Piks-v0.1.58-release.apk",
@@ -179,10 +175,8 @@
       "publishedAt": "2026-12-29T13:03:17Z",
       "prerelease": false,
       "url": "https://github.com/Doomtrain14/sanka/releases/tag/v0.1.73",
-      "compareUrl": null,
-      "highlights": [
-        "Full Changelog: https://github.com/Doomtrain14/sanka/compare/v0.1.72...v0.1.73"
-      ],
+      "compareUrl": "https://github.com/Doomtrain14/sanka/compare/v0.1.72...v0.1.73",
+      "highlights": [],
       "assets": [
         {
           "name": "Sanka-0.1.73-release.apk",
@@ -213,10 +207,8 @@
       "publishedAt": "2026-12-29T10:52:12Z",
       "prerelease": false,
       "url": "https://github.com/Doomtrain14/sanka/releases/tag/v0.1.72",
-      "compareUrl": null,
-      "highlights": [
-        "Full Changelog: https://github.com/Doomtrain14/sanka/compare/v0.1.71...v0.1.72"
-      ],
+      "compareUrl": "https://github.com/Doomtrain14/sanka/compare/v0.1.71...v0.1.72",
+      "highlights": [],
       "assets": [
         {
           "name": "Sanka-0.1.72-release.apk",
@@ -247,10 +239,8 @@
       "publishedAt": "2026-12-29T06:30:54Z",
       "prerelease": false,
       "url": "https://github.com/Doomtrain14/sanka/releases/tag/v0.1.71",
-      "compareUrl": null,
-      "highlights": [
-        "Full Changelog: https://github.com/Doomtrain14/sanka/compare/v0.1.70...v0.1.71"
-      ],
+      "compareUrl": "https://github.com/Doomtrain14/sanka/compare/v0.1.70...v0.1.71",
+      "highlights": [],
       "assets": [
         {
           "name": "Sanka-0.1.71-release.apk",
@@ -315,10 +305,8 @@
       "publishedAt": "2026-12-28T04:09:44Z",
       "prerelease": false,
       "url": "https://github.com/Doomtrain14/sanka/releases/tag/v0.1.69",
-      "compareUrl": null,
-      "highlights": [
-        "Full Changelog: https://github.com/Doomtrain14/sanka/compare/v0.1.68...v0.1.69"
-      ],
+      "compareUrl": "https://github.com/Doomtrain14/sanka/compare/v0.1.68...v0.1.69",
+      "highlights": [],
       "assets": [
         {
           "name": "Sanka-0.1.69-release.apk",
@@ -349,10 +337,8 @@
       "publishedAt": "2026-12-27T13:28:34Z",
       "prerelease": false,
       "url": "https://github.com/Doomtrain14/sanka/releases/tag/v0.1.68",
-      "compareUrl": null,
-      "highlights": [
-        "Full Changelog: https://github.com/Doomtrain14/sanka/compare/v0.1.67...v0.1.68"
-      ],
+      "compareUrl": "https://github.com/Doomtrain14/sanka/compare/v0.1.67...v0.1.68",
+      "highlights": [],
       "assets": [
         {
           "name": "Sanka-0.1.68-release.apk",

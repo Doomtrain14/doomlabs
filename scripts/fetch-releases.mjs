@@ -25,6 +25,8 @@ const REPOS = [
   },
 ];
 
+const MAX_NOTES = 8;
+
 function parseReleaseBody(body) {
   if (!body || typeof body !== 'string') return { highlights: [], compareUrl: null };
   const lines = body
@@ -36,7 +38,8 @@ function parseReleaseBody(body) {
   const highlights = [];
   let compareUrl = null;
   for (const line of lines) {
-    const compareMatch = line.match(/Full Changelog:\s*(https:\/\/github\.com\/[^\s)]+)/i);
+    // GitHub writes this label in bold: "**Full Changelog**: https://…"
+    const compareMatch = line.match(/Full Changelog\W*(https:\/\/github\.com\/[^\s)]+)/i);
     if (compareMatch) {
       compareUrl = compareMatch[1];
       continue;
@@ -59,10 +62,9 @@ function parseReleaseBody(body) {
       .replace(/\*([^*]+)\*/g, '$1')
       .replace(/\s+by\s+@[a-zA-Z0-9-]+\s+in\s+https:\/\/\S+/g, '')
       .trim();
-    if (cleaned.length >= 10 && !/^https?:\/\//i.test(cleaned)) {
+    if (highlights.length < MAX_NOTES && cleaned.length >= 10 && !/^https?:\/\//i.test(cleaned)) {
       highlights.push(cleaned);
     }
-    if (highlights.length >= 4) break;
   }
   return { highlights, compareUrl };
 }

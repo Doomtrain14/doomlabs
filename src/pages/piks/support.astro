@@ -3,16 +3,21 @@ import LegalLayout from '../../layouts/LegalLayout.astro';
 import { SITE } from '../../data/site';
 
 const toc = [
-  { id: 'ios-install', label: 'iOS Sideloading (.ipa)' },
-  { id: 'android-install', label: 'Android APK & Backup' },
-  { id: 'vault-faq', label: 'Encryption Vault & Server' },
-  { id: 'contact', label: 'Contact & Issue Tracker' },
+  { id: 'getting-started', label: 'Signing in' },
+  { id: 'plans', label: 'Piks Cloud plans' },
+  { id: 'vault-faq', label: 'Encryption Vault' },
+  { id: 'delete-account', label: 'Delete your account' },
+  { id: 'android-install', label: 'Android app and backup' },
+  { id: 'ios-install', label: 'Installing the .ipa on iPhone' },
+  { id: 'contact', label: 'Contact and bug reports' },
 ];
+
+const deleteMail = `mailto:${SITE.supportEmail}?subject=${encodeURIComponent('Delete my Piks account')}`;
 ---
 
 <LegalLayout
   title="Support"
-  description="Support, iOS sideloading instructions, Android backup troubleshooting, and GitHub issue links for Piks."
+  description="Help with Piks: signing in, Piks Cloud plans, the Encryption Vault, deleting your account, backups and installing the apps."
   scopeLabel="Piks"
   scopeHref="/piks"
   scopeIcon="/apps/piks/piks-icon.svg"
@@ -23,44 +28,121 @@ const toc = [
   basePath="/piks"
   toc={toc}
 >
-  <p>Need help installing Piks iOS, configuring background uploads on Android, or connecting to your Piks Server?</p>
+  <p>
+    Stuck on something? Look below, or email <a href={`mailto:${SITE.supportEmail}`}>{SITE.supportEmail}</a> with your username, your phone model and the app version.
+  </p>
 
-  <h2 id="ios-install">iOS Sideloading (.ipa)</h2>
+  <h2 id="getting-started">Signing in</h2>
   <ul>
     <li>
-      <strong>Free Apple ID refresh</strong>: Free Apple IDs require refreshing sideloaded apps every 7 days and allow up to 3 active apps (10 App IDs). Using <strong>SideStore</strong> lets you refresh over Wi-Fi directly on your iPhone.
+      <strong>Piks Cloud</strong> is the simplest choice. Doomlabs runs it, and there’s no server to set up. Choose <em>Piks Cloud</em> on the sign-in screen and create an account.
     </li>
     <li>
-      <strong>Main-app-only install</strong>: In <strong>Sideloadly</strong>, choose <em>Advanced Options &rarr; Remove App Extensions</em> if you want to conserve App IDs. This disables <em>Share to Piks</em> from the iOS share sheet while keeping full in-app backup and import.
-    </li>
-    <li>
-      <strong>Developer Mode</strong>: Enable <em>Settings &rarr; Privacy &amp; Security &rarr; Developer Mode</em>, restart your iPhone, and trust your developer profile in <em>Settings &rarr; General &rarr; VPN &amp; Device Management</em>.
+      <strong>Self-Host</strong> is for people who already have access to a Piks server. Choose it, type in the server’s address and sign in. If you need an account or a new password there, ask the person who runs it.
     </li>
   </ul>
 
-  <h2 id="android-install">Android APK &amp; Background Backup</h2>
+  <h2 id="plans">Piks Cloud plans</h2>
   <ul>
     <li>
-      <strong>Use Release APKs</strong>: Download the AOT-compiled <code>Piks-vX.Y.Z-release.apk</code> from GitHub Releases for full 60–120fps Compose scrolling performance.
+      <strong>Subscribe or change plan</strong>: in the iPhone app, open <em>Settings &rarr; Piks Cloud Plan</em>. Prices are shown there. You can’t buy a plan in the Android app yet, but one bought on iPhone also works when you sign in to the same account on Android.
     </li>
     <li>
-      <strong>Reliable background uploads</strong>: Allow photo/video and notification permissions and set Piks battery usage to <em>Unrestricted</em> so <code>WorkManager</code> backups run smoothly when charging or on Wi-Fi.
+      <strong>Cancel</strong>: open <em>Settings &rarr; Piks Cloud Plan &rarr; Manage</em>, or on your iPhone open <em>Settings &rarr; your name &rarr; Subscriptions &rarr; Piks</em>. Cancel at least 24 hours before the renewal date to avoid the next charge.
+    </li>
+    <li>
+      <strong>Restore a purchase</strong>: open <em>Settings &rarr; Piks Cloud Plan &rarr; Restore Purchases</em>, using the Apple Account that bought it.
+    </li>
+    <li>
+      <strong>When a plan ends</strong>: your photos aren’t deleted. If you’re over the free limit, you can still view and download them, but you can’t upload more.
+    </li>
+    <li>
+      <strong>Refunds</strong>: ask Apple at <a href="https://reportaproblem.apple.com" target="_blank" rel="noopener noreferrer">reportaproblem.apple.com</a>.
     </li>
   </ul>
 
-  <h2 id="vault-faq">Encryption Vault &amp; Self-Hosted Server</h2>
+  <h2 id="vault-faq">Encryption Vault</h2>
   <ul>
     <li>
-      <strong>In-App Diagnostics</strong>: Use <em>Settings &rarr; Diagnostics</em> inside Piks to verify server reachability, streaming Range support, and cache health.
+      <strong>Forgot your passphrase?</strong> Unlock the Vault with your recovery key. We can’t reset it or open your photos for you, and if you lose both, they can’t be recovered.
     </li>
     <li>
-      <strong>Encrypted video thumbnails</strong>: Piks automatically repairs missing encrypted video thumbnails once your Vault is unlocked.
+      <strong>Missing video thumbnails</strong>: unlock the Vault, and Piks repairs missing thumbnails for encrypted videos.
+    </li>
+    <li>
+      <strong>Something not loading?</strong> <em>Settings &rarr; Diagnostics</em> shows recent app events that you can copy into an email to us.
     </li>
   </ul>
 
-  <h2 id="contact">Contact &amp; Issue Tracker</h2>
+  {/*
+    Google Play and the app link to #delete-account. Keep the id.
+    When in-app deletion is released, replace the first paragraph and the steps, and update
+    "Deleting your account" in privacy.astro and "Leaving Piks" in terms.astro.
+  */}
+  <h2 id="delete-account">Delete your account</h2>
+  <p>
+    You can’t delete a Piks Cloud account in the app yet. Email us and we’ll delete it for you <strong>within 30 days</strong>.
+  </p>
+  <ol>
+    <li>
+      <strong>Save what you want to keep.</strong> Download your photos and videos first. We can’t bring them back afterwards.
+    </li>
+    <li>
+      <strong>Cancel your subscription</strong> if you have one. Deleting your account doesn’t cancel it, and Apple will keep charging you.
+    </li>
+    <li>
+      <strong>Email <a href={deleteMail}>{SITE.supportEmail}</a></strong> with the subject “Delete my Piks account” and your Piks username. If you sign in with Apple or Google, write from that account’s email address.
+    </li>
+    <li>
+      <strong>Confirm it’s you if we ask.</strong> If you use a username and password, or hid your email address from us with Apple, we can’t match your email to the account. We’ll reply and agree on another way to check.
+    </li>
+  </ol>
+  <p>Never send us your password, Vault passphrase or recovery key. We don’t need them.</p>
+  <p><strong>What gets deleted</strong>:</p>
   <ul>
-    <li>Piks issues, iPhone and Android: <a href="https://github.com/Doomtrain14/Piks/issues" target="_blank" rel="noopener noreferrer">github.com/Doomtrain14/Piks/issues</a></li>
-    <li>Email support: <a href={`mailto:${SITE.supportEmail}`}>{SITE.supportEmail}</a></li>
+    <li>your photos, videos and thumbnails, including those in Trash or added to other people’s albums</li>
+    <li>your profile, sign-in details, linked Apple or Google ID and email address, and signed-in devices</li>
+    <li>your Vault keys, search index and named people</li>
+    <li>your albums with their chat and links, for everyone they’re shared with, and your messages and reactions in other albums</li>
+    <li>our record of your subscription</li>
+  </ul>
+  <p><strong>What can remain</strong>:</p>
+  <ul>
+    <li>account details, album names and chat in older database backups, until newer ones replace them. Your photo and video files aren’t in those backups.</li>
+    <li>server logs, and saved place names that aren’t linked to you</li>
+    <li>copies that other people have already saved</li>
+    <li>Apple’s own record of your purchases</li>
+  </ul>
+  <p>
+    If you use a self-hosted server, ask the person who runs it to delete your account. We have no access to it.
+  </p>
+
+  <h2 id="android-install">Android app and backup</h2>
+  <ul>
+    <li>
+      <strong>Install</strong>: download the file ending in <code>-release.apk</code> from <a href="https://github.com/Doomtrain14/Piks/releases" target="_blank" rel="noopener noreferrer">GitHub Releases</a>.
+    </li>
+    <li>
+      <strong>Backups that stop</strong>: allow photos, videos and notifications, and set battery usage for Piks to <em>Unrestricted</em>.
+    </li>
+  </ul>
+
+  <h2 id="ios-install">Installing the .ipa on iPhone</h2>
+  <ul>
+    <li>
+      <strong>Every 7 days</strong>: apps installed with a free Apple ID have to be refreshed every 7 days, and you can have up to 3 at once. <strong>SideStore</strong> can refresh them over Wi-Fi on the iPhone itself.
+    </li>
+    <li>
+      <strong>Running out of App IDs</strong>: in <strong>Sideloadly</strong>, choose <em>Advanced Options &rarr; Remove App Extensions</em>. You lose <em>Share to Piks</em> in the share sheet, but backup and import still work in the app.
+    </li>
+    <li>
+      <strong>The app won’t open</strong>: turn on <em>Settings &rarr; Privacy &amp; Security &rarr; Developer Mode</em>, restart, then trust your profile in <em>Settings &rarr; General &rarr; VPN &amp; Device Management</em>.
+    </li>
+  </ul>
+
+  <h2 id="contact">Contact and bug reports</h2>
+  <ul>
+    <li>Email: <a href={`mailto:${SITE.supportEmail}`}>{SITE.supportEmail}</a></li>
+    <li>Bugs on iPhone and Android: <a href="https://github.com/Doomtrain14/Piks/issues" target="_blank" rel="noopener noreferrer">github.com/Doomtrain14/Piks/issues</a>. Anyone can read these, so leave out private details.</li>
   </ul>
 </LegalLayout>

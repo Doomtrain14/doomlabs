@@ -3,69 +3,218 @@ import LegalLayout from '../../layouts/LegalLayout.astro';
 import { SITE } from '../../data/site';
 
 const toc = [
-  { id: 'self-hosted', label: '1. Self-Hosted Model' },
-  { id: 'encryption', label: '2. Zero-Knowledge Encryption' },
-  { id: 'permissions', label: '3. Device Permissions' },
-  { id: 'network', label: '4. Network & Maps' },
-  { id: 'contact', label: '5. Contact' },
+  { id: 'short-version', label: 'The short version' },
+  { id: 'self-hosted', label: '1. Piks Cloud or another server' },
+  { id: 'what-we-keep', label: '2. What Piks Cloud keeps' },
+  { id: 'encryption', label: '3. Who can read your photos' },
+  { id: 'on-device', label: '4. Faces, text and search' },
+  { id: 'network', label: '5. Maps and place names' },
+  { id: 'sharing', label: '6. Sharing' },
+  { id: 'permissions', label: '7. Permissions and notifications' },
+  { id: 'other-companies', label: '8. Other companies' },
+  { id: 'retention', label: '9. How long things are kept' },
+  { id: 'deletion', label: '10. Deleting your account' },
+  { id: 'security', label: '11. Security' },
+  { id: 'children', label: '12. Children' },
+  { id: 'changes', label: '13. Changes' },
+  { id: 'contact', label: '14. Contact' },
 ];
 ---
 
 <LegalLayout
   title="Privacy Policy"
-  description="Privacy Policy for Piks iOS and Piks Android self-hosted zero-knowledge photo and video clients."
+  description="What Piks and Piks Cloud store, who can read it, which other companies are involved, and how to have your account deleted."
   scopeLabel="Piks"
   scopeHref="/piks"
   scopeIcon="/apps/piks/piks-icon.svg"
   accent="piks"
-  updatedAt="December 29, 2026"
-  updatedIso="2026-12-29"
+  updatedAt="January 1, 2027"
+  updatedIso="2027-01-01"
   activeTab="privacy"
   basePath="/piks"
   toc={toc}
 >
   <p>
-    Piks iOS and Piks Android are open-source native clients built to connect exclusively to the self-hosted <strong>Piks Server</strong> instance you choose. Doomlabs does not operate a centralized telemetry server or collect analytics, crash dumps, or advertising identifiers from Piks clients.
+    Piks backs up your photos and videos. This page says what it stores, where, and who can read it. It covers the Piks apps for iPhone and Android, the Piks web app, and <strong>Piks Cloud</strong>, the service run by Doomlabs.
   </p>
 
-  <h2 id="self-hosted">1. Self-Hosted Data Ownership</h2>
-  <p>
-    All photos, videos, albums, tags, EXIF metadata, and account credentials are transmitted solely between your device and the Piks Server URL you configure (plus any presigned object storage such as S3 or Cloudflare R2 configured by your server administrator).
-  </p>
+  <h2 id="short-version">The short version</h2>
+  <ul>
+    <li>Photos and videos sent to Piks Cloud are encrypted on your device first. We don’t have the key, so we can’t look at them.</li>
+    <li>We can see some details about them, such as dates and sizes. We can also read album names and album chat.</li>
+    <li>Faces and text in your photos are recognized on your phone, not on our server.</li>
+    <li>Piks has no ads, and we put no analytics or crash reporting in it.</li>
+    <li>You can ask us to <a href="/piks/support#delete-account">delete your account</a>.</li>
+  </ul>
 
-  <h2 id="encryption">2. Zero-Knowledge Encryption (PIKS1)</h2>
+  <h2 id="self-hosted">1. Piks Cloud or another server</h2>
+  <p>When you sign in, you choose where your library lives.</p>
   <ul>
     <li>
-      When your Encryption Vault is enabled, media is encrypted on-device using chunked <code>PIKS1</code> <strong>AES-256-GCM</strong> (1 MiB chunks) with keys derived via <strong>Argon2id</strong> before upload.
+      <strong>Piks Cloud</strong> is run by Doomlabs. Everything on this page applies to it.
     </li>
     <li>
-      Shared encrypted albums use per-recipient <strong>X25519</strong> key wrapping. Public encrypted share links embed their decryption key in the URL fragment (<code>#k=...</code>), which is never sent to the server.
-    </li>
-    <li>
-      Optional App Lock PINs, Face ID / Touch ID credentials, and opt-in Vault unlock bindings are stored strictly inside Apple Keychain or Android Keystore on your device.
+      <strong>A self-hosted Piks server</strong> is run by you or someone you know. Your account and library are stored there, and we don’t receive them. Whoever runs that server decides how it is set up, what is logged and how long things are kept, so ask them about it. The parts of this page about the apps still apply.
     </li>
   </ul>
 
-  <h2 id="permissions">3. Device Permissions</h2>
+  <h2 id="what-we-keep">2. What Piks Cloud keeps</h2>
   <ul>
     <li>
-      <strong>Photo &amp; Video Library</strong> (PhotoKit on iOS; <code>READ_MEDIA_IMAGES</code>, <code>READ_MEDIA_VIDEO</code>, and <code>ACCESS_MEDIA_LOCATION</code> on Android): Used solely for browsing, backing up media to your server, reading GPS EXIF coordinates for your Places map, and running the optional <em>Free Up Device Space</em> cleaner.
+      <strong>Your account</strong>: username, display name, profile photo if you add one, display settings, storage limit and plan. If you use a password, we store a salted hash of it, not the password itself.
     </li>
     <li>
-      <strong>Background Processing &amp; Notifications</strong>: Used to finish queued backups, show upload progress, and resume after device restarts.
+      <strong>Sign in with Apple or Google</strong>: the ID Apple or Google gives us for you, and the email address they share. Your name may be used to fill in your display name. We never receive your Apple or Google password.
     </li>
     <li>
-      <strong>Biometrics</strong> (optional): Used locally to unlock App Lock and your Encryption Vault when enabled.
+      <strong>Signed-in devices</strong>: when you signed in, when the session was last used, and the browser or app description your device sends. The web app uses a cookie to keep you signed in, not to track you.
+    </li>
+    <li>
+      <strong>Your library</strong>: your encrypted photos, videos and thumbnails, plus the details listed in section 3.
+    </li>
+    <li>
+      <strong>Albums and chat</strong>: album names and descriptions, who an album is shared with, chat messages, reactions, and when messages were delivered and read.
+    </li>
+    <li>
+      <strong>Your plan</strong>: if you subscribe, the plan, Apple’s transaction ID, its status, the renewal or end date, and whether it renews. Apple takes the payment. We never see your card details.
+    </li>
+    <li>
+      <strong>Server logs</strong>: the server records requests, including the time, your IP address and the address requested. That address can contain a word you searched for or the coordinates of a place being looked up.
     </li>
   </ul>
 
-  <h2 id="network">4. Network Connections &amp; Places Map</h2>
   <p>
-    Piks allows cleartext HTTP only so self-hosted users can reach private LAN or VPN (Tailscale, WireGuard, NetBird) servers; HTTPS is strongly recommended over the public internet. Opening the optional <strong>Places</strong> map loads map tiles from Esri World Gray Canvas or OpenStreetMap according to your selected map style.
+    We use these details to run Piks Cloud: to sign you in, store and share your library, apply your plan and keep the service working. Nothing in Piks sends them to advertisers.
   </p>
 
-  <h2 id="contact">5. Contact</h2>
+  <h2 id="encryption">3. Who can read your photos</h2>
   <p>
-    Privacy questions or security disclosures: <a href={`mailto:${SITE.supportEmail}`}>{SITE.supportEmail}</a>.
+    The <strong>Encryption Vault</strong> encrypts photos and videos on your device before they are uploaded. Piks Cloud requires it and refuses uploads that aren’t encrypted.
+  </p>
+  <p><strong>For items in the Vault, the server can’t read</strong> the photo or video, its thumbnail, file name, location, camera details, tags or description.</p>
+  <p><strong>The server can still see</strong>:</p>
+  <ul>
+    <li>whether it is a photo or a video, its size and dimensions, and how long a video is</li>
+    <li>when it was taken and when it was uploaded</li>
+    <li>whether it is a favorite, and which albums it is in</li>
+    <li>a fingerprint made with your key, used to spot duplicates</li>
+  </ul>
+  <p>
+    <strong>Some things are not end-to-end encrypted</strong>: your profile, album names and descriptions, album chat and reactions, and what you type in search. Whoever runs the server can read those. On Piks Cloud, that is us.
+  </p>
+  <p>
+    Your key is locked with your password or Vault passphrase, and with a recovery key that only you are shown. The server stores only locked copies of it. We can’t unlock your Vault for you.
+  </p>
+  <p>
+    A self-hosted server can be set to accept uploads <strong>without the Vault</strong>. Whoever runs that server can open those items and see their file names, locations and camera details.
+  </p>
+
+  <h2 id="on-device">4. Faces, text and search</h2>
+  <ul>
+    <li>
+      <strong>People</strong>: when you open Library, Piks looks for faces in your photos and groups the ones that look alike. This happens on your phone.
+    </li>
+    <li>
+      <strong>Names you add</strong>: if you name someone, Piks syncs the name, a small cover picture, the face measurements used for matching and the list of photos to your account. They are encrypted on your phone with your Vault key, so the server can’t read them.
+    </li>
+    <li>
+      <strong>Smart Search</strong> is off until you turn it on. It downloads a search model from Hugging Face, then recognizes what is in your photos, including text and barcodes, on your phone. The search index is encrypted with your Vault key before it syncs. Deleting the model and index in Settings also removes the synced index.
+    </li>
+    <li>
+      <strong>Google ML Kit on Android</strong>: Piks uses it to find faces, text and barcodes. Your photos are processed on the phone. Google says ML Kit may contact its servers for updates and sends Google information about how well it performs and how it is used. See <a href="https://developers.google.com/ml-kit/terms" target="_blank" rel="noopener noreferrer">Google’s ML Kit terms</a>. The iPhone app uses Apple’s built-in tools instead.
+    </li>
+  </ul>
+
+  <h2 id="network">5. Maps and place names</h2>
+  <ul>
+    <li>
+      <strong>Maps</strong> come from OpenFreeMap and, in some cases, OpenStreetMap. They receive your IP address and the part of the map you are looking at.
+    </li>
+    <li>
+      <strong>Place names</strong>: to turn a photo’s location into a name, for example when you open its details or the Places map, your device sends the coordinates to your Piks server. <strong>This includes photos in the Vault.</strong> The server asks OpenStreetMap’s Nominatim service, without saying who you are, and keeps the answer so it doesn’t have to ask again. The saved answer isn’t linked to your account.
+    </li>
+    <li>
+      If the server has no answer, your phone may ask the location service built into iOS or Android.
+    </li>
+  </ul>
+
+  <h2 id="sharing">6. Sharing</h2>
+  <ul>
+    <li>
+      <strong>Shared albums</strong>: the people you invite can see the photos in the album, your name and profile photo, and the chat. Depending on what you allow, they can also download photos and add their own.
+    </li>
+    <li>
+      <strong>Public links</strong>: anyone with the link can open the album. You can add a password or an end date, and turn the link off. The key for encrypted photos is in the part of the link after the <code>#</code>, which browsers don’t send to the server.
+    </li>
+    <li>
+      <strong>Being found</strong>: other people signed in to the same server can find your username, display name and profile photo so they can share an album with you. On Piks Cloud, write to us if you would rather be hidden.
+    </li>
+  </ul>
+  <p>Turning off sharing can’t remove copies someone has already saved.</p>
+
+  <h2 id="permissions">7. Permissions and notifications</h2>
+  <ul>
+    <li>
+      <strong>Photos and videos</strong>: to show, back up and save them, to read where they were taken, and to free up space when you ask.
+    </li>
+    <li>
+      <strong>Face ID, Touch ID or fingerprint</strong>: optional, to open App Lock or the Vault. Your phone does the check. Piks never receives your face or fingerprint data from it.
+    </li>
+    <li>
+      <strong>Local network</strong> on iPhone: to reach a Piks server at home or over a VPN.
+    </li>
+    <li>
+      <strong>Notifications and background activity</strong>: for backup progress and album messages. The app checks your Piks server and creates the notification on your phone. Messages don’t pass through Apple’s or Google’s push services.
+    </li>
+  </ul>
+
+  <h2 id="other-companies">8. Other companies</h2>
+  <p>These companies and services are involved in parts of Piks. Each has its own privacy policy.</p>
+  <ul>
+    <li><strong>Hosting and storage companies</strong> keep the Piks Cloud server and the encrypted files. Your device may fetch files straight from that storage.</li>
+    <li><strong>Apple</strong>: Sign in with Apple, App Store payments and place names on iPhone. When you subscribe, the app gives Apple a random ID for your Piks account so the purchase can be matched to it.</li>
+    <li><strong>Google</strong>: Sign in with Google, ML Kit and place names on Android.</li>
+    <li><strong>OpenFreeMap and OpenStreetMap</strong>: maps and place names.</li>
+    <li><strong>Hugging Face</strong>: the Smart Search model. It receives your IP address when you download it.</li>
+  </ul>
+
+  <h2 id="retention">9. How long things are kept</h2>
+  <ul>
+    <li><strong>Your account and library</strong>: until you delete items or your account is deleted. We don’t delete your photos because a plan ended.</li>
+    <li><strong>Trash</strong>: normally emptied after 30 days.</li>
+    <li><strong>Unfinished uploads</strong>: removed after about a day.</li>
+    <li><strong>Sign-in sessions</strong>: normally 30 days.</li>
+    <li>
+      <strong>Database backups</strong>: we make one when we update the server and keep the latest five. They hold account details, album names and chat, but not your photo or video files. They are replaced by newer ones, so we can’t give a fixed number of days.
+    </li>
+    <li><strong>Server logs</strong>: these don’t have a fixed end date.</li>
+  </ul>
+
+  <h2 id="deletion">10. Deleting your account</h2>
+  <p>
+    Email us and we’ll delete your Piks Cloud account and everything in it within 30 days. <a href="/piks/support#delete-account">How to ask, and what gets deleted</a>. You can also write to us with questions about your account details or to correct them.
+  </p>
+
+  <h2 id="security">11. Security</h2>
+  <p>
+    Vault items use AES-256-GCM encryption, and the key that protects them is derived with Argon2id. Piks Cloud uses HTTPS. The apps also allow plain HTTP so people can reach a server at home or over a VPN. Don’t use plain HTTP over the internet.
+  </p>
+  <p>
+    No service can promise perfect security. A strong password, a safely stored recovery key and App Lock all help.
+  </p>
+
+  <h2 id="children">12. Children</h2>
+  <p>
+    Piks is a general photo library and isn’t designed for children. Sign-up doesn’t ask for your age. If you think a child has given us personal information, write to us and we’ll help you have it deleted.
+  </p>
+
+  <h2 id="changes">13. Changes</h2>
+  <p>
+    When Piks changes, we’ll update this page and the date at the top.
+  </p>
+
+  <h2 id="contact">14. Contact</h2>
+  <p>
+    Privacy questions, data requests or security reports: <a href={`mailto:${SITE.supportEmail}`}>{SITE.supportEmail}</a>.
   </p>
 </LegalLayout>

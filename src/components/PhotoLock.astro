@@ -21,7 +21,7 @@ import { SNAPSHOTS } from '../data/snapshots';
       </svg>
       <span>Hold the key</span>
     </button>
-    <p aria-live="polite" id="lockStatus">This is all your server has.</p>
+    <p aria-live="polite" id="lockStatus">This is your photo on the server.</p>
   </div>
 </div>
 
@@ -158,7 +158,7 @@ import { SNAPSHOTS } from '../data/snapshots';
 
     function describe() {
       label.textContent = !open ? 'Hold the key' : latched ? 'Lock it again' : 'Let go to lock';
-      status.textContent = open ? 'This is what you see.' : 'This is all your server has.';
+      status.textContent = open ? 'This is what you see.' : 'This is your photo on the server.';
       button.setAttribute('aria-pressed', String(open));
       print.setAttribute('aria-label', open ? (shots[shown].dataset.alt ?? '') : 'A photo scrambled into coloured blocks');
       lock!.classList.toggle('is-open', open);

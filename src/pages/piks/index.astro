@@ -15,15 +15,15 @@ const plain = (tag?: string) => (tag ? tag.replace(/^v/, '') : '');
 ---
 
 <BaseLayout
-  title="Piks, your photo library on your own server"
-  description="Piks backs up the photos and videos on your iPhone or Android phone to a server you run. Turn on the Encryption Vault and they’re scrambled before they leave your phone."
+  title="Piks, your private photo library"
+  description="Piks backs up the photos and videos on your iPhone or Android phone to Piks Cloud or your own Piks server. The Encryption Vault scrambles them before they leave your phone."
   accent="piks"
 >
   <section class="hero wrap">
     <div class="hero-copy stack">
-      <h1>Keep your photos at home.</h1>
+      <h1>Keep your photos to yourself.</h1>
       <p class="lead">
-        Piks backs up your photos and videos to a server you run. Turn on the Encryption Vault and they’re scrambled before they leave your phone.
+        Piks backs up your photos and videos to Piks Cloud or to your own Piks server. The Encryption Vault scrambles them before they leave your phone.
       </p>
       <div class="btn-row" id="download">
         <StoreBadge
@@ -40,7 +40,7 @@ const plain = (tag?: string) => (tag ? tag.replace(/^v/, '') : '');
           secondary
         />
       </div>
-      <p class="quiet">Free and open source. It isn’t in the app stores, so <a class="link" href="#install">installing takes a few steps</a>.</p>
+      <p class="quiet">Free to download. It isn’t in the app stores, so <a class="link" href="#install">installing takes a few steps</a>.</p>
     </div>
     <PhotoLock />
   </section>
@@ -92,12 +92,12 @@ const plain = (tag?: string) => (tag ? tag.replace(/^v/, '') : '');
           <dd>Every photo, just as you took it. The key stays on your devices.</dd>
         </div>
         <div>
-          <dt>Your server</dt>
-          <dd>Noise. It stores the blocks and hands them back, without ever holding the key.</dd>
+          <dt>The server</dt>
+          <dd>Scrambled photos and videos, without the key. It can still see dates, sizes, album names and album chat.</dd>
         </div>
         <div>
           <dt>Us</dt>
-          <dd>Nothing. There’s no analytics or crash reporting in Piks, so it never reports back to us.</dd>
+          <dd>On Piks Cloud, the same as the server, because we run it. On your own server, nothing. We put no analytics or crash reporting in Piks.</dd>
         </div>
       </dl>
     </div>
@@ -106,24 +106,24 @@ const plain = (tag?: string) => (tag ? tag.replace(/^v/, '') : '');
   <section class="section" id="install" data-field="blush" aria-labelledby="installHeading">
     <div class="wrap">
       <h2 id="installHeading">Open a box</h2>
-      <p class="lead install-lead">You need the server first, then the app on each phone.</p>
+      <p class="lead install-lead">Install the app, then sign in to Piks Cloud or to a Piks server you already have access to.</p>
       <InstallBoxes boxes={[{ id: 'ios', label: 'iPhone' }, { id: 'android', label: 'Android' }, { id: 'server', label: 'Server' }]}>
         <ol slot="ios">
           <li><span>Download <code>{ios?.asset.name ?? 'Piks-unsigned.ipa'}</code> from <a href={ios?.release.url ?? releasesUrl} target="_blank" rel="noopener noreferrer">GitHub Releases</a>.</span></li>
           <li><span>Install it for free with <strong>Sideloadly</strong> on Windows or Mac, or with <strong>SideStore</strong> on the phone itself. If Sideloadly runs out of App IDs, choose <em>Advanced Options &rarr; Remove App Extensions</em>.</span></li>
           <li><span>On the iPhone, turn on Developer Mode in <em>Settings &rarr; Privacy &amp; Security</em> and restart. Then trust your profile under <em>VPN &amp; Device Management</em>.</span></li>
-          <li><span>Open Piks, type in your server’s address and follow the four setup steps: Encryption Vault, Auto Backup, Storage Quality and App Lock.</span></li>
+          <li><span>Open Piks, choose Piks Cloud or Self-Host, sign in and follow the four setup steps: Encryption Vault, Auto Backup, Storage Quality and App Lock.</span></li>
         </ol>
         <ol slot="android">
           <li><span>Download <code>{android?.asset.name ?? 'Piks-release.apk'}</code> from <a href={android?.release.url ?? releasesUrl} target="_blank" rel="noopener noreferrer">GitHub Releases</a>. You need Android 8.0 or newer.</span></li>
           <li><span>Open the file. If Android asks, allow installs from your browser or file manager.</span></li>
-          <li><span>Sign in to your server. Use HTTPS over the internet. Plain HTTP is fine at home or over Tailscale.</span></li>
+          <li><span>Choose Piks Cloud or Self-Host and sign in. For your own server, use HTTPS over the internet. Plain HTTP is fine at home or over Tailscale.</span></li>
           <li><span>Allow photos, videos and notifications, and turn off battery optimization for Piks so backups can finish.</span></li>
         </ol>
         <ol slot="server">
-          <li><span>Start <strong>Piks Server</strong> with Docker Compose.</span></li>
-          <li><span>Tell it where to keep things: local disks, an rclone remote, or S3 or Cloudflare R2 storage.</span></li>
-          <li><span>Point the app on each phone at your server’s address. Your Vault keys stay on the phones.</span></li>
+          <li><span>The simplest choice is <strong>Piks Cloud</strong>. We run it, so there’s no server to set up.</span></li>
+          <li><span>Self-hosting needs a Piks server you already have access to. We don’t offer the server as a download here.</span></li>
+          <li><span>If you have one, choose <strong>Self-Host</strong> in the app and type in its address. The server never gets your unlocked Vault key.</span></li>
         </ol>
       </InstallBoxes>
     </div>

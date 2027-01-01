@@ -103,14 +103,14 @@ export const APPS: AppProduct[] = [
     subtitle: 'Private. Fast. Simple. · Encrypted Photo & Video Library',
     tagline: 'Your memories, zero-knowledge encrypted.',
     summary:
-      'Native iOS and Android clients for self-hosted Piks Server—delivering 60–120fps timelines, chunked PIKS1 AES-256-GCM encryption, instant streaming video, and reliable background backup.',
+      'Native iOS and Android apps for Piks Cloud or a self-hosted Piks Server, with 60–120fps timelines, chunked PIKS1 AES-256-GCM encryption, instant streaming video, and reliable background backup.',
     href: '/piks',
     icon: '/apps/piks/piks-icon.svg',
     accent: '#448aff',
     accentSoft: 'rgba(68, 138, 255, 0.14)',
     platforms: ['iOS', 'Android', 'Self-Hosted Server', 'Web PWA'],
     stack: ['SwiftUI + CryptoKit', 'Kotlin + Compose', 'PIKS1 AES-256-GCM', 'ExoPlayer / AVPlayer'],
-    status: 'Open Source · iOS IPA & Android APK',
+    status: 'iOS IPA & Android APK',
     highlights: [
       '1:1 zero-knowledge PIKS1 AES-256-GCM chunked encryption with Argon2id KDF',
       '1-RTT coalesced Range streaming for encrypted HD video with read-ahead cache',

@@ -3,45 +3,107 @@ import LegalLayout from '../../layouts/LegalLayout.astro';
 import { SITE } from '../../data/site';
 
 const toc = [
-  { id: 'usage', label: '1. Software Usage' },
-  { id: 'vault-keys', label: '2. Vault Keys & Backups' },
-  { id: 'server', label: '3. Self-Hosted Responsibility' },
-  { id: 'contact', label: '4. Contact' },
+  { id: 'usage', label: '1. Using Piks' },
+  { id: 'account', label: '2. Your account' },
+  { id: 'vault-keys', label: '3. Your Vault key' },
+  { id: 'content', label: '4. Your photos and sharing' },
+  { id: 'billing', label: '5. Paid plans' },
+  { id: 'plan-ends', label: '6. When a plan ends' },
+  { id: 'server', label: '7. Self-hosted servers' },
+  { id: 'as-is', label: '8. No guarantees' },
+  { id: 'leaving', label: '9. Leaving Piks' },
+  { id: 'changes', label: '10. Changes' },
+  { id: 'contact', label: '11. Contact' },
 ];
 ---
 
 <LegalLayout
   title="Terms of Service"
-  description="Terms of Service for Piks iOS and Piks Android mobile clients."
+  description="The terms for using the Piks apps and Piks Cloud, including paid plans, renewal, cancelling and your Vault key."
   scopeLabel="Piks"
   scopeHref="/piks"
   scopeIcon="/apps/piks/piks-icon.svg"
   accent="piks"
-  updatedAt="December 29, 2026"
-  updatedIso="2026-12-29"
+  updatedAt="January 1, 2027"
+  updatedIso="2027-01-01"
   activeTab="terms"
   basePath="/piks"
   toc={toc}
 >
-  <p>By installing or using Piks iOS or Piks Android, you agree to these Terms.</p>
+  <p>By installing or using Piks, you agree to these terms. They cover the Piks apps and <strong>Piks Cloud</strong>, the service run by Doomlabs.</p>
 
-  <h2 id="usage">1. Software Usage</h2>
+  <h2 id="usage">1. Using Piks</h2>
   <p>
-    Piks clients are provided free of charge for connecting to your own or an authorized self-hosted Piks Server instance. The software is provided &ldquo;as is,&rdquo; without warranties of any kind.
+    The apps are free to download. They connect to Piks Cloud or to a self-hosted Piks server that you’re allowed to use. Piks Cloud includes some free storage, and paid plans add more.
   </p>
 
-  <h2 id="vault-keys">2. Zero-Knowledge Vault Keys &amp; Backups</h2>
+  <h2 id="account">2. Your account</h2>
   <p>
-    Because Piks uses zero-knowledge <code>PIKS1</code> encryption, neither Doomlabs nor your server administrator can recover a forgotten Vault passphrase or decrypt encrypted media without your key. Always maintain independent backups of your media library and Vault passphrase.
+    Keep your password to yourself, and lock your phone or turn on App Lock if other people use it. Tell us if you think someone else has got into your Piks Cloud account.
   </p>
 
-  <h2 id="server">3. Self-Hosted Responsibility</h2>
+  <h2 id="vault-keys">3. Your Vault key</h2>
   <p>
-    You and your server administrator are responsible for securing your Piks Server (including TLS/HTTPS certificates, storage durability, user quotas, and access policies) and complying with applicable laws for content stored on your instance.
+    Your photos are encrypted with a key that only you can unlock. If you forget your password or Vault passphrase, your <strong>recovery key</strong> is the only other way in.
+  </p>
+  <p>
+    <strong>If you lose both, nobody can open your encrypted photos</strong>, including Doomlabs and the person who runs your server. Store the recovery key somewhere safe, away from your phone.
   </p>
 
-  <h2 id="contact">4. Contact</h2>
+  <h2 id="content">4. Your photos and sharing</h2>
+  <ul>
+    <li>Your photos and videos stay yours. We only store them and show them to you and the people you share them with.</li>
+    <li>Don’t use Piks to store or share anything illegal, or anything you have no right to share.</li>
+    <li>You choose who can see an album. Anyone with a public link can open it, and people can keep copies of what they can see.</li>
+    <li>We can disable a Piks Cloud account that is used to break the law or these terms.</li>
+  </ul>
+
+  <h2 id="billing">5. Paid plans</h2>
+  <ul>
+    <li>
+      <strong>Buying</strong>: paid Piks Cloud plans are auto-renewing subscriptions, monthly or yearly, bought in the iPhone app through Apple’s App Store. You see the price before you confirm, and Apple charges your Apple Account. Plans can’t be bought in the Android app yet, but a plan applies to your Piks account on every device.
+    </li>
+    <li>
+      <strong>Renewal</strong>: your subscription renews automatically unless you cancel at least 24 hours before the end of the current period.
+    </li>
+    <li>
+      <strong>Cancelling</strong>: in Piks, open <em>Settings &rarr; Piks Cloud Plan &rarr; Manage</em>, or open Subscriptions in your Apple Account settings. Deleting the app or your Piks account doesn’t cancel it.
+    </li>
+    <li>
+      <strong>Restoring</strong>: on a new iPhone, open <em>Settings &rarr; Piks Cloud Plan &rarr; Restore Purchases</em>.
+    </li>
+    <li>
+      <strong>Refunds</strong>: Apple handles App Store payments and refund requests, at <a href="https://reportaproblem.apple.com" target="_blank" rel="noopener noreferrer">reportaproblem.apple.com</a>.
+    </li>
+  </ul>
+
+  <h2 id="plan-ends">6. When a plan ends</h2>
   <p>
-    Questions regarding Piks: <a href={`mailto:${SITE.supportEmail}`}>{SITE.supportEmail}</a>.
+    Your storage limit goes back to the free amount, or to any extra storage we gave you. <strong>Your photos aren’t deleted.</strong> You can still view and download them. If you’re over the limit, you can’t upload anything new until you free up space or subscribe again.
+  </p>
+
+  <h2 id="server">7. Self-hosted servers</h2>
+  <p>
+    Whoever runs a self-hosted Piks server is responsible for it, including its security, backups, storage limits and who can use it, and for following the laws that apply to what is stored there. Doomlabs doesn’t run or have access to those servers. Piks Cloud plans don’t apply to them.
+  </p>
+
+  <h2 id="as-is">8. No guarantees</h2>
+  <p>
+    Piks and Piks Cloud are provided &ldquo;as is,&rdquo; without warranties of any kind. Things can break and the service can be unavailable. <strong>Don’t let Piks be the only place you keep your photos.</strong> Nothing here takes away rights the law gives you.
+  </p>
+
+  <h2 id="leaving">9. Leaving Piks</h2>
+  <p>
+    You can stop using Piks at any time. To have your Piks Cloud account deleted, <a href="/piks/support#delete-account">follow these steps</a>. Download anything you want to keep first, and cancel your subscription with Apple.
+  </p>
+
+  <h2 id="changes">10. Changes</h2>
+  <p>
+    When these terms change, we’ll update this page and the date at the top.
+  </p>
+
+  <h2 id="contact">11. Contact</h2>
+  <p>
+    Questions about Piks or these terms: <a href={`mailto:${SITE.supportEmail}`}>{SITE.supportEmail}</a>. See also the <a href="/piks/privacy">Piks Privacy Policy</a>.
   </p>
 </LegalLayout>

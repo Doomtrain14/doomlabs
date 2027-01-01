@@ -1,11 +1,9 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PiksMark from '../components/PiksMark.astro';
+import SankaMark from '../components/SankaMark.astro';
 import { APPS, RELEASES, formatBytes, formatDate, type ReleaseEntry } from '../data/apps';
 import { SITE } from '../data/site';
-
-const names = { sanka: 'Sanka', piks: 'Piks', 'piks-ios': 'Piks for iPhone', 'piks-android': 'Piks for Android' };
-const icons = Object.fromEntries(APPS.map((app) => [app.id, app.icon]));
 
 // GitHub fills in a bare "Full Changelog" link when a release has no notes.
 const isNote = (line: string) => !/^full changelog/i.test(line);
@@ -74,14 +72,10 @@ const filters = [
             <ol>
               {releases.map((release) => (
                 <li class:list={['release', { 'has-notes': release.notes.length }]} data-product={release.productId}>
-                  {release.productId === 'piks' ? (
-                    <PiksMark size={52} />
-                  ) : (
-                    <img src={icons[release.productId]} width="52" height="52" alt="" loading="lazy" />
-                  )}
+                  {release.productId === 'piks' ? <PiksMark size={52} /> : <SankaMark size={52} />}
                   <div class="release-body">
                     <h3>
-                      {names[release.key]} <span class="version">{release.version}</span>
+                      {release.label} <span class="version">{release.version}</span>
                     </h3>
                     {release.notes.map((note) => <p class="note">{note}</p>)}
                     <p class="links">
@@ -208,18 +202,12 @@ const filters = [
     gap: clamp(14px, 1.6vw, 24px);
   }
 
-  .release img {
-    border-radius: 13px;
-  }
-
-  .release img,
-  .release :global(.piks-mark) {
+  .release :global(:is(.piks-mark, .sanka-mark)) {
     transition: transform 0.6s var(--spring);
   }
 
   /* The tail knocks each icon upright as it goes by. */
-  .release.is-ahead img,
-  .release.is-ahead :global(.piks-mark) {
+  .release.is-ahead :global(:is(.piks-mark, .sanka-mark)) {
     transform: rotate(-14deg) scale(0.86);
   }
 

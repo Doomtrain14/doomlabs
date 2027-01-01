@@ -1,0 +1,16 @@
+---
+/**
+ * The Sanka map pin: Kuro's ears on top, an S cut through the middle. Like PiksMark it has no background and takes the
+ * text colour around it. `public/apps/sanka/sanka-icon.svg` is the same drawing as a file.
+ */
+interface Props {
+  /** Height. The pin is narrower than it is tall. */
+  size: number;
+}
+
+const { size } = Astro.props;
+---
+
+<svg class="sanka-mark" viewBox="14 2.3 92 114" width={Math.round((size * 92) / 114)} height={size} fill="currentColor" aria-hidden="true">
+  <path d="M58.29 114.83L27.25 85.78A44.5 44.5 0 0 1 22.49 80H68A7.5 7.5 0 0 0 68 65H15.81A44.5 44.5 0 0 1 19.13 35.14L26.07 5.43A2.5 2.5 0 0 1 29.04 3.56Q42.9 6.64 51.8 15.28Q60 13.5 68.2 15.28Q77.1 6.64 90.96 3.56A2.5 2.5 0 0 1 93.93 5.43L100.87 35.14L101.28 36H52A7.5 7.5 0 0 0 52 51H105.25A44.5 44.5 0 0 1 92.75 85.78L61.71 114.83A2.5 2.5 0 0 1 58.29 114.83Z" />
+</svg>

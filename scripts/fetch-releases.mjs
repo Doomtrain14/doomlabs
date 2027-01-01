@@ -23,25 +23,6 @@ const REPOS = [
     repo: 'Doomtrain14/Piks',
     limit: 6,
   },
-  // Piks lived in these two until v0.1.57. They only fill in versions the monorepo doesn't have.
-  {
-    key: 'piks-ios',
-    productId: 'piks',
-    label: 'Piks iOS',
-    platform: 'iOS',
-    repo: 'Doomtrain14/piks-ios',
-    limit: 6,
-    movedTo: 'piks',
-  },
-  {
-    key: 'piks-android',
-    productId: 'piks',
-    label: 'Piks Android',
-    platform: 'Android',
-    repo: 'Doomtrain14/piks-android',
-    limit: 6,
-    movedTo: 'piks',
-  },
 ];
 
 function parseReleaseBody(body) {
@@ -149,12 +130,9 @@ async function main() {
   const entries = [];
 
   for (const repo of REPOS) {
-    const isNew = (rel) => !entries.some((e) => e.key === repo.movedTo && e.tag === rel.tag);
     try {
-      const list = (await fetchRepoReleases(repo)).filter(isNew).slice(0, repo.limit);
-      if (repo.movedTo) {
-        entries.push(...list);
-      } else if (list.length > 0) {
+      const list = (await fetchRepoReleases(repo)).slice(0, repo.limit);
+      if (list.length > 0) {
         latest[repo.key] = {
           tag: list[0].tag,
           name: list[0].name,
@@ -170,7 +148,7 @@ async function main() {
         latest[repo.key] = existing.latest[repo.key];
       }
       if (Array.isArray(existing?.entries)) {
-        entries.push(...existing.entries.filter((e) => e.key === repo.key && isNew(e)));
+        entries.push(...existing.entries.filter((e) => e.key === repo.key));
       }
     }
   }

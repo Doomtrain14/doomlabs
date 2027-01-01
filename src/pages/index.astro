@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import CircleMap from '../components/CircleMap.astro';
 import Kuro from '../components/Kuro.astro';
 import PiksMark from '../components/PiksMark.astro';
+import SankaMark from '../components/SankaMark.astro';
 import StoreBadge from '../components/StoreBadge.astro';
 import VaultWall from '../components/VaultWall.astro';
 import { APPS, RELEASES, formatDate } from '../data/apps';
@@ -65,7 +66,7 @@ const rules = [
   <section class="section app" id="sanka" data-field="coral" aria-labelledby="sankaHeading">
     <div class="wrap app-grid">
       <div class="app-copy">
-        <img src={sanka.icon} width="84" height="84" alt="" />
+        <SankaMark size={96} />
         <h2 class="app-name" id="sankaHeading">Sanka</h2>
         <p class="lead">
           “Saan ka?” is Filipino for “Where are you?” Sanka answers it on a live map that only your friends and family can see.
@@ -227,10 +228,6 @@ const rules = [
     display: grid;
     justify-items: start;
     gap: 20px;
-  }
-
-  .app-copy img {
-    border-radius: 22px;
   }
 
   .app-name {

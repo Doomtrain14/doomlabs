@@ -16,8 +16,7 @@ export interface LatestRelease {
 
 export interface ReleaseEntry {
   id: string;
-  /** `piks-ios` and `piks-android` are releases from before both apps moved into one repo. */
-  key: 'sanka' | 'piks' | 'piks-ios' | 'piks-android';
+  key: 'sanka' | 'piks';
   productId: 'sanka' | 'piks';
   label: string;
   platform: string;

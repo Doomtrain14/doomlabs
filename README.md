@@ -75,7 +75,7 @@ git commit -m "Describe the change"
 git push
 ```
 
-Run `npm run releases:fetch` before the build to pick up new Sanka or Piks releases. Piks releases come from the [Piks monorepo](https://github.com/Doomtrain14/Piks), and each one carries the iPhone and Android apps. Older ones from `piks-ios` and `piks-android` stay in the changelog. Cloudflare builds with `build:no-bump`, so it always shows the version that was committed.
+Run `npm run releases:fetch` before the build to pick up new Sanka or Piks releases. Piks releases come from the [Piks monorepo](https://github.com/Doomtrain14/Piks), and each one carries the iPhone and Android apps. Cloudflare builds with `build:no-bump`, so it always shows the version that was committed.
 
 Headers live in `public/_headers`. Change `deploy/nginx.conf` to match. Keep Cloudflare Web Analytics and Email Address Obfuscation off: both can add scripts to the pages, and the privacy page says there is no tracking.
 

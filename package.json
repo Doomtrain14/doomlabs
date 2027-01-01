@@ -1,7 +1,7 @@
 {
   "name": "doomlabs-site",
   "type": "module",
-  "version": "0.1.14",
+  "version": "0.1.15",
   "private": true,
   "scripts": {
     "version:sync": "node scripts/bump-version.mjs",

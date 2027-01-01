@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2027-01-01T07:17:13.206Z",
+  "fetchedAt": "2027-01-01T15:20:37.245Z",
   "latest": {
     "sanka": {
       "tag": "v0.1.73",
@@ -25,25 +25,92 @@
       ]
     },
     "piks": {
-      "tag": "v0.1.60",
-      "name": "v0.1.60",
-      "publishedAt": "2027-01-01T07:02:57Z",
-      "url": "https://github.com/Doomtrain14/Piks/releases/tag/v0.1.60",
+      "tag": "v0.1.62",
+      "name": "v0.1.62",
+      "publishedAt": "2027-01-01T14:55:17Z",
+      "url": "https://github.com/Doomtrain14/Piks/releases/tag/v0.1.62",
       "assets": [
         {
-          "name": "Piks-v0.1.60-release.apk",
-          "size": 248026259,
-          "downloadUrl": "https://github.com/Doomtrain14/Piks/releases/download/v0.1.60/Piks-v0.1.60-release.apk"
+          "name": "Piks-v0.1.62-release.apk",
+          "size": 248157931,
+          "downloadUrl": "https://github.com/Doomtrain14/Piks/releases/download/v0.1.62/Piks-v0.1.62-release.apk"
         },
         {
-          "name": "Piks-v0.1.60-unsigned.ipa",
-          "size": 13933957,
-          "downloadUrl": "https://github.com/Doomtrain14/Piks/releases/download/v0.1.60/Piks-v0.1.60-unsigned.ipa"
+          "name": "Piks-v0.1.62-unsigned.ipa",
+          "size": 14469467,
+          "downloadUrl": "https://github.com/Doomtrain14/Piks/releases/download/v0.1.62/Piks-v0.1.62-unsigned.ipa"
         }
       ]
     }
   },
   "entries": [
+    {
+      "id": "piks-v0.1.62",
+      "key": "piks",
+      "productId": "piks",
+      "label": "Piks",
+      "platform": "iOS & Android",
+      "repo": "Doomtrain14/Piks",
+      "tag": "v0.1.62",
+      "name": "v0.1.62",
+      "publishedAt": "2027-01-01T14:55:17Z",
+      "prerelease": false,
+      "url": "https://github.com/Doomtrain14/Piks/releases/tag/v0.1.62",
+      "compareUrl": "https://github.com/Doomtrain14/Piks/compare/v0.1.61...v0.1.62",
+      "highlights": [
+        "Piks mark notification icon on Android, public link delete confirmation on Android & iOS, and NonCancellable completeUpload"
+      ],
+      "assets": [
+        {
+          "name": "Piks-v0.1.62-release.apk",
+          "size": 248157931,
+          "downloadUrl": "https://github.com/Doomtrain14/Piks/releases/download/v0.1.62/Piks-v0.1.62-release.apk"
+        },
+        {
+          "name": "Piks-v0.1.62-unsigned.ipa",
+          "size": 14469467,
+          "downloadUrl": "https://github.com/Doomtrain14/Piks/releases/download/v0.1.62/Piks-v0.1.62-unsigned.ipa"
+        }
+      ],
+      "notesEdited": true
+    },
+    {
+      "id": "piks-v0.1.61",
+      "key": "piks",
+      "productId": "piks",
+      "label": "Piks",
+      "platform": "iOS & Android",
+      "repo": "Doomtrain14/Piks",
+      "tag": "v0.1.61",
+      "name": "v0.1.61",
+      "publishedAt": "2027-01-01T13:12:53Z",
+      "prerelease": false,
+      "url": "https://github.com/Doomtrain14/Piks/releases/tag/v0.1.61",
+      "compareUrl": "https://github.com/Doomtrain14/Piks/compare/v0.1.60...v0.1.61",
+      "highlights": [
+        "Newer accounts sign in with a key made from the password; deleting encrypted items now sends that key instead of the typed password, which the server always refused",
+        "The password is only asked for while the Vault is locked; with an open Vault no password is needed",
+        "Accounts without a password (Google or Apple) are asked to unlock the Vault instead of for a password they don't have",
+        "Deleting encrypted items that aren't in the loaded list, such as search results or the whole Trash, asks for the password too instead of failing",
+        "Settings has a Delete Account page that shows what is deleted, warns about a running subscription, and asks for the password or a fresh Google/Apple sign-in plus the word DELETE",
+        "It only appears when the server supports it",
+        "After deletion the app signs out and removes everything it kept for the account; photos on the phone are never touched",
+        "If the connection drops at the wrong moment, the app says the outcome is unclear and checks again instead of guessing"
+      ],
+      "assets": [
+        {
+          "name": "Piks-v0.1.61-release.apk",
+          "size": 248157331,
+          "downloadUrl": "https://github.com/Doomtrain14/Piks/releases/download/v0.1.61/Piks-v0.1.61-release.apk"
+        },
+        {
+          "name": "Piks-v0.1.61-unsigned.ipa",
+          "size": 14465270,
+          "downloadUrl": "https://github.com/Doomtrain14/Piks/releases/download/v0.1.61/Piks-v0.1.61-unsigned.ipa"
+        }
+      ],
+      "notesEdited": true
+    },
     {
       "id": "piks-v0.1.60",
       "key": "piks",

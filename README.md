@@ -6,7 +6,7 @@ Official static studio website for **Doomlabs** (`https://doomlabs.cc`), showcas
 
 - **Astro 5** (`output: 'static'`) + **Tailwind CSS v4** + **TypeScript**
 - **Self-hosted fonts** in `public/fonts`: Dela Gothic One for headings, Zen Maru Gothic for text. No external fonts or trackers
-- **Static & portable `dist/` output** deployed on Cloudflare Pages, with Docker + Nginx as a fallback
+- **Static & portable `dist/` output** deployed on Cloudflare Workers, with Docker + Nginx as a fallback
 
 ## Commands
 
@@ -57,14 +57,14 @@ node scripts/render-brand-assets.mjs
 
 ## Deployment
 
-### Cloudflare Pages (main)
+### Cloudflare Workers (main)
 
-Cloudflare Pages builds and publishes `main` on every push. Project settings:
+Cloudflare builds and publishes `main` on every push. `wrangler.jsonc` says what to serve, and `.node-version` sets the Node version. Dashboard settings:
 
 - Build command: `npm run build:no-bump`
-- Build output directory: `dist`
-- Environment variable: `NODE_VERSION=22`
-- Custom domain: `doomlabs.cc`, added from the Pages project. A Cloudflare redirect rule sends `www` to the bare domain.
+- Deploy command: `npx wrangler deploy`
+- Worker name: `doomlabs`, the same as in `wrangler.jsonc`
+- Custom domain: `doomlabs.cc`, added under the Worker's Domains & Routes settings. A Cloudflare redirect rule sends `www` to the bare domain.
 
 For every release, from this folder:
 
@@ -75,7 +75,7 @@ git commit -m "Describe the change"
 git push
 ```
 
-Run `npm run releases:fetch` before the build to pick up new Sanka or Piks releases. Pages builds with `build:no-bump`, so it always shows the version that was committed.
+Run `npm run releases:fetch` before the build to pick up new Sanka or Piks releases. Cloudflare builds with `build:no-bump`, so it always shows the version that was committed.
 
 Headers live in `public/_headers`. Change `deploy/nginx.conf` to match. Keep Cloudflare Web Analytics and Email Address Obfuscation off: both can add scripts to the pages, and the privacy page says there is no tracking.
 

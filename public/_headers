@@ -1,6 +1,6 @@
-# Cloudflare Pages headers. Keep in step with deploy/nginx.conf.
-# Cache-Control is not set under /* because Pages joins repeated headers with a comma.
-# Pages already revalidates everything else by default.
+# Cloudflare headers. Keep in step with deploy/nginx.conf.
+# Cache-Control is not set under /* because Cloudflare joins repeated headers with a comma.
+# Cloudflare already revalidates everything else by default.
 
 /*
   X-Content-Type-Options: nosniff

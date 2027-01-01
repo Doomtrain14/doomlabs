@@ -14,7 +14,9 @@ Official static studio website for **Doomlabs** (`https://doomlabs.cc`), showcas
 npm install
 npm run dev              # Sync VERSION -> src/data/version.json and start dev server
 npm run check            # TypeScript & Astro diagnostics
+npm run changelog        # Terminal app: fetch releases, write notes and publish the changelog
 npm run releases:fetch   # Refresh src/data/releases.json from GitHub Releases
+npm test                 # Tests for the release scripts
 npm run build            # Auto-increments build in VERSION (major.minor.build) and builds dist/
 npm run build:no-bump    # Builds dist/ without incrementing VERSION
 npm run preview          # Preview the built static site locally
@@ -75,7 +77,9 @@ git commit -m "Describe the change"
 git push
 ```
 
-Run `npm run releases:fetch` before the build to pick up new Sanka or Piks releases. Piks releases come from the [Piks monorepo](https://github.com/Doomtrain14/Piks), and each one carries the iPhone and Android apps. Cloudflare builds with `build:no-bump`, so it always shows the version that was committed.
+For new Sanka or Piks releases, run `npm run changelog`. It checks GitHub, drafts missing notes from the commits (`g` for one release, `G` for all), lets you edit them, and publishes with `p`, which builds, commits only the changelog and version files, and pushes. Commit messages are written for developers, so read the drafts first. Edited notes are marked `notesEdited` in `src/data/releases.json` and survive later refreshes. `npm run releases:fetch` does the same refresh without the app.
+
+Piks releases come from the [Piks monorepo](https://github.com/Doomtrain14/Piks), and each one carries the iPhone and Android apps. Cloudflare builds with `build:no-bump`, so it always shows the version that was committed.
 
 Headers live in `public/_headers`. Change `deploy/nginx.conf` to match. Keep Cloudflare Web Analytics and Email Address Obfuscation off: both can add scripts to the pages, and the privacy page says there is no tracking.
 

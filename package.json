@@ -6,7 +6,9 @@
   "scripts": {
     "version:sync": "node scripts/bump-version.mjs",
     "version:bump": "node scripts/bump-version.mjs --bump",
+    "changelog": "node scripts/changelog.mjs",
     "releases:fetch": "node scripts/fetch-releases.mjs",
+    "test": "node --test scripts/lib/releases.test.mjs",
     "dev": "node scripts/bump-version.mjs && astro dev",
     "build": "node scripts/bump-version.mjs --bump && astro build",
     "build:no-bump": "node scripts/bump-version.mjs && astro build",

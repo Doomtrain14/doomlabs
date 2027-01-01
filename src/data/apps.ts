@@ -28,6 +28,8 @@ export interface ReleaseEntry {
   url: string;
   compareUrl?: string | null;
   highlights: string[];
+  /** Set when the notes were changed with `npm run changelog`, so a refresh keeps them. */
+  notesEdited?: boolean;
   assets: ReleaseAsset[];
 }
 

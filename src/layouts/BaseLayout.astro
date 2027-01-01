@@ -23,7 +23,9 @@ const {
 const field = { studio: 'blush', sanka: 'coral', piks: 'blue', night: 'ink' }[accent];
 const themeColor = { studio: '#f8b4c2', sanka: '#ff6558', piks: '#6ba0ff', night: '#1e2030' }[accent];
 const fullTitle = title ? `${title} | ${SITE.name}` : `${SITE.name}: ${SITE.tagline}`;
-const pathname = canonicalPath ?? Astro.url.pathname;
+// Built pages report their file name (/sanka.html, /index.html), but visitors use /sanka and /.
+const pathname =
+  canonicalPath ?? (Astro.url.pathname.replace(/(?:\/index)?\.html$/, '').replace(/\/+$/, '') || '/');
 const canonicalUrl = new URL(pathname, SITE.url).toString();
 const ogImageUrl = new URL(ogImage, SITE.url).toString();
 ---

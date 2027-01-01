@@ -6,7 +6,7 @@ Official static studio website for **Doomlabs** (`https://doomlabs.cc`), showcas
 
 - **Astro 5** (`output: 'static'`) + **Tailwind CSS v4** + **TypeScript**
 - **Self-hosted fonts** in `public/fonts`: Dela Gothic One for headings, Zen Maru Gothic for text. No external fonts or trackers
-- **Static & portable `dist/` output** ready for Cloudflare Pages, GitHub Pages, Vercel/Netlify, or Docker + Nginx
+- **Static & portable `dist/` output** deployed on Cloudflare Pages, with Docker + Nginx as a fallback
 
 ## Commands
 
@@ -55,27 +55,38 @@ node scripts/render-brand-assets.mjs
 1. Drop them into `public/apps/piks/` (e.g. `screen-ios.webp`, `screen-android.webp`).
 2. Pass `src="/apps/piks/screen-ios.webp"` and `alt="..."` to `<PhoneFrame>` in `src/pages/piks/index.astro`, and change the captions.
 
-## Portable Static Deployment
+## Deployment
 
-Because `npm run build` outputs a pure static site in `dist/`:
-- **Cloudflare Pages**: Build command `npm run build:no-bump` (or `npm run build` if committing bumps in CI), build output directory `dist`, custom domain `doomlabs.cc`.
-- **GitHub Pages**: Publish `dist/` via GitHub Actions `actions/deploy-pages` and add a `public/CNAME` file containing `doomlabs.cc`.
-- **VPS (Docker + Pangolin)**: see below.
+### Cloudflare Pages (main)
 
-### Deploying to the VPS
+Cloudflare Pages builds and publishes `main` on every push. Project settings:
 
-The server keeps a clone of this repo in `/opt/doomlabs`. Docker builds the site there and serves it with nginx on `127.0.0.1:8070`, and Pangolin handles the domain and HTTPS. The server needs git and Docker, but not Node.
+- Build command: `npm run build:no-bump`
+- Build output directory: `dist`
+- Environment variable: `NODE_VERSION=22`
+- Custom domain: `doomlabs.cc`, added from the Pages project. A Cloudflare redirect rule sends `www` to the bare domain.
 
 For every release, from this folder:
 
 ```powershell
-npm run build            # bumps the version and catches errors before they reach the server
+npm run build            # bumps the version and catches errors before they go live
 git add -A
 git commit -m "Describe the change"
 git push
-ssh vps-contabo "cd /opt/doomlabs && git pull && docker compose up -d --build"
 ```
 
-Run `npm run releases:fetch` before the build to pick up new Sanka or Piks releases. The server builds with `build:no-bump`, so it always shows the version that was committed.
+Run `npm run releases:fetch` before the build to pick up new Sanka or Piks releases. Pages builds with `build:no-bump`, so it always shows the version that was committed.
+
+Headers live in `public/_headers`. Change `deploy/nginx.conf` to match. Keep Cloudflare Web Analytics and Email Address Obfuscation off: both can add scripts to the pages, and the privacy page says there is no tracking.
+
+### VPS (Docker + Pangolin, fallback)
+
+The server keeps a clone of this repo in `/opt/doomlabs`. Docker builds the site there and serves it with nginx on `127.0.0.1:8070`, and Pangolin handles the domain and HTTPS. The server needs git and Docker, but not Node.
+
+After pushing a release, update the server with:
+
+```powershell
+ssh vps-contabo "cd /opt/doomlabs && git pull && docker compose up -d --build"
+```
 
 If port 8070 is taken, put `DOOMLABS_PORT=<port>` in `/opt/doomlabs/.env`. In Pangolin, each public address points at that port. nginx redirects `www.doomlabs.cc` to the bare domain.

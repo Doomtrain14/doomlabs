@@ -1,6 +1,7 @@
 ---
 import BaseLayout from './BaseLayout.astro';
 import Kuro from '../components/Kuro.astro';
+import PiksMark from '../components/PiksMark.astro';
 
 interface TocItem {
   id: string;
@@ -45,7 +46,7 @@ const tabs = [
 <BaseLayout title={`${title} for ${scopeLabel}`} description={description} accent={accent}>
   <section class="wrap head">
     <a class="back" href={scopeHref}>
-      {scopeIcon && <img src={scopeIcon} width="40" height="40" alt="" />}
+      {accent === 'piks' ? <PiksMark size={40} /> : scopeIcon && <img src={scopeIcon} width="40" height="40" alt="" />}
       <span class="link">{scopeLabel}</span>
     </a>
     <h1>{title}</h1>

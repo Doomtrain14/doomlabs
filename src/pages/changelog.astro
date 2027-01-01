@@ -1,9 +1,10 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import PiksMark from '../components/PiksMark.astro';
 import { APPS, RELEASES, formatBytes, formatDate, type ReleaseEntry } from '../data/apps';
 import { SITE } from '../data/site';
 
-const names = { sanka: 'Sanka', 'piks-ios': 'Piks for iPhone', 'piks-android': 'Piks for Android' };
+const names = { sanka: 'Sanka', piks: 'Piks', 'piks-ios': 'Piks for iPhone', 'piks-android': 'Piks for Android' };
 const icons = Object.fromEntries(APPS.map((app) => [app.id, app.icon]));
 
 // GitHub fills in a bare "Full Changelog" link when a release has no notes.
@@ -31,10 +32,13 @@ for (const entry of RELEASES.entries) {
   days.set(day, [...(days.get(day) ?? []), tidy(entry)]);
 }
 
-const count = (key: string) => RELEASES.entries.filter((entry) => entry.key === key).length;
 const filters = [
   { id: 'all', label: 'Everything', count: RELEASES.entries.length },
-  ...Object.entries(names).map(([id, label]) => ({ id, label, count: count(id) })),
+  ...APPS.map(({ id, name }) => ({
+    id,
+    label: name,
+    count: RELEASES.entries.filter((entry) => entry.productId === id).length,
+  })),
 ];
 ---
 
@@ -69,8 +73,12 @@ const filters = [
             <h2>{day}</h2>
             <ol>
               {releases.map((release) => (
-                <li class:list={['release', { 'has-notes': release.notes.length }]} data-key={release.key}>
-                  <img src={icons[release.productId]} width="52" height="52" alt="" loading="lazy" />
+                <li class:list={['release', { 'has-notes': release.notes.length }]} data-product={release.productId}>
+                  {release.productId === 'piks' ? (
+                    <PiksMark size={52} />
+                  ) : (
+                    <img src={icons[release.productId]} width="52" height="52" alt="" loading="lazy" />
+                  )}
                   <div class="release-body">
                     <h3>
                       {names[release.key]} <span class="version">{release.version}</span>
@@ -202,11 +210,16 @@ const filters = [
 
   .release img {
     border-radius: 13px;
+  }
+
+  .release img,
+  .release :global(.piks-mark) {
     transition: transform 0.6s var(--spring);
   }
 
   /* The tail knocks each icon upright as it goes by. */
-  .release.is-ahead img {
+  .release.is-ahead img,
+  .release.is-ahead :global(.piks-mark) {
     transform: rotate(-14deg) scale(0.86);
   }
 
@@ -283,9 +296,9 @@ const filters = [
 
     buttons.forEach((button) => {
       button.addEventListener('click', () => {
-        const key = button.dataset.filter;
+        const product = button.dataset.filter;
         buttons.forEach((other) => other.setAttribute('aria-pressed', String(other === button)));
-        for (const release of releases) release.hidden = key !== 'all' && release.dataset.key !== key;
+        for (const release of releases) release.hidden = product !== 'all' && release.dataset.product !== product;
         for (const day of days) day.hidden = !day.querySelector('.release:not([hidden])');
       });
     });

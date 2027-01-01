@@ -1,57 +1,462 @@
 {
-  "fetchedAt": "2026-12-29T11:01:56.183Z",
+  "fetchedAt": "2027-01-01T05:28:23.269Z",
   "latest": {
     "sanka": {
-      "tag": "v0.1.72",
-      "name": "Sanka v0.1.72",
-      "publishedAt": "2026-12-29T10:52:12Z",
-      "url": "https://github.com/Doomtrain14/sanka/releases/tag/v0.1.72",
+      "tag": "v0.1.73",
+      "name": "Sanka v0.1.73",
+      "publishedAt": "2026-12-29T13:03:17Z",
+      "url": "https://github.com/Doomtrain14/sanka/releases/tag/v0.1.73",
       "assets": [
         {
-          "name": "Sanka-0.1.72-release.apk",
-          "size": 27036947,
-          "downloadUrl": "https://github.com/Doomtrain14/sanka/releases/download/v0.1.72/Sanka-0.1.72-release.apk"
+          "name": "Sanka-0.1.73-release.apk",
+          "size": 27078994,
+          "downloadUrl": "https://github.com/Doomtrain14/sanka/releases/download/v0.1.73/Sanka-0.1.73-release.apk"
         },
         {
-          "name": "Sanka-0.1.72-signed.ipa",
-          "size": 29797912,
-          "downloadUrl": "https://github.com/Doomtrain14/sanka/releases/download/v0.1.72/Sanka-0.1.72-signed.ipa"
+          "name": "Sanka-0.1.73-signed.ipa",
+          "size": 49650260,
+          "downloadUrl": "https://github.com/Doomtrain14/sanka/releases/download/v0.1.73/Sanka-0.1.73-signed.ipa"
         },
         {
-          "name": "Sanka-0.1.72-unsigned.ipa",
-          "size": 15856087,
-          "downloadUrl": "https://github.com/Doomtrain14/sanka/releases/download/v0.1.72/Sanka-0.1.72-unsigned.ipa"
+          "name": "Sanka-0.1.73-unsigned.ipa",
+          "size": 35654383,
+          "downloadUrl": "https://github.com/Doomtrain14/sanka/releases/download/v0.1.73/Sanka-0.1.73-unsigned.ipa"
         }
       ]
     },
-    "piks-ios": {
-      "tag": "v0.1.43",
-      "name": "v0.1.43",
-      "publishedAt": "2026-12-29T09:43:32Z",
-      "url": "https://github.com/Doomtrain14/piks-ios/releases/tag/v0.1.43",
+    "piks": {
+      "tag": "v0.1.59",
+      "name": "v0.1.59",
+      "publishedAt": "2027-01-01T03:40:03Z",
+      "url": "https://github.com/Doomtrain14/Piks/releases/tag/v0.1.59",
       "assets": [
         {
-          "name": "Piks-v0.1.43-unsigned.ipa",
-          "size": 9145008,
-          "downloadUrl": "https://github.com/Doomtrain14/piks-ios/releases/download/v0.1.43/Piks-v0.1.43-unsigned.ipa"
-        }
-      ]
-    },
-    "piks-android": {
-      "tag": "v0.1.44",
-      "name": "v0.1.44",
-      "publishedAt": "2026-12-29T10:32:32Z",
-      "url": "https://github.com/Doomtrain14/piks-android/releases/tag/v0.1.44",
-      "assets": [
+          "name": "Piks-v0.1.59-release.apk",
+          "size": 247997639,
+          "downloadUrl": "https://github.com/Doomtrain14/Piks/releases/download/v0.1.59/Piks-v0.1.59-release.apk"
+        },
         {
-          "name": "Piks-v0.1.44-release.apk",
-          "size": 209851669,
-          "downloadUrl": "https://github.com/Doomtrain14/piks-android/releases/download/v0.1.44/Piks-v0.1.44-release.apk"
+          "name": "Piks-v0.1.59-unsigned.ipa",
+          "size": 11559148,
+          "downloadUrl": "https://github.com/Doomtrain14/Piks/releases/download/v0.1.59/Piks-v0.1.59-unsigned.ipa"
         }
       ]
     }
   },
   "entries": [
+    {
+      "id": "piks-v0.1.59",
+      "key": "piks",
+      "productId": "piks",
+      "label": "Piks",
+      "platform": "iOS & Android",
+      "repo": "Doomtrain14/Piks",
+      "tag": "v0.1.59",
+      "name": "v0.1.59",
+      "publishedAt": "2027-01-01T03:40:03Z",
+      "prerelease": false,
+      "url": "https://github.com/Doomtrain14/Piks/releases/tag/v0.1.59",
+      "compareUrl": null,
+      "highlights": [
+        "Full Changelog: https://github.com/Doomtrain14/Piks/compare/v0.1.58...v0.1.59",
+        "Full Changelog: https://github.com/Doomtrain14/Piks/compare/v0.1.58...v0.1.59"
+      ],
+      "assets": [
+        {
+          "name": "Piks-v0.1.59-release.apk",
+          "size": 247997639,
+          "downloadUrl": "https://github.com/Doomtrain14/Piks/releases/download/v0.1.59/Piks-v0.1.59-release.apk"
+        },
+        {
+          "name": "Piks-v0.1.59-unsigned.ipa",
+          "size": 11559148,
+          "downloadUrl": "https://github.com/Doomtrain14/Piks/releases/download/v0.1.59/Piks-v0.1.59-unsigned.ipa"
+        }
+      ]
+    },
+    {
+      "id": "piks-v0.1.58",
+      "key": "piks",
+      "productId": "piks",
+      "label": "Piks",
+      "platform": "iOS & Android",
+      "repo": "Doomtrain14/Piks",
+      "tag": "v0.1.58",
+      "name": "v0.1.58",
+      "publishedAt": "2026-12-31T22:59:00Z",
+      "prerelease": false,
+      "url": "https://github.com/Doomtrain14/Piks/releases/tag/v0.1.58",
+      "compareUrl": null,
+      "highlights": [
+        "Full Changelog: https://github.com/Doomtrain14/Piks/compare/v0.1.57...v0.1.58",
+        "Full Changelog: https://github.com/Doomtrain14/Piks/compare/v0.1.57...v0.1.58"
+      ],
+      "assets": [
+        {
+          "name": "Piks-v0.1.58-release.apk",
+          "size": 247978631,
+          "downloadUrl": "https://github.com/Doomtrain14/Piks/releases/download/v0.1.58/Piks-v0.1.58-release.apk"
+        },
+        {
+          "name": "Piks-v0.1.58-unsigned.ipa",
+          "size": 10291137,
+          "downloadUrl": "https://github.com/Doomtrain14/Piks/releases/download/v0.1.58/Piks-v0.1.58-unsigned.ipa"
+        }
+      ]
+    },
+    {
+      "id": "piks-v0.1.57",
+      "key": "piks",
+      "productId": "piks",
+      "label": "Piks",
+      "platform": "iOS & Android",
+      "repo": "Doomtrain14/Piks",
+      "tag": "v0.1.57",
+      "name": "Piks v0.1.57",
+      "publishedAt": "2026-12-30T19:09:37Z",
+      "prerelease": false,
+      "url": "https://github.com/Doomtrain14/Piks/releases/tag/v0.1.57",
+      "compareUrl": null,
+      "highlights": [
+        "Release builds from monorepo CI.",
+        "Android: signed release APK",
+        "iOS: unsigned Release IPA (TestFlight not uploaded for this release)"
+      ],
+      "assets": [
+        {
+          "name": "Piks-v0.1.57-release.apk",
+          "size": 247929475,
+          "downloadUrl": "https://github.com/Doomtrain14/Piks/releases/download/v0.1.57/Piks-v0.1.57-release.apk"
+        },
+        {
+          "name": "Piks-v0.1.57-unsigned.ipa",
+          "size": 10152141,
+          "downloadUrl": "https://github.com/Doomtrain14/Piks/releases/download/v0.1.57/Piks-v0.1.57-unsigned.ipa"
+        }
+      ]
+    },
+    {
+      "id": "piks-ios-v0.1.56",
+      "key": "piks-ios",
+      "productId": "piks",
+      "label": "Piks iOS",
+      "platform": "iOS",
+      "repo": "Doomtrain14/piks-ios",
+      "tag": "v0.1.56",
+      "name": "v0.1.56",
+      "publishedAt": "2026-12-30T15:00:35Z",
+      "prerelease": false,
+      "url": "https://github.com/Doomtrain14/piks-ios/releases/tag/v0.1.56",
+      "compareUrl": null,
+      "highlights": [
+        "Full Changelog: https://github.com/Doomtrain14/piks-ios/compare/v0.1.55...v0.1.56"
+      ],
+      "assets": [
+        {
+          "name": "Piks-v0.1.56-unsigned.ipa",
+          "size": 10111640,
+          "downloadUrl": "https://github.com/Doomtrain14/piks-ios/releases/download/v0.1.56/Piks-v0.1.56-unsigned.ipa"
+        }
+      ]
+    },
+    {
+      "id": "piks-android-v0.1.56",
+      "key": "piks-android",
+      "productId": "piks",
+      "label": "Piks Android",
+      "platform": "Android",
+      "repo": "Doomtrain14/piks-android",
+      "tag": "v0.1.56",
+      "name": "v0.1.56",
+      "publishedAt": "2026-12-30T14:54:09Z",
+      "prerelease": false,
+      "url": "https://github.com/Doomtrain14/piks-android/releases/tag/v0.1.56",
+      "compareUrl": null,
+      "highlights": [
+        "Full Changelog: https://github.com/Doomtrain14/piks-android/compare/v0.1.55...v0.1.56"
+      ],
+      "assets": [
+        {
+          "name": "Piks-v0.1.56-release.apk",
+          "size": 247913091,
+          "downloadUrl": "https://github.com/Doomtrain14/piks-android/releases/download/v0.1.56/Piks-v0.1.56-release.apk"
+        }
+      ]
+    },
+    {
+      "id": "piks-ios-v0.1.55",
+      "key": "piks-ios",
+      "productId": "piks",
+      "label": "Piks iOS",
+      "platform": "iOS",
+      "repo": "Doomtrain14/piks-ios",
+      "tag": "v0.1.55",
+      "name": "v0.1.55",
+      "publishedAt": "2026-12-30T14:03:59Z",
+      "prerelease": false,
+      "url": "https://github.com/Doomtrain14/piks-ios/releases/tag/v0.1.55",
+      "compareUrl": null,
+      "highlights": [
+        "Full Changelog: https://github.com/Doomtrain14/piks-ios/compare/v0.1.54...v0.1.55"
+      ],
+      "assets": [
+        {
+          "name": "Piks-v0.1.55-unsigned.ipa",
+          "size": 10016038,
+          "downloadUrl": "https://github.com/Doomtrain14/piks-ios/releases/download/v0.1.55/Piks-v0.1.55-unsigned.ipa"
+        }
+      ]
+    },
+    {
+      "id": "piks-android-v0.1.55",
+      "key": "piks-android",
+      "productId": "piks",
+      "label": "Piks Android",
+      "platform": "Android",
+      "repo": "Doomtrain14/piks-android",
+      "tag": "v0.1.55",
+      "name": "v0.1.55",
+      "publishedAt": "2026-12-30T14:00:31Z",
+      "prerelease": false,
+      "url": "https://github.com/Doomtrain14/piks-android/releases/tag/v0.1.55",
+      "compareUrl": null,
+      "highlights": [
+        "Full Changelog: https://github.com/Doomtrain14/piks-android/compare/v0.1.54...v0.1.55"
+      ],
+      "assets": [
+        {
+          "name": "Piks-v0.1.55-release.apk",
+          "size": 247896707,
+          "downloadUrl": "https://github.com/Doomtrain14/piks-android/releases/download/v0.1.55/Piks-v0.1.55-release.apk"
+        }
+      ]
+    },
+    {
+      "id": "piks-ios-v0.1.54",
+      "key": "piks-ios",
+      "productId": "piks",
+      "label": "Piks iOS",
+      "platform": "iOS",
+      "repo": "Doomtrain14/piks-ios",
+      "tag": "v0.1.54",
+      "name": "v0.1.54",
+      "publishedAt": "2026-12-30T12:48:11Z",
+      "prerelease": false,
+      "url": "https://github.com/Doomtrain14/piks-ios/releases/tag/v0.1.54",
+      "compareUrl": null,
+      "highlights": [
+        "Full Changelog: https://github.com/Doomtrain14/piks-ios/compare/v0.1.53...v0.1.54"
+      ],
+      "assets": [
+        {
+          "name": "Piks-v0.1.54-unsigned.ipa",
+          "size": 9959607,
+          "downloadUrl": "https://github.com/Doomtrain14/piks-ios/releases/download/v0.1.54/Piks-v0.1.54-unsigned.ipa"
+        }
+      ]
+    },
+    {
+      "id": "piks-android-v0.1.54",
+      "key": "piks-android",
+      "productId": "piks",
+      "label": "Piks Android",
+      "platform": "Android",
+      "repo": "Doomtrain14/piks-android",
+      "tag": "v0.1.54",
+      "name": "v0.1.54",
+      "publishedAt": "2026-12-30T12:16:38Z",
+      "prerelease": false,
+      "url": "https://github.com/Doomtrain14/piks-android/releases/tag/v0.1.54",
+      "compareUrl": null,
+      "highlights": [
+        "Full Changelog: https://github.com/Doomtrain14/piks-android/compare/v0.1.53...v0.1.54"
+      ],
+      "assets": [
+        {
+          "name": "Piks-v0.1.54-release.apk",
+          "size": 247472564,
+          "downloadUrl": "https://github.com/Doomtrain14/piks-android/releases/download/v0.1.54/Piks-v0.1.54-release.apk"
+        }
+      ]
+    },
+    {
+      "id": "piks-android-v0.1.53",
+      "key": "piks-android",
+      "productId": "piks",
+      "label": "Piks Android",
+      "platform": "Android",
+      "repo": "Doomtrain14/piks-android",
+      "tag": "v0.1.53",
+      "name": "v0.1.53",
+      "publishedAt": "2026-12-30T11:20:31Z",
+      "prerelease": false,
+      "url": "https://github.com/Doomtrain14/piks-android/releases/tag/v0.1.53",
+      "compareUrl": null,
+      "highlights": [
+        "Full Changelog: https://github.com/Doomtrain14/piks-android/compare/v0.1.52...v0.1.53"
+      ],
+      "assets": [
+        {
+          "name": "Piks-v0.1.53-release.apk",
+          "size": 247472564,
+          "downloadUrl": "https://github.com/Doomtrain14/piks-android/releases/download/v0.1.53/Piks-v0.1.53-release.apk"
+        }
+      ]
+    },
+    {
+      "id": "piks-ios-v0.1.53",
+      "key": "piks-ios",
+      "productId": "piks",
+      "label": "Piks iOS",
+      "platform": "iOS",
+      "repo": "Doomtrain14/piks-ios",
+      "tag": "v0.1.53",
+      "name": "v0.1.53",
+      "publishedAt": "2026-12-30T11:19:28Z",
+      "prerelease": false,
+      "url": "https://github.com/Doomtrain14/piks-ios/releases/tag/v0.1.53",
+      "compareUrl": null,
+      "highlights": [
+        "Full Changelog: https://github.com/Doomtrain14/piks-ios/compare/v0.1.52...v0.1.53"
+      ],
+      "assets": [
+        {
+          "name": "Piks-v0.1.53-unsigned.ipa",
+          "size": 9937656,
+          "downloadUrl": "https://github.com/Doomtrain14/piks-ios/releases/download/v0.1.53/Piks-v0.1.53-unsigned.ipa"
+        }
+      ]
+    },
+    {
+      "id": "piks-android-v0.1.52",
+      "key": "piks-android",
+      "productId": "piks",
+      "label": "Piks Android",
+      "platform": "Android",
+      "repo": "Doomtrain14/piks-android",
+      "tag": "v0.1.52",
+      "name": "v0.1.52",
+      "publishedAt": "2026-12-30T10:14:03Z",
+      "prerelease": false,
+      "url": "https://github.com/Doomtrain14/piks-android/releases/tag/v0.1.52",
+      "compareUrl": null,
+      "highlights": [
+        "Full Changelog: https://github.com/Doomtrain14/piks-android/compare/v0.1.51...v0.1.52"
+      ],
+      "assets": [
+        {
+          "name": "Piks-v0.1.52-release.apk",
+          "size": 247439796,
+          "downloadUrl": "https://github.com/Doomtrain14/piks-android/releases/download/v0.1.52/Piks-v0.1.52-release.apk"
+        }
+      ]
+    },
+    {
+      "id": "piks-ios-v0.1.52",
+      "key": "piks-ios",
+      "productId": "piks",
+      "label": "Piks iOS",
+      "platform": "iOS",
+      "repo": "Doomtrain14/piks-ios",
+      "tag": "v0.1.52",
+      "name": "v0.1.52",
+      "publishedAt": "2026-12-30T10:13:43Z",
+      "prerelease": false,
+      "url": "https://github.com/Doomtrain14/piks-ios/releases/tag/v0.1.52",
+      "compareUrl": null,
+      "highlights": [
+        "Full Changelog: https://github.com/Doomtrain14/piks-ios/compare/v0.1.51...v0.1.52"
+      ],
+      "assets": [
+        {
+          "name": "Piks-v0.1.52-unsigned.ipa",
+          "size": 9808373,
+          "downloadUrl": "https://github.com/Doomtrain14/piks-ios/releases/download/v0.1.52/Piks-v0.1.52-unsigned.ipa"
+        }
+      ]
+    },
+    {
+      "id": "piks-ios-v0.1.51",
+      "key": "piks-ios",
+      "productId": "piks",
+      "label": "Piks iOS",
+      "platform": "iOS",
+      "repo": "Doomtrain14/piks-ios",
+      "tag": "v0.1.51",
+      "name": "v0.1.51",
+      "publishedAt": "2026-12-30T09:17:32Z",
+      "prerelease": false,
+      "url": "https://github.com/Doomtrain14/piks-ios/releases/tag/v0.1.51",
+      "compareUrl": null,
+      "highlights": [
+        "Full Changelog: https://github.com/Doomtrain14/piks-ios/compare/v0.1.50...v0.1.51"
+      ],
+      "assets": [
+        {
+          "name": "Piks-v0.1.51-unsigned.ipa",
+          "size": 9671338,
+          "downloadUrl": "https://github.com/Doomtrain14/piks-ios/releases/download/v0.1.51/Piks-v0.1.51-unsigned.ipa"
+        }
+      ]
+    },
+    {
+      "id": "piks-android-v0.1.51",
+      "key": "piks-android",
+      "productId": "piks",
+      "label": "Piks Android",
+      "platform": "Android",
+      "repo": "Doomtrain14/piks-android",
+      "tag": "v0.1.51",
+      "name": "v0.1.51",
+      "publishedAt": "2026-12-30T09:13:19Z",
+      "prerelease": false,
+      "url": "https://github.com/Doomtrain14/piks-android/releases/tag/v0.1.51",
+      "compareUrl": null,
+      "highlights": [
+        "Full Changelog: https://github.com/Doomtrain14/piks-android/compare/v0.1.50...v0.1.51"
+      ],
+      "assets": [
+        {
+          "name": "Piks-v0.1.51-release.apk",
+          "size": 247407028,
+          "downloadUrl": "https://github.com/Doomtrain14/piks-android/releases/download/v0.1.51/Piks-v0.1.51-release.apk"
+        }
+      ]
+    },
+    {
+      "id": "sanka-v0.1.73",
+      "key": "sanka",
+      "productId": "sanka",
+      "label": "Sanka",
+      "platform": "iOS, iPadOS & Android",
+      "repo": "Doomtrain14/sanka",
+      "tag": "v0.1.73",
+      "name": "Sanka v0.1.73",
+      "publishedAt": "2026-12-29T13:03:17Z",
+      "prerelease": false,
+      "url": "https://github.com/Doomtrain14/sanka/releases/tag/v0.1.73",
+      "compareUrl": null,
+      "highlights": [
+        "Full Changelog: https://github.com/Doomtrain14/sanka/compare/v0.1.72...v0.1.73"
+      ],
+      "assets": [
+        {
+          "name": "Sanka-0.1.73-release.apk",
+          "size": 27078994,
+          "downloadUrl": "https://github.com/Doomtrain14/sanka/releases/download/v0.1.73/Sanka-0.1.73-release.apk"
+        },
+        {
+          "name": "Sanka-0.1.73-signed.ipa",
+          "size": 49650260,
+          "downloadUrl": "https://github.com/Doomtrain14/sanka/releases/download/v0.1.73/Sanka-0.1.73-signed.ipa"
+        },
+        {
+          "name": "Sanka-0.1.73-unsigned.ipa",
+          "size": 35654383,
+          "downloadUrl": "https://github.com/Doomtrain14/sanka/releases/download/v0.1.73/Sanka-0.1.73-unsigned.ipa"
+        }
+      ]
+    },
     {
       "id": "sanka-v0.1.72",
       "key": "sanka",
@@ -83,78 +488,6 @@
           "name": "Sanka-0.1.72-unsigned.ipa",
           "size": 15856087,
           "downloadUrl": "https://github.com/Doomtrain14/sanka/releases/download/v0.1.72/Sanka-0.1.72-unsigned.ipa"
-        }
-      ]
-    },
-    {
-      "id": "piks-android-v0.1.44",
-      "key": "piks-android",
-      "productId": "piks",
-      "label": "Piks Android",
-      "platform": "Android",
-      "repo": "Doomtrain14/piks-android",
-      "tag": "v0.1.44",
-      "name": "v0.1.44",
-      "publishedAt": "2026-12-29T10:32:32Z",
-      "prerelease": false,
-      "url": "https://github.com/Doomtrain14/piks-android/releases/tag/v0.1.44",
-      "compareUrl": null,
-      "highlights": [
-        "Full Changelog: https://github.com/Doomtrain14/piks-android/compare/v0.1.43...v0.1.44"
-      ],
-      "assets": [
-        {
-          "name": "Piks-v0.1.44-release.apk",
-          "size": 209851669,
-          "downloadUrl": "https://github.com/Doomtrain14/piks-android/releases/download/v0.1.44/Piks-v0.1.44-release.apk"
-        }
-      ]
-    },
-    {
-      "id": "piks-ios-v0.1.43",
-      "key": "piks-ios",
-      "productId": "piks",
-      "label": "Piks iOS",
-      "platform": "iOS",
-      "repo": "Doomtrain14/piks-ios",
-      "tag": "v0.1.43",
-      "name": "v0.1.43",
-      "publishedAt": "2026-12-29T09:43:32Z",
-      "prerelease": false,
-      "url": "https://github.com/Doomtrain14/piks-ios/releases/tag/v0.1.43",
-      "compareUrl": null,
-      "highlights": [
-        "Full Changelog: https://github.com/Doomtrain14/piks-ios/compare/v0.1.42...v0.1.43"
-      ],
-      "assets": [
-        {
-          "name": "Piks-v0.1.43-unsigned.ipa",
-          "size": 9145008,
-          "downloadUrl": "https://github.com/Doomtrain14/piks-ios/releases/download/v0.1.43/Piks-v0.1.43-unsigned.ipa"
-        }
-      ]
-    },
-    {
-      "id": "piks-android-v0.1.43",
-      "key": "piks-android",
-      "productId": "piks",
-      "label": "Piks Android",
-      "platform": "Android",
-      "repo": "Doomtrain14/piks-android",
-      "tag": "v0.1.43",
-      "name": "v0.1.43",
-      "publishedAt": "2026-12-29T09:25:35Z",
-      "prerelease": false,
-      "url": "https://github.com/Doomtrain14/piks-android/releases/tag/v0.1.43",
-      "compareUrl": null,
-      "highlights": [
-        "Full Changelog: https://github.com/Doomtrain14/piks-android/compare/v0.1.42...v0.1.43"
-      ],
-      "assets": [
-        {
-          "name": "Piks-v0.1.43-release.apk",
-          "size": 188517880,
-          "downloadUrl": "https://github.com/Doomtrain14/piks-android/releases/download/v0.1.43/Piks-v0.1.43-release.apk"
         }
       ]
     },
@@ -193,102 +526,6 @@
       ]
     },
     {
-      "id": "piks-ios-v0.1.42",
-      "key": "piks-ios",
-      "productId": "piks",
-      "label": "Piks iOS",
-      "platform": "iOS",
-      "repo": "Doomtrain14/piks-ios",
-      "tag": "v0.1.42",
-      "name": "v0.1.42",
-      "publishedAt": "2026-12-29T05:58:46Z",
-      "prerelease": false,
-      "url": "https://github.com/Doomtrain14/piks-ios/releases/tag/v0.1.42",
-      "compareUrl": null,
-      "highlights": [
-        "Full Changelog: https://github.com/Doomtrain14/piks-ios/compare/v0.1.41...v0.1.42"
-      ],
-      "assets": [
-        {
-          "name": "Piks-v0.1.42-unsigned.ipa",
-          "size": 9131087,
-          "downloadUrl": "https://github.com/Doomtrain14/piks-ios/releases/download/v0.1.42/Piks-v0.1.42-unsigned.ipa"
-        }
-      ]
-    },
-    {
-      "id": "piks-android-v0.1.42",
-      "key": "piks-android",
-      "productId": "piks",
-      "label": "Piks Android",
-      "platform": "Android",
-      "repo": "Doomtrain14/piks-android",
-      "tag": "v0.1.42",
-      "name": "v0.1.42",
-      "publishedAt": "2026-12-29T05:25:23Z",
-      "prerelease": false,
-      "url": "https://github.com/Doomtrain14/piks-android/releases/tag/v0.1.42",
-      "compareUrl": null,
-      "highlights": [
-        "Full Changelog: https://github.com/Doomtrain14/piks-android/compare/v0.1.41...v0.1.42"
-      ],
-      "assets": [
-        {
-          "name": "Piks-v0.1.42-release.apk",
-          "size": 188501496,
-          "downloadUrl": "https://github.com/Doomtrain14/piks-android/releases/download/v0.1.42/Piks-v0.1.42-release.apk"
-        }
-      ]
-    },
-    {
-      "id": "piks-ios-v0.1.41",
-      "key": "piks-ios",
-      "productId": "piks",
-      "label": "Piks iOS",
-      "platform": "iOS",
-      "repo": "Doomtrain14/piks-ios",
-      "tag": "v0.1.41",
-      "name": "v0.1.41",
-      "publishedAt": "2026-12-29T03:36:05Z",
-      "prerelease": false,
-      "url": "https://github.com/Doomtrain14/piks-ios/releases/tag/v0.1.41",
-      "compareUrl": null,
-      "highlights": [
-        "Full Changelog: https://github.com/Doomtrain14/piks-ios/compare/v0.1.40...v0.1.41"
-      ],
-      "assets": [
-        {
-          "name": "Piks-v0.1.41-unsigned.ipa",
-          "size": 9111884,
-          "downloadUrl": "https://github.com/Doomtrain14/piks-ios/releases/download/v0.1.41/Piks-v0.1.41-unsigned.ipa"
-        }
-      ]
-    },
-    {
-      "id": "piks-android-v0.1.41",
-      "key": "piks-android",
-      "productId": "piks",
-      "label": "Piks Android",
-      "platform": "Android",
-      "repo": "Doomtrain14/piks-android",
-      "tag": "v0.1.41",
-      "name": "v0.1.41",
-      "publishedAt": "2026-12-29T03:24:15Z",
-      "prerelease": false,
-      "url": "https://github.com/Doomtrain14/piks-android/releases/tag/v0.1.41",
-      "compareUrl": null,
-      "highlights": [
-        "Full Changelog: https://github.com/Doomtrain14/piks-android/compare/v0.1.40...v0.1.41"
-      ],
-      "assets": [
-        {
-          "name": "Piks-v0.1.41-release.apk",
-          "size": 188501492,
-          "downloadUrl": "https://github.com/Doomtrain14/piks-android/releases/download/v0.1.41/Piks-v0.1.41-release.apk"
-        }
-      ]
-    },
-    {
       "id": "sanka-v0.1.70",
       "key": "sanka",
       "productId": "sanka",
@@ -319,127 +556,6 @@
           "name": "Sanka-0.1.70-unsigned.ipa",
           "size": 6863960,
           "downloadUrl": "https://github.com/Doomtrain14/sanka/releases/download/v0.1.70/Sanka-0.1.70-unsigned.ipa"
-        }
-      ]
-    },
-    {
-      "id": "piks-ios-v0.1.40",
-      "key": "piks-ios",
-      "productId": "piks",
-      "label": "Piks iOS",
-      "platform": "iOS",
-      "repo": "Doomtrain14/piks-ios",
-      "tag": "v0.1.40",
-      "name": "v0.1.40",
-      "publishedAt": "2026-12-28T17:24:06Z",
-      "prerelease": false,
-      "url": "https://github.com/Doomtrain14/piks-ios/releases/tag/v0.1.40",
-      "compareUrl": null,
-      "highlights": [
-        "Full Changelog: https://github.com/Doomtrain14/piks-ios/compare/v0.1.39...v0.1.40",
-        "Full Changelog: https://github.com/Doomtrain14/piks-ios/compare/v0.1.39...v0.1.40"
-      ],
-      "assets": [
-        {
-          "name": "Piks-v0.1.40-unsigned.ipa",
-          "size": 8910322,
-          "downloadUrl": "https://github.com/Doomtrain14/piks-ios/releases/download/v0.1.40/Piks-v0.1.40-unsigned.ipa"
-        }
-      ]
-    },
-    {
-      "id": "piks-android-v0.1.40",
-      "key": "piks-android",
-      "productId": "piks",
-      "label": "Piks Android",
-      "platform": "Android",
-      "repo": "Doomtrain14/piks-android",
-      "tag": "v0.1.40",
-      "name": "v0.1.40",
-      "publishedAt": "2026-12-28T17:22:44Z",
-      "prerelease": false,
-      "url": "https://github.com/Doomtrain14/piks-android/releases/tag/v0.1.40",
-      "compareUrl": null,
-      "highlights": [
-        "Full Changelog: https://github.com/Doomtrain14/piks-android/compare/v0.1.39...v0.1.40"
-      ],
-      "assets": [
-        {
-          "name": "Piks-v0.1.40-release.apk",
-          "size": 71335353,
-          "downloadUrl": "https://github.com/Doomtrain14/piks-android/releases/download/v0.1.40/Piks-v0.1.40-release.apk"
-        }
-      ]
-    },
-    {
-      "id": "piks-ios-v0.1.39",
-      "key": "piks-ios",
-      "productId": "piks",
-      "label": "Piks iOS",
-      "platform": "iOS",
-      "repo": "Doomtrain14/piks-ios",
-      "tag": "v0.1.39",
-      "name": "v0.1.39",
-      "publishedAt": "2026-12-28T14:57:52Z",
-      "prerelease": false,
-      "url": "https://github.com/Doomtrain14/piks-ios/releases/tag/v0.1.39",
-      "compareUrl": null,
-      "highlights": [
-        "Full Changelog: https://github.com/Doomtrain14/piks-ios/compare/v0.1.38...v0.1.39"
-      ],
-      "assets": [
-        {
-          "name": "Piks-v0.1.39-unsigned.ipa",
-          "size": 8852086,
-          "downloadUrl": "https://github.com/Doomtrain14/piks-ios/releases/download/v0.1.39/Piks-v0.1.39-unsigned.ipa"
-        }
-      ]
-    },
-    {
-      "id": "piks-android-v0.1.39",
-      "key": "piks-android",
-      "productId": "piks",
-      "label": "Piks Android",
-      "platform": "Android",
-      "repo": "Doomtrain14/piks-android",
-      "tag": "v0.1.39",
-      "name": "v0.1.39",
-      "publishedAt": "2026-12-28T14:46:01Z",
-      "prerelease": false,
-      "url": "https://github.com/Doomtrain14/piks-android/releases/tag/v0.1.39",
-      "compareUrl": null,
-      "highlights": [
-        "Full Changelog: https://github.com/Doomtrain14/piks-android/compare/v0.1.38...v0.1.39"
-      ],
-      "assets": [
-        {
-          "name": "Piks-v0.1.39-release.apk",
-          "size": 71318969,
-          "downloadUrl": "https://github.com/Doomtrain14/piks-android/releases/download/v0.1.39/Piks-v0.1.39-release.apk"
-        }
-      ]
-    },
-    {
-      "id": "piks-ios-v0.1.38",
-      "key": "piks-ios",
-      "productId": "piks",
-      "label": "Piks iOS",
-      "platform": "iOS",
-      "repo": "Doomtrain14/piks-ios",
-      "tag": "v0.1.38",
-      "name": "v0.1.38",
-      "publishedAt": "2026-12-28T12:59:22Z",
-      "prerelease": false,
-      "url": "https://github.com/Doomtrain14/piks-ios/releases/tag/v0.1.38",
-      "compareUrl": null,
-      "highlights": [
-        "Full Changelog: https://github.com/Doomtrain14/piks-ios/compare/v0.1.37...v0.1.38"
-      ],
-      "assets": [
-        {
-          "name": "Piks-v0.1.38-unsigned.ipa",
-          "size": 8838031,
-          "downloadUrl": "https://github.com/Doomtrain14/piks-ios/releases/download/v0.1.38/Piks-v0.1.38-unsigned.ipa"
         }
       ]
     },
@@ -508,40 +624,6 @@
           "name": "Sanka-0.1.68-unsigned.ipa",
           "size": 6747927,
           "downloadUrl": "https://github.com/Doomtrain14/sanka/releases/download/v0.1.68/Sanka-0.1.68-unsigned.ipa"
-        }
-      ]
-    },
-    {
-      "id": "sanka-v0.1.67",
-      "key": "sanka",
-      "productId": "sanka",
-      "label": "Sanka",
-      "platform": "iOS, iPadOS & Android",
-      "repo": "Doomtrain14/sanka",
-      "tag": "v0.1.67",
-      "name": "Sanka v0.1.67",
-      "publishedAt": "2026-12-27T11:59:07Z",
-      "prerelease": false,
-      "url": "https://github.com/Doomtrain14/sanka/releases/tag/v0.1.67",
-      "compareUrl": null,
-      "highlights": [
-        "Full Changelog: https://github.com/Doomtrain14/sanka/compare/v0.1.66...v0.1.67"
-      ],
-      "assets": [
-        {
-          "name": "Sanka-0.1.67-release.apk",
-          "size": 26555436,
-          "downloadUrl": "https://github.com/Doomtrain14/sanka/releases/download/v0.1.67/Sanka-0.1.67-release.apk"
-        },
-        {
-          "name": "Sanka-0.1.67-signed.ipa",
-          "size": 20652256,
-          "downloadUrl": "https://github.com/Doomtrain14/sanka/releases/download/v0.1.67/Sanka-0.1.67-signed.ipa"
-        },
-        {
-          "name": "Sanka-0.1.67-unsigned.ipa",
-          "size": 6739956,
-          "downloadUrl": "https://github.com/Doomtrain14/sanka/releases/download/v0.1.67/Sanka-0.1.67-unsigned.ipa"
         }
       ]
     }

@@ -16,12 +16,22 @@ const REPOS = [
     limit: 6,
   },
   {
+    key: 'piks',
+    productId: 'piks',
+    label: 'Piks',
+    platform: 'iOS & Android',
+    repo: 'Doomtrain14/Piks',
+    limit: 6,
+  },
+  // Piks lived in these two until v0.1.57. They only fill in versions the monorepo doesn't have.
+  {
     key: 'piks-ios',
     productId: 'piks',
     label: 'Piks iOS',
     platform: 'iOS',
     repo: 'Doomtrain14/piks-ios',
     limit: 6,
+    movedTo: 'piks',
   },
   {
     key: 'piks-android',
@@ -30,6 +40,7 @@ const REPOS = [
     platform: 'Android',
     repo: 'Doomtrain14/piks-android',
     limit: 6,
+    movedTo: 'piks',
   },
 ];
 
@@ -76,7 +87,7 @@ function parseReleaseBody(body) {
 }
 
 async function fetchRepoReleases(entry) {
-  const endpoint = `https://api.github.com/repos/${entry.repo}/releases?per_page=${entry.limit}`;
+  const apiPath = `repos/${entry.repo}/releases?per_page=30`;
   const headers = {
     Accept: 'application/vnd.github+json',
     'User-Agent': 'doomlabs-site-release-sync',
@@ -87,22 +98,20 @@ async function fetchRepoReleases(entry) {
 
   let data;
   try {
-    const res = await fetch(endpoint, { headers });
+    const res = await fetch(`https://api.github.com/${apiPath}`, { headers });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     data = await res.json();
   } catch {
-    const raw = execFileSync(
-      'gh',
-      ['api', `repos/${entry.repo}/releases?per_page=${entry.limit}`],
-      { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] },
-    );
+    const raw = execFileSync('gh', ['api', apiPath], {
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'ignore'],
+    });
     data = JSON.parse(raw);
   }
 
   if (!Array.isArray(data)) return [];
   return data
     .filter((rel) => !rel.draft)
-    .slice(0, entry.limit)
     .map((rel) => {
       const assets = Array.isArray(rel.assets)
         ? rel.assets.map((a) => ({
@@ -140,9 +149,12 @@ async function main() {
   const entries = [];
 
   for (const repo of REPOS) {
+    const isNew = (rel) => !entries.some((e) => e.key === repo.movedTo && e.tag === rel.tag);
     try {
-      const list = await fetchRepoReleases(repo);
-      if (list.length > 0) {
+      const list = (await fetchRepoReleases(repo)).filter(isNew).slice(0, repo.limit);
+      if (repo.movedTo) {
+        entries.push(...list);
+      } else if (list.length > 0) {
         latest[repo.key] = {
           tag: list[0].tag,
           name: list[0].name,
@@ -158,7 +170,7 @@ async function main() {
         latest[repo.key] = existing.latest[repo.key];
       }
       if (Array.isArray(existing?.entries)) {
-        entries.push(...existing.entries.filter((e) => e.key === repo.key));
+        entries.push(...existing.entries.filter((e) => e.key === repo.key && isNew(e)));
       }
     }
   }
@@ -173,7 +185,7 @@ async function main() {
 
   fs.mkdirSync(path.dirname(outPath), { recursive: true });
   fs.writeFileSync(outPath, `${JSON.stringify(payload, null, 2)}\n`, 'utf8');
-  console.log(`[releases] wrote ${entries.length} release entries across ${Object.keys(latest).length} repos`);
+  console.log(`[releases] wrote ${entries.length} release entries from ${REPOS.length} repos`);
 }
 
 main();

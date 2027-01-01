@@ -16,7 +16,8 @@ export interface LatestRelease {
 
 export interface ReleaseEntry {
   id: string;
-  key: 'sanka' | 'piks-ios' | 'piks-android';
+  /** `piks-ios` and `piks-android` are releases from before both apps moved into one repo. */
+  key: 'sanka' | 'piks' | 'piks-ios' | 'piks-android';
   productId: 'sanka' | 'piks';
   label: string;
   platform: string;
@@ -33,7 +34,7 @@ export interface ReleaseEntry {
 
 export const RELEASES = releasesData as {
   fetchedAt: string;
-  latest: Record<'sanka' | 'piks-ios' | 'piks-android', LatestRelease>;
+  latest: Record<'sanka' | 'piks', LatestRelease>;
   entries: ReleaseEntry[];
 };
 
@@ -55,10 +56,7 @@ export interface AppProduct {
     testflight?: string;
     appStore?: string;
     playStore?: string;
-    githubIos?: string;
-    githubAndroid?: string;
     githubMain?: string;
-    serverRepo?: string;
     liveCloud?: string;
   };
   legal: {
@@ -121,9 +119,7 @@ export const APPS: AppProduct[] = [
       'Places map, On This Day memories, In-App Photo Editor & E2EE album sharing',
     ],
     links: {
-      githubIos: 'https://github.com/Doomtrain14/piks-ios',
-      githubAndroid: 'https://github.com/Doomtrain14/piks-android',
-      serverRepo: 'https://git.doomtrain.org/doomtrain/piks-server',
+      githubMain: 'https://github.com/Doomtrain14/Piks',
     },
     legal: {
       privacy: '/piks/privacy',
@@ -132,6 +128,15 @@ export const APPS: AppProduct[] = [
     },
   },
 ];
+
+/** The newest file of one kind for an app. A release can carry the iPhone app, the Android app or both. */
+export function latestDownload(productId: ReleaseEntry['productId'], extension: '.ipa' | '.apk') {
+  for (const release of RELEASES.entries) {
+    if (release.productId !== productId || release.prerelease) continue;
+    const asset = release.assets.find((a) => a.name.endsWith(extension));
+    if (asset) return { release, asset };
+  }
+}
 
 export function formatBytes(bytes: number): string {
   if (!Number.isFinite(bytes) || bytes <= 0) return '';

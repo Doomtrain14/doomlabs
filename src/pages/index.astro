@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CircleMap from '../components/CircleMap.astro';
 import Kuro from '../components/Kuro.astro';
+import PiksMark from '../components/PiksMark.astro';
 import StoreBadge from '../components/StoreBadge.astro';
 import VaultWall from '../components/VaultWall.astro';
 import { APPS, RELEASES, formatDate } from '../data/apps';
@@ -12,8 +13,7 @@ const piks = APPS.find((a) => a.id === 'piks')!;
 
 const latest = [
   { name: 'Sanka', release: RELEASES.latest.sanka },
-  { name: 'Piks for iPhone', release: RELEASES.latest['piks-ios'] },
-  { name: 'Piks for Android', release: RELEASES.latest['piks-android'] },
+  { name: 'Piks', release: RELEASES.latest.piks },
 ].filter((item) => item.release);
 
 const rules = [
@@ -86,7 +86,7 @@ const rules = [
     <div class="wrap app-grid app-grid-flip">
       <VaultWall />
       <div class="app-copy">
-        <img src={piks.icon} width="84" height="84" alt="" />
+        <PiksMark size={96} />
         <h2 class="app-name" id="piksHeading">Piks</h2>
         <p class="lead">
           All your photos and videos, on a server you own. Turn on the Encryption Vault and they’re scrambled before they leave your phone.

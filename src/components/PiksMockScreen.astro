@@ -1,6 +1,7 @@
 ---
 /** A drawing of the Piks app, filled with the site's own little photos. Sizes follow the phone's width. */
 import { SNAPSHOTS } from '../data/snapshots';
+import PiksMark from './PiksMark.astro';
 
 interface Props {
   variant?: 'timeline' | 'player';
@@ -24,7 +25,7 @@ const days = [
     {variant === 'timeline' ? (
       <>
         <div class="search">
-          <img src="/apps/piks/piks-icon.svg" width="20" height="20" alt="" />
+          <PiksMark size={20} />
           Search your photos
         </div>
         {days.map((day) => (
@@ -95,9 +96,10 @@ const days = [
     color: #b4bccb;
   }
 
-  .search img {
+  .search :global(.piks-mark) {
     width: 7cqw;
     height: auto;
+    color: #fff4f2;
   }
 
   .day {

@@ -1,0 +1,28 @@
+---
+/**
+ * The Piks outline, without a background. It takes the text colour around it, so it follows every field and the
+ * light switch. `public/apps/piks/piks-icon.svg` is the same drawing as a file.
+ */
+interface Props {
+  size: number;
+}
+
+const { size } = Astro.props;
+---
+
+<svg class="piks-mark" viewBox="13.2 19.2 99.4 84.6" width={size} height={size} fill="none" stroke="currentColor" stroke-linejoin="round" aria-hidden="true">
+  <g transform="translate(-.5 1)">
+    <path
+      d="M97.5 50C95 58 100.5 63 100.5 71C100.5 86 91 95 75 95H35.5Q21.5 95 21.5 81V40Q21.5 26 35.5 26H64.5Q78.5 26 78.5 40V62.5C78.5 73.5 72.5 75.5 67.5 70L61.8 63.7Q58 59.8 54.6 63.5L50.7 67.8L42.2 56Q38.2 51 34.2 56L21.5 72"
+      stroke-width="7.6"
+      stroke-linecap="round"
+    />
+    <path
+      d="M42 172L22 134Q34 142 42 136Q50 142 62 134Z"
+      transform="translate(98 48) rotate(-163.7) scale(.54) translate(-42 -138)"
+      fill="currentColor"
+      stroke-width="5"
+    />
+    <circle cx="60.5" cy="43.5" r="5.4" fill="currentColor" stroke="none" />
+  </g>
+</svg>

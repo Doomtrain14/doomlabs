@@ -5,15 +5,12 @@ import PhoneFrame from '../../components/PhoneFrame.astro';
 import PhotoLock from '../../components/PhotoLock.astro';
 import PiksMockScreen from '../../components/PiksMockScreen.astro';
 import StoreBadge from '../../components/StoreBadge.astro';
-import { APPS, RELEASES, formatBytes } from '../../data/apps';
+import { APPS, formatBytes, latestDownload } from '../../data/apps';
 
 const piks = APPS.find((a) => a.id === 'piks')!;
-const iosLatest = RELEASES.latest['piks-ios'];
-const androidLatest = RELEASES.latest['piks-android'];
-const iosAsset = iosLatest?.assets.find((a) => a.name.endsWith('.ipa'));
-const androidAsset = androidLatest?.assets.find((a) => a.name.endsWith('.apk'));
-const iosHref = iosAsset?.downloadUrl ?? iosLatest?.url ?? piks.links.githubIos;
-const androidHref = androidAsset?.downloadUrl ?? androidLatest?.url ?? piks.links.githubAndroid;
+const releasesUrl = `${piks.links.githubMain}/releases`;
+const ios = latestDownload('piks', '.ipa');
+const android = latestDownload('piks', '.apk');
 const plain = (tag?: string) => (tag ? tag.replace(/^v/, '') : '');
 ---
 
@@ -31,15 +28,15 @@ const plain = (tag?: string) => (tag ? tag.replace(/^v/, '') : '');
       <div class="btn-row" id="download">
         <StoreBadge
           kind="github-ios"
-          href={iosHref}
-          kicker={iosAsset ? `iPhone app, ${formatBytes(iosAsset.size)}` : 'iPhone app'}
-          label={`Download ${plain(iosLatest?.tag)}`.trim()}
+          href={ios?.asset.downloadUrl ?? releasesUrl}
+          kicker={ios ? `iPhone app, ${formatBytes(ios.asset.size)}` : 'iPhone app'}
+          label={`Download ${plain(ios?.release.tag)}`.trim()}
         />
         <StoreBadge
           kind="github-android"
-          href={androidHref}
-          kicker={androidAsset ? `Android app, ${formatBytes(androidAsset.size)}` : 'Android app'}
-          label={`Download ${plain(androidLatest?.tag)}`.trim()}
+          href={android?.asset.downloadUrl ?? releasesUrl}
+          kicker={android ? `Android app, ${formatBytes(android.asset.size)}` : 'Android app'}
+          label={`Download ${plain(android?.release.tag)}`.trim()}
           secondary
         />
       </div>
@@ -112,19 +109,19 @@ const plain = (tag?: string) => (tag ? tag.replace(/^v/, '') : '');
       <p class="lead install-lead">You need the server first, then the app on each phone.</p>
       <InstallBoxes boxes={[{ id: 'ios', label: 'iPhone' }, { id: 'android', label: 'Android' }, { id: 'server', label: 'Server' }]}>
         <ol slot="ios">
-          <li><span>Download <code>{iosAsset?.name ?? 'Piks-unsigned.ipa'}</code> from <a href={iosLatest?.url ?? piks.links.githubIos} target="_blank" rel="noopener noreferrer">GitHub Releases</a>.</span></li>
+          <li><span>Download <code>{ios?.asset.name ?? 'Piks-unsigned.ipa'}</code> from <a href={ios?.release.url ?? releasesUrl} target="_blank" rel="noopener noreferrer">GitHub Releases</a>.</span></li>
           <li><span>Install it for free with <strong>Sideloadly</strong> on Windows or Mac, or with <strong>SideStore</strong> on the phone itself. If Sideloadly runs out of App IDs, choose <em>Advanced Options &rarr; Remove App Extensions</em>.</span></li>
           <li><span>On the iPhone, turn on Developer Mode in <em>Settings &rarr; Privacy &amp; Security</em> and restart. Then trust your profile under <em>VPN &amp; Device Management</em>.</span></li>
           <li><span>Open Piks, type in your server’s address and follow the four setup steps: Encryption Vault, Auto Backup, Storage Quality and App Lock.</span></li>
         </ol>
         <ol slot="android">
-          <li><span>Download <code>{androidAsset?.name ?? 'Piks-release.apk'}</code> from <a href={androidLatest?.url ?? piks.links.githubAndroid} target="_blank" rel="noopener noreferrer">GitHub Releases</a>. You need Android 8.0 or newer.</span></li>
+          <li><span>Download <code>{android?.asset.name ?? 'Piks-release.apk'}</code> from <a href={android?.release.url ?? releasesUrl} target="_blank" rel="noopener noreferrer">GitHub Releases</a>. You need Android 8.0 or newer.</span></li>
           <li><span>Open the file. If Android asks, allow installs from your browser or file manager.</span></li>
           <li><span>Sign in to your server. Use HTTPS over the internet. Plain HTTP is fine at home or over Tailscale.</span></li>
           <li><span>Allow photos, videos and notifications, and turn off battery optimization for Piks so backups can finish.</span></li>
         </ol>
         <ol slot="server">
-          <li><span>Start <strong>Piks Server</strong> with Docker Compose from <a href={piks.links.serverRepo} target="_blank" rel="noopener noreferrer">git.doomtrain.org/doomtrain/piks-server</a>.</span></li>
+          <li><span>Start <strong>Piks Server</strong> with Docker Compose.</span></li>
           <li><span>Tell it where to keep things: local disks, an rclone remote, or S3 or Cloudflare R2 storage.</span></li>
           <li><span>Point the app on each phone at your server’s address. Your Vault keys stay on the phones.</span></li>
         </ol>
@@ -141,11 +138,11 @@ const plain = (tag?: string) => (tag ? tag.replace(/^v/, '') : '');
         <dt>Streaming</dt>
         <dd>The header and first chunk arrive in one Range request, and the <code>moov</code> atom at the end is fetched alongside. Chunks are cached in memory and decrypted ahead on several cores. Files can stream straight from R2 or S3 with presigned links, falling back to your server.</dd>
         <dt>iPhone</dt>
-        <dd>SwiftUI and <code>CryptoKit</code>, with <code>AVPlayer</code> reading encrypted video through <code>AVAssetResourceLoaderDelegate</code>. PhotoKit background backup, a Share Extension, Face ID or Touch ID lock, and an admin dashboard in Swift Charts. <a class="link" href={piks.links.githubIos} target="_blank" rel="noopener noreferrer">See the iPhone source</a></dd>
+        <dd>SwiftUI and <code>CryptoKit</code>, with <code>AVPlayer</code> reading encrypted video through <code>AVAssetResourceLoaderDelegate</code>. PhotoKit background backup, a Share Extension, Face ID or Touch ID lock, and an admin dashboard in Swift Charts. <a class="link" href={`${piks.links.githubMain}/tree/main/ios`} target="_blank" rel="noopener noreferrer">See the iPhone source</a></dd>
         <dt>Android</dt>
-        <dd>Kotlin and Compose, with zero-copy decryption, Media3 ExoPlayer and Coil 3. Uploads run in <code>WorkManager</code> and survive reboots. Storage Saver uses Media3 Transformer. There are two themes, eight accent colours, and five seconds to undo a delete. <a class="link" href={piks.links.githubAndroid} target="_blank" rel="noopener noreferrer">See the Android source</a></dd>
+        <dd>Kotlin and Compose, with zero-copy decryption, Media3 ExoPlayer and Coil 3. Uploads run in <code>WorkManager</code> and survive reboots. Storage Saver uses Media3 Transformer. There are two themes, eight accent colours, and five seconds to undo a delete. <a class="link" href={`${piks.links.githubMain}/tree/main/android`} target="_blank" rel="noopener noreferrer">See the Android source</a></dd>
         <dt>Server</dt>
-        <dd>Docker, on a home server, a VPS, or a private Tailscale or WireGuard network. It includes a web app that decrypts in a Service Worker, plus user quotas, invites, trash retention and health metrics. <a class="link" href={piks.links.serverRepo} target="_blank" rel="noopener noreferrer">See the server source</a></dd>
+        <dd>Docker, on a home server, a VPS, or a private Tailscale or WireGuard network. It includes a web app that decrypts in a Service Worker, plus user quotas, invites, trash retention and health metrics.</dd>
       </dl>
       <p class="legal-row">
         <a class="link" href="/piks/support">Get help</a>

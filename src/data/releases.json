@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2027-01-01T16:08:34.985Z",
+  "fetchedAt": "2027-01-02T03:51:42.874Z",
   "latest": {
     "sanka": {
       "tag": "v0.1.73",
@@ -25,25 +25,86 @@
       ]
     },
     "piks": {
-      "tag": "v0.1.62",
-      "name": "v0.1.62",
-      "publishedAt": "2027-01-01T14:55:17Z",
-      "url": "https://github.com/Doomtrain14/Piks/releases/tag/v0.1.62",
+      "tag": "v0.1.65",
+      "name": "v0.1.65",
+      "publishedAt": "2027-01-02T03:38:32Z",
+      "url": "https://github.com/Doomtrain14/Piks/releases/tag/v0.1.65",
       "assets": [
         {
-          "name": "Piks-v0.1.62-release.apk",
-          "size": 248157931,
-          "downloadUrl": "https://github.com/Doomtrain14/Piks/releases/download/v0.1.62/Piks-v0.1.62-release.apk"
+          "name": "Piks-v0.1.65-release.apk",
+          "size": 248190699,
+          "downloadUrl": "https://github.com/Doomtrain14/Piks/releases/download/v0.1.65/Piks-v0.1.65-release.apk"
         },
         {
-          "name": "Piks-v0.1.62-unsigned.ipa",
-          "size": 14469467,
-          "downloadUrl": "https://github.com/Doomtrain14/Piks/releases/download/v0.1.62/Piks-v0.1.62-unsigned.ipa"
+          "name": "Piks-v0.1.65-unsigned.ipa",
+          "size": 14640570,
+          "downloadUrl": "https://github.com/Doomtrain14/Piks/releases/download/v0.1.65/Piks-v0.1.65-unsigned.ipa"
         }
       ]
     }
   },
   "entries": [
+    {
+      "id": "piks-v0.1.65",
+      "key": "piks",
+      "productId": "piks",
+      "label": "Piks",
+      "platform": "iOS & Android",
+      "repo": "Doomtrain14/Piks",
+      "tag": "v0.1.65",
+      "name": "v0.1.65",
+      "publishedAt": "2027-01-02T03:38:32Z",
+      "prerelease": false,
+      "url": "https://github.com/Doomtrain14/Piks/releases/tag/v0.1.65",
+      "compareUrl": "https://github.com/Doomtrain14/Piks/compare/v0.1.63...v0.1.65",
+      "highlights": [
+        "Non-blocking toast placement across Android & iOS, automatic piks.doomlabs.cc address migration, and iOS App Lock/sheet layering fixes",
+        "Fix Android gallery long-press coordinate offset and child-tap cancellation"
+      ],
+      "assets": [
+        {
+          "name": "Piks-v0.1.65-release.apk",
+          "size": 248190699,
+          "downloadUrl": "https://github.com/Doomtrain14/Piks/releases/download/v0.1.65/Piks-v0.1.65-release.apk"
+        },
+        {
+          "name": "Piks-v0.1.65-unsigned.ipa",
+          "size": 14640570,
+          "downloadUrl": "https://github.com/Doomtrain14/Piks/releases/download/v0.1.65/Piks-v0.1.65-unsigned.ipa"
+        }
+      ],
+      "notesEdited": true
+    },
+    {
+      "id": "piks-v0.1.63",
+      "key": "piks",
+      "productId": "piks",
+      "label": "Piks",
+      "platform": "iOS & Android",
+      "repo": "Doomtrain14/Piks",
+      "tag": "v0.1.63",
+      "name": "v0.1.63",
+      "publishedAt": "2027-01-01T16:38:58Z",
+      "prerelease": false,
+      "url": "https://github.com/Doomtrain14/Piks/releases/tag/v0.1.63",
+      "compareUrl": "https://github.com/Doomtrain14/Piks/compare/v0.1.62...v0.1.63",
+      "highlights": [
+        "E2EE album messages, piks.doomlabs.cc official cloud, remove/delete confirmations, iOS Delete Account layering fix, password-only deletion, and admin block"
+      ],
+      "assets": [
+        {
+          "name": "Piks-v0.1.63-release.apk",
+          "size": 248157931,
+          "downloadUrl": "https://github.com/Doomtrain14/Piks/releases/download/v0.1.63/Piks-v0.1.63-release.apk"
+        },
+        {
+          "name": "Piks-v0.1.63-unsigned.ipa",
+          "size": 14514696,
+          "downloadUrl": "https://github.com/Doomtrain14/Piks/releases/download/v0.1.63/Piks-v0.1.63-unsigned.ipa"
+        }
+      ],
+      "notesEdited": true
+    },
     {
       "id": "piks-v0.1.62",
       "key": "piks",
@@ -169,64 +230,6 @@
           "name": "Piks-v0.1.59-unsigned.ipa",
           "size": 11559148,
           "downloadUrl": "https://github.com/Doomtrain14/Piks/releases/download/v0.1.59/Piks-v0.1.59-unsigned.ipa"
-        }
-      ]
-    },
-    {
-      "id": "piks-v0.1.58",
-      "key": "piks",
-      "productId": "piks",
-      "label": "Piks",
-      "platform": "iOS & Android",
-      "repo": "Doomtrain14/Piks",
-      "tag": "v0.1.58",
-      "name": "v0.1.58",
-      "publishedAt": "2026-12-31T22:59:00Z",
-      "prerelease": false,
-      "url": "https://github.com/Doomtrain14/Piks/releases/tag/v0.1.58",
-      "compareUrl": "https://github.com/Doomtrain14/Piks/compare/v0.1.57...v0.1.58",
-      "highlights": [],
-      "assets": [
-        {
-          "name": "Piks-v0.1.58-release.apk",
-          "size": 247978631,
-          "downloadUrl": "https://github.com/Doomtrain14/Piks/releases/download/v0.1.58/Piks-v0.1.58-release.apk"
-        },
-        {
-          "name": "Piks-v0.1.58-unsigned.ipa",
-          "size": 10291137,
-          "downloadUrl": "https://github.com/Doomtrain14/Piks/releases/download/v0.1.58/Piks-v0.1.58-unsigned.ipa"
-        }
-      ]
-    },
-    {
-      "id": "piks-v0.1.57",
-      "key": "piks",
-      "productId": "piks",
-      "label": "Piks",
-      "platform": "iOS & Android",
-      "repo": "Doomtrain14/Piks",
-      "tag": "v0.1.57",
-      "name": "Piks v0.1.57",
-      "publishedAt": "2026-12-30T19:09:37Z",
-      "prerelease": false,
-      "url": "https://github.com/Doomtrain14/Piks/releases/tag/v0.1.57",
-      "compareUrl": null,
-      "highlights": [
-        "Release builds from monorepo CI.",
-        "Android: signed release APK",
-        "iOS: unsigned Release IPA (TestFlight not uploaded for this release)"
-      ],
-      "assets": [
-        {
-          "name": "Piks-v0.1.57-release.apk",
-          "size": 247929475,
-          "downloadUrl": "https://github.com/Doomtrain14/Piks/releases/download/v0.1.57/Piks-v0.1.57-release.apk"
-        },
-        {
-          "name": "Piks-v0.1.57-unsigned.ipa",
-          "size": 10152141,
-          "downloadUrl": "https://github.com/Doomtrain14/Piks/releases/download/v0.1.57/Piks-v0.1.57-unsigned.ipa"
         }
       ]
     },

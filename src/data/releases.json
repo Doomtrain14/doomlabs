@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2027-01-02T03:51:42.874Z",
+  "fetchedAt": "2027-01-02T12:01:57.880Z",
   "latest": {
     "sanka": {
       "tag": "v0.1.73",
@@ -25,25 +25,55 @@
       ]
     },
     "piks": {
-      "tag": "v0.1.65",
-      "name": "v0.1.65",
-      "publishedAt": "2027-01-02T03:38:32Z",
-      "url": "https://github.com/Doomtrain14/Piks/releases/tag/v0.1.65",
+      "tag": "v0.1.66",
+      "name": "v0.1.66",
+      "publishedAt": "2027-01-02T06:03:43Z",
+      "url": "https://github.com/Doomtrain14/Piks/releases/tag/v0.1.66",
       "assets": [
         {
-          "name": "Piks-v0.1.65-release.apk",
+          "name": "Piks-v0.1.66-release.apk",
           "size": 248190699,
-          "downloadUrl": "https://github.com/Doomtrain14/Piks/releases/download/v0.1.65/Piks-v0.1.65-release.apk"
+          "downloadUrl": "https://github.com/Doomtrain14/Piks/releases/download/v0.1.66/Piks-v0.1.66-release.apk"
         },
         {
-          "name": "Piks-v0.1.65-unsigned.ipa",
-          "size": 14640570,
-          "downloadUrl": "https://github.com/Doomtrain14/Piks/releases/download/v0.1.65/Piks-v0.1.65-unsigned.ipa"
+          "name": "Piks-v0.1.66-unsigned.ipa",
+          "size": 14670199,
+          "downloadUrl": "https://github.com/Doomtrain14/Piks/releases/download/v0.1.66/Piks-v0.1.66-unsigned.ipa"
         }
       ]
     }
   },
   "entries": [
+    {
+      "id": "piks-v0.1.66",
+      "key": "piks",
+      "productId": "piks",
+      "label": "Piks",
+      "platform": "iOS & Android",
+      "repo": "Doomtrain14/Piks",
+      "tag": "v0.1.66",
+      "name": "v0.1.66",
+      "publishedAt": "2027-01-02T06:03:43Z",
+      "prerelease": false,
+      "url": "https://github.com/Doomtrain14/Piks/releases/tag/v0.1.66",
+      "compareUrl": "https://github.com/Doomtrain14/Piks/compare/v0.1.65...v0.1.66",
+      "highlights": [
+        "iOS invitation notifications & full AppIcon compilation, chat E2EE indicator & plaintext guard, compact Android share input, remove mobile Rotate Key, Android cache slider, Photos scroll preservation, and filmstrip exit centering"
+      ],
+      "assets": [
+        {
+          "name": "Piks-v0.1.66-release.apk",
+          "size": 248190699,
+          "downloadUrl": "https://github.com/Doomtrain14/Piks/releases/download/v0.1.66/Piks-v0.1.66-release.apk"
+        },
+        {
+          "name": "Piks-v0.1.66-unsigned.ipa",
+          "size": 14670199,
+          "downloadUrl": "https://github.com/Doomtrain14/Piks/releases/download/v0.1.66/Piks-v0.1.66-unsigned.ipa"
+        }
+      ],
+      "notesEdited": true
+    },
     {
       "id": "piks-v0.1.65",
       "key": "piks",
@@ -207,33 +237,6 @@
       ]
     },
     {
-      "id": "piks-v0.1.59",
-      "key": "piks",
-      "productId": "piks",
-      "label": "Piks",
-      "platform": "iOS & Android",
-      "repo": "Doomtrain14/Piks",
-      "tag": "v0.1.59",
-      "name": "v0.1.59",
-      "publishedAt": "2027-01-01T03:40:03Z",
-      "prerelease": false,
-      "url": "https://github.com/Doomtrain14/Piks/releases/tag/v0.1.59",
-      "compareUrl": "https://github.com/Doomtrain14/Piks/compare/v0.1.58...v0.1.59",
-      "highlights": [],
-      "assets": [
-        {
-          "name": "Piks-v0.1.59-release.apk",
-          "size": 247997639,
-          "downloadUrl": "https://github.com/Doomtrain14/Piks/releases/download/v0.1.59/Piks-v0.1.59-release.apk"
-        },
-        {
-          "name": "Piks-v0.1.59-unsigned.ipa",
-          "size": 11559148,
-          "downloadUrl": "https://github.com/Doomtrain14/Piks/releases/download/v0.1.59/Piks-v0.1.59-unsigned.ipa"
-        }
-      ]
-    },
-    {
       "id": "sanka-v0.1.73",
       "key": "sanka",
       "productId": "sanka",
@@ -246,7 +249,9 @@
       "prerelease": false,
       "url": "https://github.com/Doomtrain14/sanka/releases/tag/v0.1.73",
       "compareUrl": "https://github.com/Doomtrain14/sanka/compare/v0.1.72...v0.1.73",
-      "highlights": [],
+      "highlights": [
+        "Show Quick Tour on first sign-in, add Free tier & compact Paywall banner, and App Icon picker dialog with Light/Dark theme"
+      ],
       "assets": [
         {
           "name": "Sanka-0.1.73-release.apk",
@@ -263,7 +268,8 @@
           "size": 35654383,
           "downloadUrl": "https://github.com/Doomtrain14/sanka/releases/download/v0.1.73/Sanka-0.1.73-unsigned.ipa"
         }
-      ]
+      ],
+      "notesEdited": true
     },
     {
       "id": "sanka-v0.1.72",

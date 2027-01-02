@@ -22,8 +22,8 @@ const deleteMail = `mailto:${SITE.supportEmail}?subject=${encodeURIComponent('De
   scopeHref="/piks"
   scopeIcon="/apps/piks/piks-icon.svg"
   accent="piks"
-  updatedAt="January 1, 2027"
-  updatedIso="2027-01-01"
+  updatedAt="January 2, 2027"
+  updatedIso="2027-01-02"
   activeTab="support"
   basePath="/piks"
   toc={toc}
@@ -76,12 +76,12 @@ const deleteMail = `mailto:${SITE.supportEmail}?subject=${encodeURIComponent('De
 
   {/*
     Google Play and the app link to #delete-account. Keep the id.
-    When in-app deletion is released, replace the first paragraph and the steps, and update
-    "Deleting your account" in privacy.astro and "Leaving Piks" in terms.astro.
+    If how deletion works changes, also check "Deleting your account" in privacy.astro
+    and "Leaving Piks" in terms.astro.
   */}
   <h2 id="delete-account">Delete your account</h2>
   <p>
-    You can’t delete a Piks Cloud account in the app yet. Email us and we’ll delete it for you <strong>within 30 days</strong>.
+    You can permanently delete your Piks Cloud account and all stored data directly in the iPhone, iPad or Android app at <strong>Settings &rarr; Delete Account</strong> (requires identity re-verification). If you no longer have access to the app, email <a href={deleteMail}>{SITE.supportEmail}</a> and we’ll delete it for you within 30 days.
   </p>
   <ol>
     <li>
@@ -91,10 +91,10 @@ const deleteMail = `mailto:${SITE.supportEmail}?subject=${encodeURIComponent('De
       <strong>Cancel your subscription</strong> if you have one. Deleting your account doesn’t cancel it, and Apple will keep charging you.
     </li>
     <li>
-      <strong>Email <a href={deleteMail}>{SITE.supportEmail}</a></strong> with the subject “Delete my Piks account” and your Piks username. If you sign in with Apple or Google, write from that account’s email address.
+      <strong>Delete it in the app</strong>, or if you can’t, email <a href={deleteMail}>{SITE.supportEmail}</a> with the subject “Delete my Piks account” and your Piks username. If you sign in with Apple or Google, write from that account’s email address.
     </li>
     <li>
-      <strong>Confirm it’s you if we ask.</strong> If you use a username and password, or hid your email address from us with Apple, we can’t match your email to the account. We’ll reply and agree on another way to check.
+      <strong>If you email us, confirm it’s you if we ask.</strong> If you use a username and password, or hid your email address from us with Apple, we can’t match your email to the account. We’ll reply and agree on another way to check.
     </li>
   </ol>
   <p>Never send us your password, Vault passphrase or recovery key. We don’t need them.</p>
